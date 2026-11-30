@@ -5462,10 +5462,17 @@ type ClientInterface interface {
 
 	// RespondsToHealthchecks Responds to healthchecks
 	//
-	// Responds with a successful status code to healthcheck requests.
+	// Responds with a successful status code while Pocket ID serves requests, and with 503 once it shuts down
 	//
 	// Corresponds with GET /healthz (the `RespondsToHealthchecks` operationId).
 	RespondsToHealthchecks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RespondsToLivenessChecks Responds to liveness checks
+	//
+	// Responds with a successful status code as long as the process runs, also while Pocket ID starts, which can include a long database migration, and while it shuts down
+	//
+	// Corresponds with GET /livez (the `RespondsToLivenessChecks` operationId).
+	RespondsToLivenessChecks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // GetJSONWebKeySetJWKS Get JSON Web Key Set (JWKS)
@@ -9527,11 +9534,28 @@ func (c *Client) Logout(ctx context.Context, reqEditors ...RequestEditorFn) (*ht
 
 // RespondsToHealthchecks Responds to healthchecks
 //
-// Responds with a successful status code to healthcheck requests.
+// # Responds with a successful status code while Pocket ID serves requests, and with 503 once it shuts down
 //
 // Corresponds with GET /healthz (the `RespondsToHealthchecks` operationId).
 func (c *Client) RespondsToHealthchecks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRespondsToHealthchecksRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RespondsToLivenessChecks Responds to liveness checks
+//
+// # Responds with a successful status code as long as the process runs, also while Pocket ID starts, which can include a long database migration, and while it shuts down
+//
+// Corresponds with GET /livez (the `RespondsToLivenessChecks` operationId).
+func (c *Client) RespondsToLivenessChecks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRespondsToLivenessChecksRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -17457,6 +17481,33 @@ func NewRespondsToHealthchecksRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewRespondsToLivenessChecksRequest constructs an http.Request for the RespondsToLivenessChecks method
+func NewRespondsToLivenessChecksRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/livez"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -19698,12 +19749,21 @@ type ClientWithResponsesInterface interface {
 
 	// RespondsToHealthchecksWithResponse Responds to healthchecks
 	//
-	// Responds with a successful status code to healthcheck requests.
+	// Responds with a successful status code while Pocket ID serves requests, and with 503 once it shuts down
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /healthz (the `RespondsToHealthchecks` operationId).
 	RespondsToHealthchecksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RespondsToHealthchecksResponse, error)
+
+	// RespondsToLivenessChecksWithResponse Responds to liveness checks
+	//
+	// Responds with a successful status code as long as the process runs, also while Pocket ID starts, which can include a long database migration, and while it shuts down
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /livez (the `RespondsToLivenessChecks` operationId).
+	RespondsToLivenessChecksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RespondsToLivenessChecksResponse, error)
 }
 
 type GetJSONWebKeySetJWKSResponse struct {
@@ -26754,6 +26814,47 @@ func (r RespondsToHealthchecksResponse) ContentType() string {
 	return ""
 }
 
+type RespondsToLivenessChecksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorDto
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RespondsToLivenessChecksResponse) GetJSONDefault() *ErrorDto {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RespondsToLivenessChecksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RespondsToLivenessChecksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RespondsToLivenessChecksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RespondsToLivenessChecksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // GetJSONWebKeySetJWKSWithResponse Get JSON Web Key Set (JWKS)
 //
 // Returns the JSON Web Key Set used for token verification.
@@ -30181,7 +30282,7 @@ func (c *ClientWithResponses) LogoutWithResponse(ctx context.Context, reqEditors
 
 // RespondsToHealthchecksWithResponse Responds to healthchecks
 //
-// Responds with a successful status code to healthcheck requests.
+// # Responds with a successful status code while Pocket ID serves requests, and with 503 once it shuts down
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30192,6 +30293,21 @@ func (c *ClientWithResponses) RespondsToHealthchecksWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseRespondsToHealthchecksResponse(rsp)
+}
+
+// RespondsToLivenessChecksWithResponse Responds to liveness checks
+//
+// # Responds with a successful status code as long as the process runs, also while Pocket ID starts, which can include a long database migration, and while it shuts down
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /livez (the `RespondsToLivenessChecks` operationId).
+func (c *ClientWithResponses) RespondsToLivenessChecksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RespondsToLivenessChecksResponse, error) {
+	rsp, err := c.RespondsToLivenessChecks(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRespondsToLivenessChecksResponse(rsp)
 }
 
 // ParseGetJSONWebKeySetJWKSResponse parses an HTTP response from a GetJSONWebKeySetJWKSWithResponse call
@@ -35047,6 +35163,35 @@ func ParseRespondsToHealthchecksResponse(rsp *http.Response) (*RespondsToHealthc
 	}
 
 	response := &RespondsToHealthchecksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRespondsToLivenessChecksResponse parses an HTTP response from a RespondsToLivenessChecksWithResponse call
+func ParseRespondsToLivenessChecksResponse(rsp *http.Response) (*RespondsToLivenessChecksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RespondsToLivenessChecksResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

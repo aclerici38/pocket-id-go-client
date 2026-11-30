@@ -88,6 +88,7 @@ var operations = map[string]string{
 	"GET /api/version/current":                                              "GetCurrentDeployedVersionOfPocketID",
 	"GET /api/version/latest":                                               "GetLatestAvailableVersionOfPocketID",
 	"GET /healthz":                                                          "RespondsToHealthchecks",
+	"GET /livez":                                                            "RespondsToLivenessChecks",
 	"PATCH /api/admin/apis/{id}":                                            "PatchAPI",
 	"PATCH /api/admin/application-configuration":                            "PatchApplicationConfigurations",
 	"PATCH /api/admin/oidc/claim-mapping-policies/{id}":                     "PatchOIDCClaimMappingPolicy",
@@ -314,5 +315,6 @@ var security = map[string]map[string][]string{
 	"GET /api/version/current":                                              {"apiKey": {}, "oauth2": {}, "oauth2ClientCredentials": {}, "session": {}},
 	"GET /api/version/latest":                                               nil,
 	"GET /healthz":                                                          nil,
+	"GET /livez":                                                            nil,
 	"POST /api/webauthn/logout":                                             {"session": {}},
 }

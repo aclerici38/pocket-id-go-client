@@ -15199,7 +15199,7 @@
     },
     "/healthz": {
       "get": {
-        "description": "Responds with a successful status code to healthcheck requests",
+        "description": "Responds with a successful status code while Pocket ID serves requests, and with 503 once it shuts down",
         "operationId": "GET_/healthz",
         "responses": {
           "204": {
@@ -15217,6 +15217,31 @@
           }
         },
         "summary": "Responds to healthchecks",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/livez": {
+      "get": {
+        "description": "Responds with a successful status code as long as the process runs, also while Pocket ID starts, which can include a long database migration, and while it shuts down",
+        "operationId": "GET_/livez",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Responds to liveness checks",
         "tags": [
           "Health"
         ]
