@@ -387,6 +387,10 @@
             "maxLength": 1000,
             "type": "string"
           },
+          "icon": {
+            "maxLength": 64,
+            "type": "string"
+          },
           "id": {
             "type": "string"
           },
@@ -596,6 +600,12 @@
               "null"
             ]
           },
+          "deviceCodeEnabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "disabled": {
             "type": "boolean"
           },
@@ -706,6 +716,9 @@
           "credentials": {
             "$ref": "#/components/schemas/OidcClientCredentialsDto"
           },
+          "deviceCodeEnabled": {
+            "type": "boolean"
+          },
           "disabled": {
             "type": "boolean"
           },
@@ -773,6 +786,7 @@
           "claimMappingPolicyId",
           "clientType",
           "credentials",
+          "deviceCodeEnabled",
           "disabled",
           "hasDarkLogo",
           "hasLogo",
@@ -841,6 +855,9 @@
           "credentials": {
             "$ref": "#/components/schemas/OidcClientCredentialsDto"
           },
+          "deviceCodeEnabled": {
+            "type": "boolean"
+          },
           "disabled": {
             "type": "boolean"
           },
@@ -907,6 +924,7 @@
           "claimMappingPolicyId",
           "clientType",
           "credentials",
+          "deviceCodeEnabled",
           "disabled",
           "hasDarkLogo",
           "hasLogo",
@@ -1128,6 +1146,12 @@
               "null"
             ]
           },
+          "deviceCodeEnabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "disabled": {
             "type": "boolean"
           },
@@ -1230,6 +1254,9 @@
           "credentials": {
             "$ref": "#/components/schemas/OidcClientCredentialsDto"
           },
+          "deviceCodeEnabled": {
+            "type": "boolean"
+          },
           "disabled": {
             "type": "boolean"
           },
@@ -1297,6 +1324,7 @@
           "claimMappingPolicyId",
           "clientType",
           "credentials",
+          "deviceCodeEnabled",
           "disabled",
           "hasDarkLogo",
           "hasLogo",
@@ -1351,6 +1379,9 @@
           "credentials": {
             "$ref": "#/components/schemas/OidcClientCredentialsDto"
           },
+          "deviceCodeEnabled": {
+            "type": "boolean"
+          },
           "disabled": {
             "type": "boolean"
           },
@@ -1418,6 +1449,7 @@
           "claimMappingPolicyId",
           "clientType",
           "credentials",
+          "deviceCodeEnabled",
           "disabled",
           "hasDarkLogo",
           "hasLogo",
@@ -2585,6 +2617,10 @@
               "null"
             ]
           },
+          "icon": {
+            "maxLength": 64,
+            "type": "string"
+          },
           "key": {
             "maxLength": 128,
             "minLength": 1,
@@ -2613,6 +2649,9 @@
               "null"
             ]
           },
+          "icon": {
+            "type": "string"
+          },
           "id": {
             "type": "string"
           },
@@ -2625,6 +2664,7 @@
         },
         "required": [
           "allowedForCimdClients",
+          "icon",
           "id",
           "key",
           "name"
@@ -8302,6 +8342,12 @@
                       "null"
                     ]
                   },
+                  "deviceCodeEnabled": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "disabled": {
                     "type": "boolean"
                   },
@@ -8394,6 +8440,12 @@
                   "darkLogoUrl": {
                     "type": [
                       "string",
+                      "null"
+                    ]
+                  },
+                  "deviceCodeEnabled": {
+                    "type": [
+                      "boolean",
                       "null"
                     ]
                   },
@@ -9544,6 +9596,10 @@
                     "maxLength": 1000,
                     "type": "string"
                   },
+                  "icon": {
+                    "maxLength": 64,
+                    "type": "string"
+                  },
                   "id": {
                     "type": "string"
                   },
@@ -9577,6 +9633,10 @@
                   },
                   "description": {
                     "maxLength": 1000,
+                    "type": "string"
+                  },
+                  "icon": {
+                    "maxLength": 64,
                     "type": "string"
                   },
                   "id": {

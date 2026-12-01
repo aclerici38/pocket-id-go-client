@@ -1389,6 +1389,7 @@ type CustomClaimDto struct {
 type CustomScopeDto struct {
 	CreatedAt   time.Time `json:"createdAt"`
 	Description string    `json:"description"`
+	Icon        string    `json:"icon"`
 	ID          string    `json:"id"`
 	Key         string    `json:"key"`
 	Name        string    `json:"name"`
@@ -1399,6 +1400,7 @@ type CustomScopeDto struct {
 type CustomScopeInputDto struct {
 	CreatedAt   *time.Time                  `json:"createdAt,omitempty"`
 	Description string                      `json:"description"`
+	Icon        *string                     `json:"icon,omitempty"`
 	ID          *string                     `json:"id,omitempty"`
 	Key         string                      `json:"key"`
 	Name        string                      `json:"name"`
@@ -1486,6 +1488,7 @@ type OIDCClientCreateDto struct {
 	ClaimMappingPolicyID                *string                        `json:"claimMappingPolicyId,omitempty"`
 	Credentials                         *OIDCClientCredentialsInputDto `json:"credentials,omitempty"`
 	DarkLogoURL                         nullable.Nullable[string]      `json:"darkLogoUrl,omitempty"`
+	DeviceCodeEnabled                   nullable.Nullable[bool]        `json:"deviceCodeEnabled,omitempty"`
 	Disabled                            *bool                          `json:"disabled,omitempty"`
 	HasDarkLogo                         *bool                          `json:"hasDarkLogo,omitempty"`
 	HasLogo                             *bool                          `json:"hasLogo,omitempty"`
@@ -1514,6 +1517,7 @@ type OIDCClientCreatedDto struct {
 	ClientType                          string                      `json:"clientType"`
 	CreatedSecret                       *OIDCClientSecretCreatedDto `json:"createdSecret,omitempty"`
 	Credentials                         OIDCClientCredentialsDto    `json:"credentials"`
+	DeviceCodeEnabled                   bool                        `json:"deviceCodeEnabled"`
 	Disabled                            bool                        `json:"disabled"`
 	HasDarkLogo                         bool                        `json:"hasDarkLogo"`
 	HasLogo                             bool                        `json:"hasLogo"`
@@ -1552,6 +1556,7 @@ type OIDCClientDto struct {
 	ClaimMappingPolicyID                string                   `json:"claimMappingPolicyId"`
 	ClientType                          string                   `json:"clientType"`
 	Credentials                         OIDCClientCredentialsDto `json:"credentials"`
+	DeviceCodeEnabled                   bool                     `json:"deviceCodeEnabled"`
 	Disabled                            bool                     `json:"disabled"`
 	HasDarkLogo                         bool                     `json:"hasDarkLogo"`
 	HasLogo                             bool                     `json:"hasLogo"`
@@ -1650,6 +1655,7 @@ type OIDCClientUpdateDto struct {
 	ClaimMappingPolicyID                *string                        `json:"claimMappingPolicyId,omitempty"`
 	Credentials                         *OIDCClientCredentialsInputDto `json:"credentials,omitempty"`
 	DarkLogoURL                         nullable.Nullable[string]      `json:"darkLogoUrl,omitempty"`
+	DeviceCodeEnabled                   nullable.Nullable[bool]        `json:"deviceCodeEnabled,omitempty"`
 	Disabled                            *bool                          `json:"disabled,omitempty"`
 	HasDarkLogo                         *bool                          `json:"hasDarkLogo,omitempty"`
 	HasLogo                             *bool                          `json:"hasLogo,omitempty"`
@@ -1676,6 +1682,7 @@ type OIDCClientWithAllowedGroupsDto struct {
 	ClaimMappingPolicyID                string                   `json:"claimMappingPolicyId"`
 	ClientType                          string                   `json:"clientType"`
 	Credentials                         OIDCClientCredentialsDto `json:"credentials"`
+	DeviceCodeEnabled                   bool                     `json:"deviceCodeEnabled"`
 	Disabled                            bool                     `json:"disabled"`
 	HasDarkLogo                         bool                     `json:"hasDarkLogo"`
 	HasLogo                             bool                     `json:"hasLogo"`
@@ -1703,6 +1710,7 @@ type OIDCClientWithAllowedUserGroupsDto struct {
 	ClaimMappingPolicyID                string                   `json:"claimMappingPolicyId"`
 	ClientType                          string                   `json:"clientType"`
 	Credentials                         OIDCClientCredentialsDto `json:"credentials"`
+	DeviceCodeEnabled                   bool                     `json:"deviceCodeEnabled"`
 	Disabled                            bool                     `json:"disabled"`
 	HasDarkLogo                         bool                     `json:"hasDarkLogo"`
 	HasLogo                             bool                     `json:"hasLogo"`
@@ -2034,6 +2042,7 @@ type APIKeyUpdateDto struct {
 // APIPermissionInputDto defines model for apiPermissionInputDto.
 type APIPermissionInputDto struct {
 	Description nullable.Nullable[string] `json:"description,omitempty"`
+	Icon        *string                   `json:"icon,omitempty"`
 	Key         string                    `json:"key"`
 	Name        string                    `json:"name"`
 }
@@ -2042,6 +2051,7 @@ type APIPermissionInputDto struct {
 type APIPermissionResponseDto struct {
 	AllowedForCIMDClients bool   `json:"allowedForCimdClients"`
 	Description           string `json:"description"`
+	Icon                  string `json:"icon"`
 	ID                    string `json:"id"`
 	Key                   string `json:"key"`
 	Name                  string `json:"name"`
@@ -2770,6 +2780,7 @@ type PatchOIDCClientJSONBody struct {
 	ClaimMappingPolicyID                *string                        `json:"claimMappingPolicyId,omitempty"`
 	Credentials                         *OIDCClientCredentialsInputDto `json:"credentials,omitempty"`
 	DarkLogoURL                         nullable.Nullable[string]      `json:"darkLogoUrl,omitempty"`
+	DeviceCodeEnabled                   nullable.Nullable[bool]        `json:"deviceCodeEnabled,omitempty"`
 	Disabled                            *bool                          `json:"disabled,omitempty"`
 	HasDarkLogo                         *bool                          `json:"hasDarkLogo,omitempty"`
 	HasLogo                             *bool                          `json:"hasLogo,omitempty"`
@@ -2839,6 +2850,7 @@ type ListCustomOIDCScopesParamsSortDirection string
 type PatchCustomOIDCScopeJSONBody struct {
 	CreatedAt   *time.Time                  `json:"createdAt,omitempty"`
 	Description *string                     `json:"description,omitempty"`
+	Icon        *string                     `json:"icon,omitempty"`
 	ID          *string                     `json:"id,omitempty"`
 	Key         *string                     `json:"key,omitempty"`
 	Name        *string                     `json:"name,omitempty"`
