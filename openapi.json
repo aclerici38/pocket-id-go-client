@@ -1828,6 +1828,9 @@
           "oidcClientId": {
             "type": "string"
           },
+          "skipCertVerify": {
+            "type": "boolean"
+          },
           "token": {
             "type": [
               "string",
@@ -1862,6 +1865,9 @@
               "string",
               "null"
             ]
+          },
+          "skipCertVerify": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -1869,7 +1875,8 @@
           "endpoint",
           "hasToken",
           "id",
-          "lastSyncedAt"
+          "lastSyncedAt",
+          "skipCertVerify"
         ],
         "type": "object"
       },
@@ -10126,6 +10133,9 @@
                   "oidcClientId": {
                     "type": "string"
                   },
+                  "skipCertVerify": {
+                    "type": "boolean"
+                  },
                   "token": {
                     "type": [
                       "string",
@@ -10144,6 +10154,9 @@
                   },
                   "oidcClientId": {
                     "type": "string"
+                  },
+                  "skipCertVerify": {
+                    "type": "boolean"
                   },
                   "token": {
                     "type": [

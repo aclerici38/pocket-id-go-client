@@ -1835,18 +1835,20 @@ type PublicAppConfigVariableDto struct {
 
 // SCIMServiceProviderCreateDTO defines model for ScimServiceProviderCreateDTO.
 type SCIMServiceProviderCreateDTO struct {
-	Endpoint     string                    `json:"endpoint"`
-	OIDCClientID string                    `json:"oidcClientId"`
-	Token        nullable.Nullable[string] `json:"token,omitempty"`
+	Endpoint       string                    `json:"endpoint"`
+	OIDCClientID   string                    `json:"oidcClientId"`
+	SkipCertVerify *bool                     `json:"skipCertVerify,omitempty"`
+	Token          nullable.Nullable[string] `json:"token,omitempty"`
 }
 
 // SCIMServiceProviderDTO defines model for ScimServiceProviderDTO.
 type SCIMServiceProviderDTO struct {
-	CreatedAt    time.Time  `json:"createdAt"`
-	Endpoint     string     `json:"endpoint"`
-	HasToken     bool       `json:"hasToken"`
-	ID           string     `json:"id"`
-	LastSyncedAt *time.Time `json:"lastSyncedAt,omitempty"`
+	CreatedAt      time.Time  `json:"createdAt"`
+	Endpoint       string     `json:"endpoint"`
+	HasToken       bool       `json:"hasToken"`
+	ID             string     `json:"id"`
+	LastSyncedAt   *time.Time `json:"lastSyncedAt,omitempty"`
+	SkipCertVerify bool       `json:"skipCertVerify"`
 }
 
 // Status defines model for Status.
@@ -2892,9 +2894,10 @@ type ListAuthorizedClientsForUserParamsSortDirection string
 
 // PatchSCIMServiceProviderJSONBody defines body for PatchSCIMServiceProvider for application/json ContentType.
 type PatchSCIMServiceProviderJSONBody struct {
-	Endpoint     *string                   `json:"endpoint,omitempty"`
-	OIDCClientID *string                   `json:"oidcClientId,omitempty"`
-	Token        nullable.Nullable[string] `json:"token,omitempty"`
+	Endpoint       *string                   `json:"endpoint,omitempty"`
+	OIDCClientID   *string                   `json:"oidcClientId,omitempty"`
+	SkipCertVerify *bool                     `json:"skipCertVerify,omitempty"`
+	Token          nullable.Nullable[string] `json:"token,omitempty"`
 }
 
 // ListSignupTokensParams defines parameters for ListSignupTokens.
