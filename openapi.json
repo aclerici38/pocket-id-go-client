@@ -74,21 +74,6 @@
           "cimdUrlAllowlist": {
             "type": "string"
           },
-          "emailApiKeyExpirationEnabled": {
-            "type": "string"
-          },
-          "emailLoginNotificationMode": {
-            "enum": [
-              "disabled",
-              "always",
-              "ipAndUserAgent",
-              "browserRecognition"
-            ],
-            "type": "string"
-          },
-          "emailOneTimeAccessAsAdminEnabled": {
-            "type": "string"
-          },
           "emailOneTimeAccessAsUnauthenticatedEnabled": {
             "type": "string"
           },
@@ -187,6 +172,9 @@
           "signupDefaultUserGroupIDs": {
             "type": "string"
           },
+          "smtpEnabled": {
+            "type": "string"
+          },
           "smtpFrom": {
             "type": "string"
           },
@@ -250,6 +238,7 @@
           "allowOwnAccountEdit",
           "allowUserSignups",
           "requireUserEmail",
+          "smtpEnabled",
           "smtpTls",
           "smtpSkipCertVerify",
           "ldapEnabled",
@@ -260,10 +249,7 @@
           "webauthnAllowSyncedPasskeys",
           "webauthnAuthenticatorAttachment",
           "webauthnAttestation",
-          "emailOneTimeAccessAsAdminEnabled",
           "emailOneTimeAccessAsUnauthenticatedEnabled",
-          "emailLoginNotificationMode",
-          "emailApiKeyExpirationEnabled",
           "emailVerification",
           "autoCreateOidcClientSecret"
         ],
@@ -1822,6 +1808,9 @@
       },
       "ScimServiceProviderCreateDTO": {
         "properties": {
+          "disabled": {
+            "type": "boolean"
+          },
           "endpoint": {
             "type": "string"
           },
@@ -1850,6 +1839,9 @@
             "format": "date-time",
             "type": "string"
           },
+          "disabled": {
+            "type": "boolean"
+          },
           "endpoint": {
             "type": "string"
           },
@@ -1872,6 +1864,7 @@
         },
         "required": [
           "createdAt",
+          "disabled",
           "endpoint",
           "hasToken",
           "id",
@@ -2202,6 +2195,28 @@
         },
         "required": [
           "userIds"
+        ],
+        "type": "object"
+      },
+      "UserPreferencesDto": {
+        "properties": {
+          "apiKeyExpiryEmails": {
+            "type": "boolean"
+          },
+          "emailLoginCodes": {
+            "type": "boolean"
+          },
+          "signInNotifications": {
+            "enum": [
+              "disabled",
+              "always",
+              "unrecognizedBrowser"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "signInNotifications"
         ],
         "type": "object"
       },
@@ -5712,21 +5727,6 @@
                   "cimdUrlAllowlist": {
                     "type": "string"
                   },
-                  "emailApiKeyExpirationEnabled": {
-                    "type": "string"
-                  },
-                  "emailLoginNotificationMode": {
-                    "enum": [
-                      "disabled",
-                      "always",
-                      "ipAndUserAgent",
-                      "browserRecognition"
-                    ],
-                    "type": "string"
-                  },
-                  "emailOneTimeAccessAsAdminEnabled": {
-                    "type": "string"
-                  },
                   "emailOneTimeAccessAsUnauthenticatedEnabled": {
                     "type": "string"
                   },
@@ -5823,6 +5823,9 @@
                     "type": "string"
                   },
                   "signupDefaultUserGroupIDs": {
+                    "type": "string"
+                  },
+                  "smtpEnabled": {
                     "type": "string"
                   },
                   "smtpFrom": {
@@ -5911,21 +5914,6 @@
                   "cimdUrlAllowlist": {
                     "type": "string"
                   },
-                  "emailApiKeyExpirationEnabled": {
-                    "type": "string"
-                  },
-                  "emailLoginNotificationMode": {
-                    "enum": [
-                      "disabled",
-                      "always",
-                      "ipAndUserAgent",
-                      "browserRecognition"
-                    ],
-                    "type": "string"
-                  },
-                  "emailOneTimeAccessAsAdminEnabled": {
-                    "type": "string"
-                  },
                   "emailOneTimeAccessAsUnauthenticatedEnabled": {
                     "type": "string"
                   },
@@ -6022,6 +6010,9 @@
                     "type": "string"
                   },
                   "signupDefaultUserGroupIDs": {
+                    "type": "string"
+                  },
+                  "smtpEnabled": {
                     "type": "string"
                   },
                   "smtpFrom": {
@@ -10127,6 +10118,9 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "disabled": {
+                    "type": "boolean"
+                  },
                   "endpoint": {
                     "type": "string"
                   },
@@ -10149,6 +10143,9 @@
             "application/merge-patch+json": {
               "schema": {
                 "properties": {
+                  "disabled": {
+                    "type": "boolean"
+                  },
                   "endpoint": {
                     "type": "string"
                   },
@@ -14949,6 +14946,206 @@
           }
         ],
         "summary": "Get pending email change",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/users/me/preferences": {
+      "get": {
+        "description": "Retrieve which emails the currently authenticated user gets and whether they may request login codes by email",
+        "operationId": "GET_/api/users/me/preferences",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPreferencesDto"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "account:read"
+            ]
+          },
+          {
+            "oauth2": [
+              "account:read"
+            ]
+          },
+          {
+            "session": [
+              "account:read"
+            ]
+          }
+        ],
+        "summary": "Get current user preferences",
+        "tags": [
+          "Users"
+        ]
+      },
+      "patch": {
+        "description": "Update the currently authenticated user's preferences, where PATCH changes only the fields in the body",
+        "operationId": "PATCH_/api/users/me/preferences",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "apiKeyExpiryEmails": {
+                    "type": "boolean"
+                  },
+                  "emailLoginCodes": {
+                    "type": "boolean"
+                  },
+                  "signInNotifications": {
+                    "enum": [
+                      "disabled",
+                      "always",
+                      "unrecognizedBrowser"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "application/merge-patch+json": {
+              "schema": {
+                "properties": {
+                  "apiKeyExpiryEmails": {
+                    "type": "boolean"
+                  },
+                  "emailLoginCodes": {
+                    "type": "boolean"
+                  },
+                  "signInNotifications": {
+                    "enum": [
+                      "disabled",
+                      "always",
+                      "unrecognizedBrowser"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPreferencesDto"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "account:write"
+            ]
+          },
+          {
+            "oauth2": [
+              "account:write"
+            ]
+          },
+          {
+            "session": [
+              "account:write"
+            ]
+          }
+        ],
+        "summary": "Update current user preferences",
+        "tags": [
+          "Users"
+        ]
+      },
+      "put": {
+        "description": "Update the currently authenticated user's preferences, where PATCH changes only the fields in the body",
+        "operationId": "PUT_/api/users/me/preferences",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPreferencesDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPreferencesDto"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "account:write"
+            ]
+          },
+          {
+            "oauth2": [
+              "account:write"
+            ]
+          },
+          {
+            "session": [
+              "account:write"
+            ]
+          }
+        ],
+        "summary": "Update current user preferences",
         "tags": [
           "Users"
         ]

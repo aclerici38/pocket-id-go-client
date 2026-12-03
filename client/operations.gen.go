@@ -84,6 +84,7 @@ var operations = map[string]string{
 	"GET /api/signup/setup":                                                 "CheckInitialAdminSetup",
 	"GET /api/users/me":                                                     "GetCurrentUser",
 	"GET /api/users/me/email-change":                                        "GetPendingEmailChange",
+	"GET /api/users/me/preferences":                                         "GetCurrentUserPreferences",
 	"GET /api/users/{id}/profile-picture.png":                               "GetUserProfilePicture",
 	"GET /api/version/current":                                              "GetCurrentDeployedVersionOfPocketID",
 	"GET /api/version/latest":                                               "GetLatestAvailableVersionOfPocketID",
@@ -99,6 +100,7 @@ var operations = map[string]string{
 	"PATCH /api/admin/users/{id}":                                           "PatchUser",
 	"PATCH /api/api-keys/{id}":                                              "PatchAPIKey",
 	"PATCH /api/users/me":                                                   "PatchCurrentUser",
+	"PATCH /api/users/me/preferences":                                       "PatchCurrentUserPreferences",
 	"POST /api/admin/apis":                                                  "CreateAPI",
 	"POST /api/admin/application-configuration/sync-ldap":                   "SynchronizeLDAP",
 	"POST /api/admin/application-configuration/test-email":                  "SendTestEmail",
@@ -158,6 +160,7 @@ var operations = map[string]string{
 	"PUT /api/admin/users/{id}/user-groups":                                 "UpdateUserGroups",
 	"PUT /api/api-keys/{id}":                                                "UpdateAPIKey",
 	"PUT /api/users/me":                                                     "UpdateCurrentUser",
+	"PUT /api/users/me/preferences":                                         "UpdateCurrentUserPreferences",
 	"PUT /api/users/me/profile-picture":                                     "UpdateCurrentUserProfilePicture",
 }
 var security = map[string]map[string][]string{
@@ -307,6 +310,9 @@ var security = map[string]map[string][]string{
 	"PUT /api/users/me":                                                     {"apiKey": {"account:write"}, "oauth2": {"account:write"}, "session": {"account:write"}},
 	"DELETE /api/users/me/email-change":                                     {"apiKey": {"account:write"}, "oauth2": {"account:write"}, "session": {"account:write"}},
 	"GET /api/users/me/email-change":                                        {"apiKey": {"account:read"}, "oauth2": {"account:read"}, "session": {"account:read"}},
+	"GET /api/users/me/preferences":                                         {"apiKey": {"account:read"}, "oauth2": {"account:read"}, "session": {"account:read"}},
+	"PATCH /api/users/me/preferences":                                       {"apiKey": {"account:write"}, "oauth2": {"account:write"}, "session": {"account:write"}},
+	"PUT /api/users/me/preferences":                                         {"apiKey": {"account:write"}, "oauth2": {"account:write"}, "session": {"account:write"}},
 	"DELETE /api/users/me/profile-picture":                                  {"apiKey": {"account:write"}, "oauth2": {"account:write"}, "session": {"account:write"}},
 	"PUT /api/users/me/profile-picture":                                     {"apiKey": {"account:write"}, "oauth2": {"account:write"}, "session": {"account:write"}},
 	"POST /api/users/me/send-email-verification":                            {"apiKey": {"account:write"}, "oauth2": {"account:write"}, "session": {"account:write"}},

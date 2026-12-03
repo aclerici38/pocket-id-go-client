@@ -38,30 +38,6 @@ func (e AppConfigUpdateDtoAllowUserSignups) Valid() bool {
 	}
 }
 
-// Defines values for AppConfigUpdateDtoEmailLoginNotificationMode.
-const (
-	AppConfigUpdateDtoEmailLoginNotificationModeAlways             AppConfigUpdateDtoEmailLoginNotificationMode = "always"
-	AppConfigUpdateDtoEmailLoginNotificationModeBrowserRecognition AppConfigUpdateDtoEmailLoginNotificationMode = "browserRecognition"
-	AppConfigUpdateDtoEmailLoginNotificationModeDisabled           AppConfigUpdateDtoEmailLoginNotificationMode = "disabled"
-	AppConfigUpdateDtoEmailLoginNotificationModeIPAndUserAgent     AppConfigUpdateDtoEmailLoginNotificationMode = "ipAndUserAgent"
-)
-
-// Valid indicates whether the value is a known member of the AppConfigUpdateDtoEmailLoginNotificationMode enum.
-func (e AppConfigUpdateDtoEmailLoginNotificationMode) Valid() bool {
-	switch e {
-	case AppConfigUpdateDtoEmailLoginNotificationModeAlways:
-		return true
-	case AppConfigUpdateDtoEmailLoginNotificationModeBrowserRecognition:
-		return true
-	case AppConfigUpdateDtoEmailLoginNotificationModeDisabled:
-		return true
-	case AppConfigUpdateDtoEmailLoginNotificationModeIPAndUserAgent:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AppConfigUpdateDtoEmailVerification.
 const (
 	AppConfigUpdateDtoEmailVerificationDisabled AppConfigUpdateDtoEmailVerification = "disabled"
@@ -206,6 +182,48 @@ func (e OIDCClaimMappingInputDtoSourceType) Valid() bool {
 	case OIDCClaimMappingInputDtoSourceTypeStatic:
 		return true
 	case OIDCClaimMappingInputDtoSourceTypeUserField:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserPreferencesDtoSignInNotifications.
+const (
+	UserPreferencesDtoSignInNotificationsAlways              UserPreferencesDtoSignInNotifications = "always"
+	UserPreferencesDtoSignInNotificationsDisabled            UserPreferencesDtoSignInNotifications = "disabled"
+	UserPreferencesDtoSignInNotificationsUnrecognizedBrowser UserPreferencesDtoSignInNotifications = "unrecognizedBrowser"
+)
+
+// Valid indicates whether the value is a known member of the UserPreferencesDtoSignInNotifications enum.
+func (e UserPreferencesDtoSignInNotifications) Valid() bool {
+	switch e {
+	case UserPreferencesDtoSignInNotificationsAlways:
+		return true
+	case UserPreferencesDtoSignInNotificationsDisabled:
+		return true
+	case UserPreferencesDtoSignInNotificationsUnrecognizedBrowser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserPreferencesInputDtoSignInNotifications.
+const (
+	UserPreferencesInputDtoSignInNotificationsAlways              UserPreferencesInputDtoSignInNotifications = "always"
+	UserPreferencesInputDtoSignInNotificationsDisabled            UserPreferencesInputDtoSignInNotifications = "disabled"
+	UserPreferencesInputDtoSignInNotificationsUnrecognizedBrowser UserPreferencesInputDtoSignInNotifications = "unrecognizedBrowser"
+)
+
+// Valid indicates whether the value is a known member of the UserPreferencesInputDtoSignInNotifications enum.
+func (e UserPreferencesInputDtoSignInNotifications) Valid() bool {
+	switch e {
+	case UserPreferencesInputDtoSignInNotificationsAlways:
+		return true
+	case UserPreferencesInputDtoSignInNotificationsDisabled:
+		return true
+	case UserPreferencesInputDtoSignInNotificationsUnrecognizedBrowser:
 		return true
 	default:
 		return false
@@ -449,30 +467,6 @@ func (e PatchApplicationConfigurationsJSONBodyAllowUserSignups) Valid() bool {
 	case PatchApplicationConfigurationsJSONBodyAllowUserSignupsOpen:
 		return true
 	case PatchApplicationConfigurationsJSONBodyAllowUserSignupsWithToken:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode.
-const (
-	PatchApplicationConfigurationsJSONBodyEmailLoginNotificationModeAlways             PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode = "always"
-	PatchApplicationConfigurationsJSONBodyEmailLoginNotificationModeBrowserRecognition PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode = "browserRecognition"
-	PatchApplicationConfigurationsJSONBodyEmailLoginNotificationModeDisabled           PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode = "disabled"
-	PatchApplicationConfigurationsJSONBodyEmailLoginNotificationModeIPAndUserAgent     PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode = "ipAndUserAgent"
-)
-
-// Valid indicates whether the value is a known member of the PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode enum.
-func (e PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode) Valid() bool {
-	switch e {
-	case PatchApplicationConfigurationsJSONBodyEmailLoginNotificationModeAlways:
-		return true
-	case PatchApplicationConfigurationsJSONBodyEmailLoginNotificationModeBrowserRecognition:
-		return true
-	case PatchApplicationConfigurationsJSONBodyEmailLoginNotificationModeDisabled:
-		return true
-	case PatchApplicationConfigurationsJSONBodyEmailLoginNotificationModeIPAndUserAgent:
 		return true
 	default:
 		return false
@@ -1262,6 +1256,27 @@ func (e ListAccessibleOIDCClientsForCurrentUserParamsSortDirection) Valid() bool
 	}
 }
 
+// Defines values for PatchCurrentUserPreferencesJSONBodySignInNotifications.
+const (
+	PatchCurrentUserPreferencesJSONBodySignInNotificationsAlways              PatchCurrentUserPreferencesJSONBodySignInNotifications = "always"
+	PatchCurrentUserPreferencesJSONBodySignInNotificationsDisabled            PatchCurrentUserPreferencesJSONBodySignInNotifications = "disabled"
+	PatchCurrentUserPreferencesJSONBodySignInNotificationsUnrecognizedBrowser PatchCurrentUserPreferencesJSONBodySignInNotifications = "unrecognizedBrowser"
+)
+
+// Valid indicates whether the value is a known member of the PatchCurrentUserPreferencesJSONBodySignInNotifications enum.
+func (e PatchCurrentUserPreferencesJSONBodySignInNotifications) Valid() bool {
+	switch e {
+	case PatchCurrentUserPreferencesJSONBodySignInNotificationsAlways:
+		return true
+	case PatchCurrentUserPreferencesJSONBodySignInNotificationsDisabled:
+		return true
+	case PatchCurrentUserPreferencesJSONBodySignInNotificationsUnrecognizedBrowser:
+		return true
+	default:
+		return false
+	}
+}
+
 // AccessibleOIDCClientDto defines model for AccessibleOidcClientDto.
 type AccessibleOIDCClientDto struct {
 	ClientType               string     `json:"clientType"`
@@ -1282,9 +1297,6 @@ type AppConfigUpdateDto struct {
 	Appearance                                 *string                                           `json:"appearance,omitempty"`
 	AutoCreateOIDCClientSecret                 string                                            `json:"autoCreateOidcClientSecret"`
 	CIMDURLAllowlist                           *string                                           `json:"cimdUrlAllowlist,omitempty"`
-	EmailAPIKeyExpirationEnabled               string                                            `json:"emailApiKeyExpirationEnabled"`
-	EmailLoginNotificationMode                 AppConfigUpdateDtoEmailLoginNotificationMode      `json:"emailLoginNotificationMode"`
-	EmailOneTimeAccessAsAdminEnabled           string                                            `json:"emailOneTimeAccessAsAdminEnabled"`
 	EmailOneTimeAccessAsUnauthenticatedEnabled string                                            `json:"emailOneTimeAccessAsUnauthenticatedEnabled"`
 	EmailVerification                          AppConfigUpdateDtoEmailVerification               `json:"emailVerification"`
 	EmailsVerified                             string                                            `json:"emailsVerified"`
@@ -1316,6 +1328,7 @@ type AppConfigUpdateDto struct {
 	SessionDuration                            string                                            `json:"sessionDuration"`
 	SignupDefaultCustomClaims                  *string                                           `json:"signupDefaultCustomClaims,omitempty"`
 	SignupDefaultUserGroupIDs                  *string                                           `json:"signupDefaultUserGroupIDs,omitempty"`
+	SMTPEnabled                                string                                            `json:"smtpEnabled"`
 	SMTPFrom                                   *string                                           `json:"smtpFrom,omitempty"`
 	SMTPHost                                   *string                                           `json:"smtpHost,omitempty"`
 	SMTPPassword                               *string                                           `json:"smtpPassword,omitempty"`
@@ -1331,9 +1344,6 @@ type AppConfigUpdateDto struct {
 
 // AppConfigUpdateDtoAllowUserSignups defines model for AppConfigUpdateDto.AllowUserSignups.
 type AppConfigUpdateDtoAllowUserSignups string
-
-// AppConfigUpdateDtoEmailLoginNotificationMode defines model for AppConfigUpdateDto.EmailLoginNotificationMode.
-type AppConfigUpdateDtoEmailLoginNotificationMode string
 
 // AppConfigUpdateDtoEmailVerification defines model for AppConfigUpdateDto.EmailVerification.
 type AppConfigUpdateDtoEmailVerification string
@@ -1835,6 +1845,7 @@ type PublicAppConfigVariableDto struct {
 
 // SCIMServiceProviderCreateDTO defines model for ScimServiceProviderCreateDTO.
 type SCIMServiceProviderCreateDTO struct {
+	Disabled       *bool                     `json:"disabled,omitempty"`
 	Endpoint       string                    `json:"endpoint"`
 	OIDCClientID   string                    `json:"oidcClientId"`
 	SkipCertVerify *bool                     `json:"skipCertVerify,omitempty"`
@@ -1844,6 +1855,7 @@ type SCIMServiceProviderCreateDTO struct {
 // SCIMServiceProviderDTO defines model for ScimServiceProviderDTO.
 type SCIMServiceProviderDTO struct {
 	CreatedAt      time.Time  `json:"createdAt"`
+	Disabled       bool       `json:"disabled"`
 	Endpoint       string     `json:"endpoint"`
 	HasToken       bool       `json:"hasToken"`
 	ID             string     `json:"id"`
@@ -1930,6 +1942,26 @@ type UserGroupUpdateAllowedOIDCClientsDto struct {
 type UserGroupUpdateUsersDto struct {
 	UserIDs []string `json:"userIds"`
 }
+
+// UserPreferencesDto defines model for UserPreferencesDto.
+type UserPreferencesDto struct {
+	APIKeyExpiryEmails  bool                                  `json:"apiKeyExpiryEmails"`
+	EmailLoginCodes     bool                                  `json:"emailLoginCodes"`
+	SignInNotifications UserPreferencesDtoSignInNotifications `json:"signInNotifications"`
+}
+
+// UserPreferencesDtoSignInNotifications defines model for UserPreferencesDto.SignInNotifications.
+type UserPreferencesDtoSignInNotifications string
+
+// UserPreferencesInputDto defines model for UserPreferencesInputDto.
+type UserPreferencesInputDto struct {
+	APIKeyExpiryEmails  *bool                                      `json:"apiKeyExpiryEmails,omitempty"`
+	EmailLoginCodes     *bool                                      `json:"emailLoginCodes,omitempty"`
+	SignInNotifications UserPreferencesInputDtoSignInNotifications `json:"signInNotifications"`
+}
+
+// UserPreferencesInputDtoSignInNotifications defines model for UserPreferencesInputDto.SignInNotifications.
+type UserPreferencesInputDtoSignInNotifications string
 
 // UserUpdateUserGroupDto defines model for UserUpdateUserGroupDto.
 type UserUpdateUserGroupDto struct {
@@ -2482,9 +2514,6 @@ type PatchApplicationConfigurationsJSONBody struct {
 	Appearance                                 *string                                                                `json:"appearance,omitempty"`
 	AutoCreateOIDCClientSecret                 *string                                                                `json:"autoCreateOidcClientSecret,omitempty"`
 	CIMDURLAllowlist                           *string                                                                `json:"cimdUrlAllowlist,omitempty"`
-	EmailAPIKeyExpirationEnabled               *string                                                                `json:"emailApiKeyExpirationEnabled,omitempty"`
-	EmailLoginNotificationMode                 *PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode      `json:"emailLoginNotificationMode,omitempty"`
-	EmailOneTimeAccessAsAdminEnabled           *string                                                                `json:"emailOneTimeAccessAsAdminEnabled,omitempty"`
 	EmailOneTimeAccessAsUnauthenticatedEnabled *string                                                                `json:"emailOneTimeAccessAsUnauthenticatedEnabled,omitempty"`
 	EmailVerification                          *PatchApplicationConfigurationsJSONBodyEmailVerification               `json:"emailVerification,omitempty"`
 	EmailsVerified                             *string                                                                `json:"emailsVerified,omitempty"`
@@ -2516,6 +2545,7 @@ type PatchApplicationConfigurationsJSONBody struct {
 	SessionDuration                            *string                                                                `json:"sessionDuration,omitempty"`
 	SignupDefaultCustomClaims                  *string                                                                `json:"signupDefaultCustomClaims,omitempty"`
 	SignupDefaultUserGroupIDs                  *string                                                                `json:"signupDefaultUserGroupIDs,omitempty"`
+	SMTPEnabled                                *string                                                                `json:"smtpEnabled,omitempty"`
 	SMTPFrom                                   *string                                                                `json:"smtpFrom,omitempty"`
 	SMTPHost                                   *string                                                                `json:"smtpHost,omitempty"`
 	SMTPPassword                               *string                                                                `json:"smtpPassword,omitempty"`
@@ -2531,9 +2561,6 @@ type PatchApplicationConfigurationsJSONBody struct {
 
 // PatchApplicationConfigurationsJSONBodyAllowUserSignups defines model for PatchApplicationConfigurationsJSONBody.AllowUserSignups.
 type PatchApplicationConfigurationsJSONBodyAllowUserSignups string
-
-// PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode defines model for PatchApplicationConfigurationsJSONBody.EmailLoginNotificationMode.
-type PatchApplicationConfigurationsJSONBodyEmailLoginNotificationMode string
 
 // PatchApplicationConfigurationsJSONBodyEmailVerification defines model for PatchApplicationConfigurationsJSONBody.EmailVerification.
 type PatchApplicationConfigurationsJSONBodyEmailVerification string
@@ -2894,6 +2921,7 @@ type ListAuthorizedClientsForUserParamsSortDirection string
 
 // PatchSCIMServiceProviderJSONBody defines body for PatchSCIMServiceProvider for application/json ContentType.
 type PatchSCIMServiceProviderJSONBody struct {
+	Disabled       *bool                     `json:"disabled,omitempty"`
 	Endpoint       *string                   `json:"endpoint,omitempty"`
 	OIDCClientID   *string                   `json:"oidcClientId,omitempty"`
 	SkipCertVerify *bool                     `json:"skipCertVerify,omitempty"`
@@ -3208,6 +3236,16 @@ type PatchCurrentUserJSONBody struct {
 	Username      *string                     `json:"username,omitempty"`
 }
 
+// PatchCurrentUserPreferencesJSONBody defines body for PatchCurrentUserPreferences for application/json ContentType.
+type PatchCurrentUserPreferencesJSONBody struct {
+	APIKeyExpiryEmails  *bool                                                   `json:"apiKeyExpiryEmails,omitempty"`
+	EmailLoginCodes     *bool                                                   `json:"emailLoginCodes,omitempty"`
+	SignInNotifications *PatchCurrentUserPreferencesJSONBodySignInNotifications `json:"signInNotifications,omitempty"`
+}
+
+// PatchCurrentUserPreferencesJSONBodySignInNotifications defines model for PatchCurrentUserPreferencesJSONBody.SignInNotifications.
+type PatchCurrentUserPreferencesJSONBodySignInNotifications string
+
 // UpdateCurrentUserProfilePictureMultipartBody defines body for UpdateCurrentUserProfilePicture for multipart/form-data ContentType.
 type UpdateCurrentUserProfilePictureMultipartBody struct {
 	// File Profile picture image file (PNG, JPG, or JPEG)
@@ -3387,6 +3425,12 @@ type PatchCurrentUserJSONRequestBody PatchCurrentUserJSONBody
 
 // UpdateCurrentUserJSONRequestBody defines body for UpdateCurrentUser for application/json ContentType.
 type UpdateCurrentUserJSONRequestBody = UserCreateDto
+
+// PatchCurrentUserPreferencesJSONRequestBody defines body for PatchCurrentUserPreferences for application/json ContentType.
+type PatchCurrentUserPreferencesJSONRequestBody PatchCurrentUserPreferencesJSONBody
+
+// UpdateCurrentUserPreferencesJSONRequestBody defines body for UpdateCurrentUserPreferences for application/json ContentType.
+type UpdateCurrentUserPreferencesJSONRequestBody = UserPreferencesInputDto
 
 // UpdateCurrentUserProfilePictureMultipartRequestBody defines body for UpdateCurrentUserProfilePicture for multipart/form-data ContentType.
 type UpdateCurrentUserProfilePictureMultipartRequestBody UpdateCurrentUserProfilePictureMultipartBody
@@ -5397,6 +5441,59 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/users/me/email-change (the `GetPendingEmailChange` operationId).
 	GetPendingEmailChange(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCurrentUserPreferences Get current user preferences
+	//
+	// Retrieve which emails the currently authenticated user gets and whether they may request login codes by email.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:read`.
+	//
+	// Corresponds with GET /api/users/me/preferences (the `GetCurrentUserPreferences` operationId).
+	GetCurrentUserPreferences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchCurrentUserPreferencesWithBody Update current user preferences
+	//
+	// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/users/me/preferences (the `PatchCurrentUserPreferences` operationId).
+	PatchCurrentUserPreferencesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchCurrentUserPreferences Update current user preferences
+	//
+	// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/users/me/preferences (the `PatchCurrentUserPreferences` operationId).
+	PatchCurrentUserPreferences(ctx context.Context, body PatchCurrentUserPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateCurrentUserPreferencesWithBody Update current user preferences
+	//
+	// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/users/me/preferences (the `UpdateCurrentUserPreferences` operationId).
+	UpdateCurrentUserPreferencesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateCurrentUserPreferences Update current user preferences
+	//
+	// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/users/me/preferences (the `UpdateCurrentUserPreferences` operationId).
+	UpdateCurrentUserPreferences(ctx context.Context, body UpdateCurrentUserPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ResetCurrentUserProfilePicture Reset current user's profile picture
 	//
@@ -9370,6 +9467,109 @@ func (c *Client) CancelPendingEmailChange(ctx context.Context, reqEditors ...Req
 // Corresponds with GET /api/users/me/email-change (the `GetPendingEmailChange` operationId).
 func (c *Client) GetPendingEmailChange(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPendingEmailChangeRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCurrentUserPreferences Get current user preferences
+//
+// Retrieve which emails the currently authenticated user gets and whether they may request login codes by email.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:read`.
+//
+// Corresponds with GET /api/users/me/preferences (the `GetCurrentUserPreferences` operationId).
+func (c *Client) GetCurrentUserPreferences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCurrentUserPreferencesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchCurrentUserPreferencesWithBody Update current user preferences
+//
+// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/users/me/preferences (the `PatchCurrentUserPreferences` operationId).
+func (c *Client) PatchCurrentUserPreferencesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchCurrentUserPreferencesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchCurrentUserPreferences Update current user preferences
+//
+// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/users/me/preferences (the `PatchCurrentUserPreferences` operationId).
+func (c *Client) PatchCurrentUserPreferences(ctx context.Context, body PatchCurrentUserPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchCurrentUserPreferencesRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateCurrentUserPreferencesWithBody Update current user preferences
+//
+// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/users/me/preferences (the `UpdateCurrentUserPreferences` operationId).
+func (c *Client) UpdateCurrentUserPreferencesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCurrentUserPreferencesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateCurrentUserPreferences Update current user preferences
+//
+// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/users/me/preferences (the `UpdateCurrentUserPreferences` operationId).
+func (c *Client) UpdateCurrentUserPreferences(ctx context.Context, body UpdateCurrentUserPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCurrentUserPreferencesRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17231,6 +17431,113 @@ func NewGetPendingEmailChangeRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetCurrentUserPreferencesRequest constructs an http.Request for the GetCurrentUserPreferences method
+func NewGetCurrentUserPreferencesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/users/me/preferences"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchCurrentUserPreferencesRequest calls the generic PatchCurrentUserPreferences builder with application/json body
+func NewPatchCurrentUserPreferencesRequest(server string, body PatchCurrentUserPreferencesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchCurrentUserPreferencesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPatchCurrentUserPreferencesRequestWithBody constructs an http.Request for the PatchCurrentUserPreferences method, with any body, and a specified content type
+func NewPatchCurrentUserPreferencesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/users/me/preferences"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateCurrentUserPreferencesRequest calls the generic UpdateCurrentUserPreferences builder with application/json body
+func NewUpdateCurrentUserPreferencesRequest(server string, body UpdateCurrentUserPreferencesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateCurrentUserPreferencesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateCurrentUserPreferencesRequestWithBody constructs an http.Request for the UpdateCurrentUserPreferences method, with any body, and a specified content type
+func NewUpdateCurrentUserPreferencesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/users/me/preferences"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewResetCurrentUserProfilePictureRequest constructs an http.Request for the ResetCurrentUserProfilePicture method
 func NewResetCurrentUserProfilePictureRequest(server string) (*http.Request, error) {
 	var err error
@@ -19672,6 +19979,61 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/users/me/email-change (the `GetPendingEmailChange` operationId).
 	GetPendingEmailChangeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPendingEmailChangeResponse, error)
+
+	// GetCurrentUserPreferencesWithResponse Get current user preferences
+	//
+	// Retrieve which emails the currently authenticated user gets and whether they may request login codes by email.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/users/me/preferences (the `GetCurrentUserPreferences` operationId).
+	GetCurrentUserPreferencesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetCurrentUserPreferencesResponse, error)
+
+	// PatchCurrentUserPreferencesWithBodyWithResponse Update current user preferences
+	//
+	// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/users/me/preferences (the `PatchCurrentUserPreferences` operationId).
+	PatchCurrentUserPreferencesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchCurrentUserPreferencesResponse, error)
+
+	// PatchCurrentUserPreferencesWithResponse Update current user preferences
+	//
+	// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/users/me/preferences (the `PatchCurrentUserPreferences` operationId).
+	PatchCurrentUserPreferencesWithResponse(ctx context.Context, body PatchCurrentUserPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchCurrentUserPreferencesResponse, error)
+
+	// UpdateCurrentUserPreferencesWithBodyWithResponse Update current user preferences
+	//
+	// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/users/me/preferences (the `UpdateCurrentUserPreferences` operationId).
+	UpdateCurrentUserPreferencesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCurrentUserPreferencesResponse, error)
+
+	// UpdateCurrentUserPreferencesWithResponse Update current user preferences
+	//
+	// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/users/me/preferences (the `UpdateCurrentUserPreferences` operationId).
+	UpdateCurrentUserPreferencesWithResponse(ctx context.Context, body UpdateCurrentUserPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCurrentUserPreferencesResponse, error)
 
 	// ResetCurrentUserProfilePictureWithResponse Reset current user's profile picture
 	//
@@ -26446,6 +26808,150 @@ func (r GetPendingEmailChangeResponse) ContentType() string {
 	return ""
 }
 
+type GetCurrentUserPreferencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UserPreferencesDto
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCurrentUserPreferencesResponse) GetJSON200() *UserPreferencesDto {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetCurrentUserPreferencesResponse) GetJSONDefault() *ErrorDto {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCurrentUserPreferencesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCurrentUserPreferencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCurrentUserPreferencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCurrentUserPreferencesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchCurrentUserPreferencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UserPreferencesDto
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchCurrentUserPreferencesResponse) GetJSON200() *UserPreferencesDto {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PatchCurrentUserPreferencesResponse) GetJSONDefault() *ErrorDto {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchCurrentUserPreferencesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchCurrentUserPreferencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchCurrentUserPreferencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchCurrentUserPreferencesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateCurrentUserPreferencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UserPreferencesDto
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateCurrentUserPreferencesResponse) GetJSON200() *UserPreferencesDto {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UpdateCurrentUserPreferencesResponse) GetJSONDefault() *ErrorDto {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateCurrentUserPreferencesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateCurrentUserPreferencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateCurrentUserPreferencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateCurrentUserPreferencesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ResetCurrentUserProfilePictureResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30150,6 +30656,91 @@ func (c *ClientWithResponses) GetPendingEmailChangeWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseGetPendingEmailChangeResponse(rsp)
+}
+
+// GetCurrentUserPreferencesWithResponse Get current user preferences
+//
+// Retrieve which emails the currently authenticated user gets and whether they may request login codes by email.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/users/me/preferences (the `GetCurrentUserPreferences` operationId).
+func (c *ClientWithResponses) GetCurrentUserPreferencesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetCurrentUserPreferencesResponse, error) {
+	rsp, err := c.GetCurrentUserPreferences(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCurrentUserPreferencesResponse(rsp)
+}
+
+// PatchCurrentUserPreferencesWithBodyWithResponse Update current user preferences
+//
+// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/users/me/preferences (the `PatchCurrentUserPreferences` operationId).
+func (c *ClientWithResponses) PatchCurrentUserPreferencesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchCurrentUserPreferencesResponse, error) {
+	rsp, err := c.PatchCurrentUserPreferencesWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchCurrentUserPreferencesResponse(rsp)
+}
+
+// PatchCurrentUserPreferencesWithResponse Update current user preferences
+//
+// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/users/me/preferences (the `PatchCurrentUserPreferences` operationId).
+func (c *ClientWithResponses) PatchCurrentUserPreferencesWithResponse(ctx context.Context, body PatchCurrentUserPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchCurrentUserPreferencesResponse, error) {
+	rsp, err := c.PatchCurrentUserPreferences(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchCurrentUserPreferencesResponse(rsp)
+}
+
+// UpdateCurrentUserPreferencesWithBodyWithResponse Update current user preferences
+//
+// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/users/me/preferences (the `UpdateCurrentUserPreferences` operationId).
+func (c *ClientWithResponses) UpdateCurrentUserPreferencesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCurrentUserPreferencesResponse, error) {
+	rsp, err := c.UpdateCurrentUserPreferencesWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateCurrentUserPreferencesResponse(rsp)
+}
+
+// UpdateCurrentUserPreferencesWithResponse Update current user preferences
+//
+// Update the currently authenticated user's preferences, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/users/me/preferences (the `UpdateCurrentUserPreferences` operationId).
+func (c *ClientWithResponses) UpdateCurrentUserPreferencesWithResponse(ctx context.Context, body UpdateCurrentUserPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCurrentUserPreferencesResponse, error) {
+	rsp, err := c.UpdateCurrentUserPreferences(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateCurrentUserPreferencesResponse(rsp)
 }
 
 // ResetCurrentUserProfilePictureWithResponse Reset current user's profile picture
@@ -34919,6 +35510,105 @@ func ParseGetPendingEmailChangeResponse(rsp *http.Response) (*GetPendingEmailCha
 
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCurrentUserPreferencesResponse parses an HTTP response from a GetCurrentUserPreferencesWithResponse call
+func ParseGetCurrentUserPreferencesResponse(rsp *http.Response) (*GetCurrentUserPreferencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCurrentUserPreferencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UserPreferencesDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchCurrentUserPreferencesResponse parses an HTTP response from a PatchCurrentUserPreferencesWithResponse call
+func ParsePatchCurrentUserPreferencesResponse(rsp *http.Response) (*PatchCurrentUserPreferencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchCurrentUserPreferencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UserPreferencesDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateCurrentUserPreferencesResponse parses an HTTP response from a UpdateCurrentUserPreferencesWithResponse call
+func ParseUpdateCurrentUserPreferencesResponse(rsp *http.Response) (*UpdateCurrentUserPreferencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateCurrentUserPreferencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UserPreferencesDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorDto
