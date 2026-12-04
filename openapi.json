@@ -2206,6 +2206,14 @@
           "emailLoginCodes": {
             "type": "boolean"
           },
+          "pinnedApps": {
+            "items": {
+              "maxLength": 128,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
           "signInNotifications": {
             "enum": [
               "disabled",
@@ -2216,7 +2224,8 @@
           }
         },
         "required": [
-          "signInNotifications"
+          "signInNotifications",
+          "pinnedApps"
         ],
         "type": "object"
       },
@@ -15013,6 +15022,14 @@
                   "emailLoginCodes": {
                     "type": "boolean"
                   },
+                  "pinnedApps": {
+                    "items": {
+                      "maxLength": 128,
+                      "type": "string"
+                    },
+                    "maxItems": 100,
+                    "type": "array"
+                  },
                   "signInNotifications": {
                     "enum": [
                       "disabled",
@@ -15033,6 +15050,14 @@
                   },
                   "emailLoginCodes": {
                     "type": "boolean"
+                  },
+                  "pinnedApps": {
+                    "items": {
+                      "maxLength": 128,
+                      "type": "string"
+                    },
+                    "maxItems": 100,
+                    "type": "array"
                   },
                   "signInNotifications": {
                     "enum": [

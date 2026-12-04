@@ -1947,6 +1947,7 @@ type UserGroupUpdateUsersDto struct {
 type UserPreferencesDto struct {
 	APIKeyExpiryEmails  bool                                  `json:"apiKeyExpiryEmails"`
 	EmailLoginCodes     bool                                  `json:"emailLoginCodes"`
+	PinnedApps          []string                              `json:"pinnedApps"`
 	SignInNotifications UserPreferencesDtoSignInNotifications `json:"signInNotifications"`
 }
 
@@ -1957,6 +1958,7 @@ type UserPreferencesDtoSignInNotifications string
 type UserPreferencesInputDto struct {
 	APIKeyExpiryEmails  *bool                                      `json:"apiKeyExpiryEmails,omitempty"`
 	EmailLoginCodes     *bool                                      `json:"emailLoginCodes,omitempty"`
+	PinnedApps          []string                                   `json:"pinnedApps"`
 	SignInNotifications UserPreferencesInputDtoSignInNotifications `json:"signInNotifications"`
 }
 
@@ -3240,6 +3242,7 @@ type PatchCurrentUserJSONBody struct {
 type PatchCurrentUserPreferencesJSONBody struct {
 	APIKeyExpiryEmails  *bool                                                   `json:"apiKeyExpiryEmails,omitempty"`
 	EmailLoginCodes     *bool                                                   `json:"emailLoginCodes,omitempty"`
+	PinnedApps          *[]string                                               `json:"pinnedApps,omitempty"`
 	SignInNotifications *PatchCurrentUserPreferencesJSONBodySignInNotifications `json:"signInNotifications,omitempty"`
 }
 
