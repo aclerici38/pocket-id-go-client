@@ -74,6 +74,9 @@
           "cimdUrlAllowlist": {
             "type": "string"
           },
+          "deviceLoginEnabled": {
+            "type": "string"
+          },
           "emailOneTimeAccessAsUnauthenticatedEnabled": {
             "type": "string"
           },
@@ -249,6 +252,7 @@
           "webauthnAllowSyncedPasskeys",
           "webauthnAuthenticatorAttachment",
           "webauthnAttestation",
+          "deviceLoginEnabled",
           "emailOneTimeAccessAsUnauthenticatedEnabled",
           "emailVerification",
           "autoCreateOidcClientSecret"
@@ -5736,6 +5740,9 @@
                   "cimdUrlAllowlist": {
                     "type": "string"
                   },
+                  "deviceLoginEnabled": {
+                    "type": "string"
+                  },
                   "emailOneTimeAccessAsUnauthenticatedEnabled": {
                     "type": "string"
                   },
@@ -5921,6 +5928,9 @@
                     "type": "string"
                   },
                   "cimdUrlAllowlist": {
+                    "type": "string"
+                  },
+                  "deviceLoginEnabled": {
                     "type": "string"
                   },
                   "emailOneTimeAccessAsUnauthenticatedEnabled": {

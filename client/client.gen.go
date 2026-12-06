@@ -1297,6 +1297,7 @@ type AppConfigUpdateDto struct {
 	Appearance                                 *string                                           `json:"appearance,omitempty"`
 	AutoCreateOIDCClientSecret                 string                                            `json:"autoCreateOidcClientSecret"`
 	CIMDURLAllowlist                           *string                                           `json:"cimdUrlAllowlist,omitempty"`
+	DeviceLoginEnabled                         string                                            `json:"deviceLoginEnabled"`
 	EmailOneTimeAccessAsUnauthenticatedEnabled string                                            `json:"emailOneTimeAccessAsUnauthenticatedEnabled"`
 	EmailVerification                          AppConfigUpdateDtoEmailVerification               `json:"emailVerification"`
 	EmailsVerified                             string                                            `json:"emailsVerified"`
@@ -2516,6 +2517,7 @@ type PatchApplicationConfigurationsJSONBody struct {
 	Appearance                                 *string                                                                `json:"appearance,omitempty"`
 	AutoCreateOIDCClientSecret                 *string                                                                `json:"autoCreateOidcClientSecret,omitempty"`
 	CIMDURLAllowlist                           *string                                                                `json:"cimdUrlAllowlist,omitempty"`
+	DeviceLoginEnabled                         *string                                                                `json:"deviceLoginEnabled,omitempty"`
 	EmailOneTimeAccessAsUnauthenticatedEnabled *string                                                                `json:"emailOneTimeAccessAsUnauthenticatedEnabled,omitempty"`
 	EmailVerification                          *PatchApplicationConfigurationsJSONBodyEmailVerification               `json:"emailVerification,omitempty"`
 	EmailsVerified                             *string                                                                `json:"emailsVerified,omitempty"`
