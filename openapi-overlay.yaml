@@ -23,9 +23,9 @@ actions:
             default:
               description: Error
               content:
-                application/json:
+                application/problem+json:
                   schema:
-                    $ref: '#/components/schemas/ErrorDto'
+                    $ref: '#/components/schemas/ProblemDto'
   # Keep the helper's generated method name stable when upstream documents it.
   - target: $.paths['/api/webauthn/logout'].post
     update:
