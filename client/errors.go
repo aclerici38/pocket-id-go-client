@@ -16,16 +16,19 @@ import (
 // Code is the stable error code of an APIError. Its constants are generated from upstream's apperror package.
 type Code string
 
-// APIError is a non-2xx response. A body that isn't Pocket ID's ErrorDto, such as a proxy's
-// error page, leaves Code, Message and Details empty.
+// APIError is a non-2xx response. A body that isn't Pocket ID's problem details, such as a
+// proxy's error page, leaves Code, Message, FieldErrors and Details empty.
 type APIError struct {
 	StatusCode int
 	Code       Code
 	Message    string
 	RequestID  string
-	// Details is extra context such as {"property": "email"}. Validation errors list the
-	// fields they reject under "fields".
-	Details map[string]any
+	// FieldErrors lists the request fields a validation error rejects.
+	FieldErrors []FieldError
+	// Details is extra context such as {"resource": "User"}.
+	Details map[string]string
+	// OAuthError is the RFC 6749 error code, such as invalid_client, of a rejected token request.
+	OAuthError string
 	// RetryAfter is how long a rate-limited caller should wait.
 	RetryAfter time.Duration
 	Body       []byte
@@ -36,7 +39,7 @@ func (e *APIError) Error() string {
 	if e.Code == "" {
 		return s
 	}
-	// Upstream omits request_id when it has none.
+	// A proxy's response may have no request ID.
 	if e.RequestID == "" {
 		return s + fmt.Sprintf(" (code %s)", e.Code)
 	}
@@ -45,10 +48,8 @@ func (e *APIError) Error() string {
 
 // HasFieldError reports whether a validation error rejects any of fields.
 func (e *APIError) HasFieldError(fields ...string) bool {
-	entries, _ := e.Details["fields"].([]any)
-	return slices.ContainsFunc(entries, func(entry any) bool {
-		field, _ := entry.(map[string]any)["field"].(string)
-		return slices.Contains(fields, field)
+	return slices.ContainsFunc(e.FieldErrors, func(f FieldError) bool {
+		return slices.Contains(fields, f.Field)
 	})
 }
 
@@ -95,22 +96,20 @@ func read(rsp *http.Response, err error) ([]byte, error) {
 		return body, nil
 	}
 
-	var dto struct {
-		Code      Code           `json:"code"`
-		Error     string         `json:"error"`
-		RequestID string         `json:"request_id"`
-		Details   map[string]any `json:"details"`
+	var p ProblemDto
+	if t, _, _ := mime.ParseMediaType(rsp.Header.Get("Content-Type")); t == "application/problem+json" {
+		_ = json.Unmarshal(body, &p)
 	}
-	_ = json.Unmarshal(body, &dto)
 	// Pocket ID sends whole seconds, never the HTTP-date form.
 	retryAfter, _ := strconv.Atoi(rsp.Header.Get("Retry-After"))
 	return nil, &APIError{
-		StatusCode: rsp.StatusCode,
-		Code:       dto.Code,
-		Message:    dto.Error,
-		RequestID:  cmp.Or(dto.RequestID, rsp.Header.Get("X-Request-ID")),
-		Details:    dto.Details,
-		RetryAfter: time.Duration(max(retryAfter, 0)) * time.Second,
-		Body:       body,
+		StatusCode:  rsp.StatusCode,
+		Code:        Code(p.Code),
+		Message:     p.Detail,
+		RequestID:   cmp.Or(p.RequestID, rsp.Header.Get("X-Request-ID")),
+		FieldErrors: p.Errors,
+		Details:     p.Details,
+		RetryAfter:  time.Duration(max(retryAfter, 0)) * time.Second,
+		Body:        body,
 	}
 }

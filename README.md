@@ -46,7 +46,7 @@ user, err := client.Decode[client.UserDto](c.GetCurrentUser(ctx))
 
 ## Errors
 
-`Decode` and `Check` wrap the raw methods and turn every non-2xx response into an `*APIError`, even when the body isn't Pocket ID's error JSON:
+`Decode` and `Check` wrap the raw methods and turn every non-2xx response into an `*APIError`, even when the body isn't one of Pocket ID's [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details:
 
 ```go
 user, err := client.Decode[client.UserDto](c.GetUserByID(ctx, id))
@@ -56,7 +56,7 @@ if apiErr := client.AsAPIError(err); apiErr != nil && apiErr.Code == client.Code
 err = client.Check(c.DeleteUser(ctx, id))
 ```
 
-The `Code` constants are generated from upstream's `apperror` package.
+The `Code` constants are generated from upstream's `apperror` package. `Message` is the problem's `detail`, and a validation error lists the fields it rejects in `FieldErrors`, which `HasFieldError` checks. A token request rejected under `WithClientCredentials` has no `Code`; its RFC 6749 error, such as `invalid_client`, is in `OAuthError`.
 
 ## Updates
 

@@ -21,7 +21,7 @@ func TestClientCredentials(t *testing.T) {
 		case "/api/oidc/token":
 			if id, secret, _ := r.BasicAuth(); id != "id" || secret != "secret" {
 				w.WriteHeader(http.StatusUnauthorized)
-				fmt.Fprint(w, `{"error":"invalid_client"}`)
+				fmt.Fprint(w, `{"error":"invalid_client","error_description":"Client authentication failed"}`)
 				return
 			}
 			if r.PostFormValue("grant_type") != "client_credentials" || r.PostFormValue("resource") != "https://id.example.com/api" {
@@ -67,8 +67,10 @@ func TestClientCredentials(t *testing.T) {
 	}
 
 	c, _ = NewClient(srv.URL, WithClientCredentials(NewClientCredentials(srv.URL, "id", "wrong", nil)))
-	if err := Check(c.GetUserByID(t.Context(), "u")); AsAPIError(err) == nil || AsAPIError(err).StatusCode != http.StatusUnauthorized {
-		t.Errorf("wrong secret: %v, want a 401 *APIError", err)
+	err := Check(c.GetUserByID(t.Context(), "u"))
+	if apiErr := AsAPIError(err); apiErr == nil || apiErr.StatusCode != http.StatusUnauthorized ||
+		apiErr.OAuthError != "invalid_client" || apiErr.Message != "Client authentication failed" {
+		t.Errorf("wrong secret: %v, want a 401 *APIError for invalid_client", err)
 	}
 
 	// A request waiting on another's token fetch gives up with its context.

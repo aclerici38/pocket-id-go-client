@@ -130,8 +130,11 @@ func (cc *ClientCredentials) fetch(ctx context.Context) (*oauth2.Token, error) {
 	tok, err := cfg.Token(context.WithValue(ctx, oauth2.HTTPClient, cc.hc))
 	if re, ok := errors.AsType[*oauth2.RetrieveError](err); ok {
 		re.Response.Body = io.NopCloser(bytes.NewReader(re.Body))
-		// A 2xx with an error body keeps the oauth2 error.
-		if _, apiErr := read(re.Response, nil); apiErr != nil {
+		// A 2xx with an error body keeps the oauth2 error. The token endpoint answers with RFC 6749
+		// error bodies rather than problem details.
+		_, rerr := read(re.Response, nil)
+		if apiErr := AsAPIError(rerr); apiErr != nil {
+			apiErr.OAuthError, apiErr.Message = re.ErrorCode, cmp.Or(re.ErrorDescription, re.ErrorCode)
 			err = apiErr
 		}
 	}

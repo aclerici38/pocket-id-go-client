@@ -1423,12 +1423,11 @@ type EmailVerificationDto struct {
 	Token string `json:"token"`
 }
 
-// ErrorDto defines model for ErrorDto.
-type ErrorDto struct {
-	Code      string         `json:"code"`
-	Details   map[string]any `json:"details"`
-	Error     string         `json:"error"`
-	RequestID string         `json:"request_id"`
+// FieldError defines model for FieldError.
+type FieldError struct {
+	Code    string `json:"code"`
+	Field   string `json:"field"`
+	Message string `json:"message"`
 }
 
 // OIDCClaimMappingDto defines model for OidcClaimMappingDto.
@@ -1835,6 +1834,17 @@ type PaginationResponse struct {
 	ItemsPerPage int   `json:"itemsPerPage"`
 	TotalItems   int64 `json:"totalItems"`
 	TotalPages   int64 `json:"totalPages"`
+}
+
+// ProblemDto defines model for ProblemDto.
+type ProblemDto struct {
+	Code      string            `json:"code"`
+	Detail    string            `json:"detail"`
+	Details   map[string]string `json:"details"`
+	Errors    []FieldError      `json:"errors"`
+	RequestID string            `json:"request_id"`
+	Status    int               `json:"status"`
+	Title     string            `json:"title"`
 }
 
 // PublicAppConfigVariableDto defines model for PublicAppConfigVariableDto.
@@ -20153,8 +20163,8 @@ type GetJSONWebKeySetJWKSResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]any
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20162,9 +20172,9 @@ func (r GetJSONWebKeySetJWKSResponse) GetJSON200() *map[string]any {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetJSONWebKeySetJWKSResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetJSONWebKeySetJWKSResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20201,8 +20211,8 @@ type GetOAuth2AuthorizationServerMetadataResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]any
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20210,9 +20220,9 @@ func (r GetOAuth2AuthorizationServerMetadataResponse) GetJSON200() *map[string]a
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetOAuth2AuthorizationServerMetadataResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetOAuth2AuthorizationServerMetadataResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20249,8 +20259,8 @@ type GetOAuth2ProtectedResourceMetadataOfMCPEndpointResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]any
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20258,9 +20268,9 @@ func (r GetOAuth2ProtectedResourceMetadataOfMCPEndpointResponse) GetJSON200() *m
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetOAuth2ProtectedResourceMetadataOfMCPEndpointResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetOAuth2ProtectedResourceMetadataOfMCPEndpointResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20297,8 +20307,8 @@ type GetOpenIDConnectDiscoveryConfigurationResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]any
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20306,9 +20316,9 @@ func (r GetOpenIDConnectDiscoveryConfigurationResponse) GetJSON200() *map[string
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetOpenIDConnectDiscoveryConfigurationResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetOpenIDConnectDiscoveryConfigurationResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20345,8 +20355,8 @@ type ListAPIsClientMayAccessResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]ClientAPIGrantDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20354,9 +20364,9 @@ func (r ListAPIsClientMayAccessResponse) GetJSON200() *[]ClientAPIGrantDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAPIsClientMayAccessResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAPIsClientMayAccessResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20393,8 +20403,8 @@ type ListAPIsClientCanStillBeGrantedAccessToResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedAPIAPIResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20402,9 +20412,9 @@ func (r ListAPIsClientCanStillBeGrantedAccessToResponse) GetJSON200() *Paginated
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAPIsClientCanStillBeGrantedAccessToResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAPIsClientCanStillBeGrantedAccessToResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20441,8 +20451,8 @@ type ListAPIsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedAPIAPIResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20450,9 +20460,9 @@ func (r ListAPIsResponse) GetJSON200() *PaginatedAPIAPIResponseDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAPIsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAPIsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20489,8 +20499,8 @@ type CreateAPIResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *APIResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -20498,9 +20508,9 @@ func (r CreateAPIResponse) GetJSON201() *APIResponseDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateAPIResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateAPIResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20535,13 +20545,13 @@ func (r CreateAPIResponse) ContentType() string {
 type DeleteAPIResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteAPIResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteAPIResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20578,8 +20588,8 @@ type GetAPIByIDResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20587,9 +20597,9 @@ func (r GetAPIByIDResponse) GetJSON200() *APIResponseDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetAPIByIDResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetAPIByIDResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20626,8 +20636,8 @@ type PatchAPIResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20635,9 +20645,9 @@ func (r PatchAPIResponse) GetJSON200() *APIResponseDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchAPIResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchAPIResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20674,8 +20684,8 @@ type UpdateAPIResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20683,9 +20693,9 @@ func (r UpdateAPIResponse) GetJSON200() *APIResponseDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateAPIResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateAPIResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20722,8 +20732,8 @@ type ListClientsThatCanStillBeGrantedAccessToAPIResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedAPIAPIClientDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20731,9 +20741,9 @@ func (r ListClientsThatCanStillBeGrantedAccessToAPIResponse) GetJSON200() *Pagin
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListClientsThatCanStillBeGrantedAccessToAPIResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClientsThatCanStillBeGrantedAccessToAPIResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20770,8 +20780,8 @@ type UpdateMetadataDocumentClientAccessResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20779,9 +20789,9 @@ func (r UpdateMetadataDocumentClientAccessResponse) GetJSON200() *APIResponseDto
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateMetadataDocumentClientAccessResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateMetadataDocumentClientAccessResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20818,8 +20828,8 @@ type ListClientsWithAccessToAPIResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedAPIAPIClientAccessDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20827,9 +20837,9 @@ func (r ListClientsWithAccessToAPIResponse) GetJSON200() *PaginatedAPIAPIClientA
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListClientsWithAccessToAPIResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClientsWithAccessToAPIResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20864,13 +20874,13 @@ func (r ListClientsWithAccessToAPIResponse) ContentType() string {
 type RevokeClientAccessToAPIResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RevokeClientAccessToAPIResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeClientAccessToAPIResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20907,8 +20917,8 @@ type UpdateClientAccessToAPIResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIClientGrantDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20916,9 +20926,9 @@ func (r UpdateClientAccessToAPIResponse) GetJSON200() *APIClientGrantDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateClientAccessToAPIResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateClientAccessToAPIResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -20955,8 +20965,8 @@ type UpdateAPIPermissionsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -20964,9 +20974,9 @@ func (r UpdateAPIPermissionsResponse) GetJSON200() *APIResponseDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateAPIPermissionsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateAPIPermissionsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21001,13 +21011,13 @@ func (r UpdateAPIPermissionsResponse) ContentType() string {
 type DeleteBackgroundImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteBackgroundImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteBackgroundImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21042,13 +21052,13 @@ func (r DeleteBackgroundImageResponse) ContentType() string {
 type UpdateBackgroundImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateBackgroundImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateBackgroundImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21083,13 +21093,13 @@ func (r UpdateBackgroundImageResponse) ContentType() string {
 type DeleteDefaultProfilePictureImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteDefaultProfilePictureImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteDefaultProfilePictureImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21124,13 +21134,13 @@ func (r DeleteDefaultProfilePictureImageResponse) ContentType() string {
 type GetDefaultProfilePictureImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetDefaultProfilePictureImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetDefaultProfilePictureImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21165,13 +21175,13 @@ func (r GetDefaultProfilePictureImageResponse) ContentType() string {
 type UpdateDefaultProfilePictureImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateDefaultProfilePictureImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateDefaultProfilePictureImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21206,13 +21216,13 @@ func (r UpdateDefaultProfilePictureImageResponse) ContentType() string {
 type UpdateEmailLogoResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateEmailLogoResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateEmailLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21247,13 +21257,13 @@ func (r UpdateEmailLogoResponse) ContentType() string {
 type UpdateFaviconResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateFaviconResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateFaviconResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21288,13 +21298,13 @@ func (r UpdateFaviconResponse) ContentType() string {
 type DeleteTitleFontResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteTitleFontResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteTitleFontResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21329,13 +21339,13 @@ func (r DeleteTitleFontResponse) ContentType() string {
 type UpdateTitleFontResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateTitleFontResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateTitleFontResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21370,13 +21380,13 @@ func (r UpdateTitleFontResponse) ContentType() string {
 type DeleteLogoImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteLogoImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteLogoImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21411,13 +21421,13 @@ func (r DeleteLogoImageResponse) ContentType() string {
 type UpdateLogoResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateLogoResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21454,8 +21464,8 @@ type ListAllApplicationConfigurationsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]AppConfigVariableDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21463,9 +21473,9 @@ func (r ListAllApplicationConfigurationsResponse) GetJSON200() *[]AppConfigVaria
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAllApplicationConfigurationsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAllApplicationConfigurationsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21502,8 +21512,8 @@ type PatchApplicationConfigurationsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]AppConfigVariableDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21511,9 +21521,9 @@ func (r PatchApplicationConfigurationsResponse) GetJSON200() *[]AppConfigVariabl
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchApplicationConfigurationsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchApplicationConfigurationsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21550,8 +21560,8 @@ type UpdateApplicationConfigurationsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]AppConfigVariableDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21559,9 +21569,9 @@ func (r UpdateApplicationConfigurationsResponse) GetJSON200() *[]AppConfigVariab
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateApplicationConfigurationsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateApplicationConfigurationsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21596,13 +21606,13 @@ func (r UpdateApplicationConfigurationsResponse) ContentType() string {
 type SynchronizeLDAPResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r SynchronizeLDAPResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SynchronizeLDAPResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21637,13 +21647,13 @@ func (r SynchronizeLDAPResponse) ContentType() string {
 type SendTestEmailResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r SendTestEmailResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SendTestEmailResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21680,8 +21690,8 @@ type ListAllAuditLogsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedAuditlogsAuditLogDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21689,9 +21699,9 @@ func (r ListAllAuditLogsResponse) GetJSON200() *PaginatedAuditlogsAuditLogDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAllAuditLogsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAllAuditLogsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21728,8 +21738,8 @@ type ListClientNamesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]string
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21737,9 +21747,9 @@ func (r ListClientNamesResponse) GetJSON200() *[]string {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListClientNamesResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClientNamesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21776,8 +21786,8 @@ type ListUsersWithIDsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]string
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21785,9 +21795,9 @@ func (r ListUsersWithIDsResponse) GetJSON200() *map[string]string {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListUsersWithIDsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListUsersWithIDsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21824,8 +21834,8 @@ type GetCustomClaimSuggestionsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]string
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21833,9 +21843,9 @@ func (r GetCustomClaimSuggestionsResponse) GetJSON200() *[]string {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetCustomClaimSuggestionsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetCustomClaimSuggestionsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21872,8 +21882,8 @@ type UpdateCustomClaimsForUserGroupResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]CustomClaimDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21881,9 +21891,9 @@ func (r UpdateCustomClaimsForUserGroupResponse) GetJSON200() *[]CustomClaimDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateCustomClaimsForUserGroupResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateCustomClaimsForUserGroupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21920,8 +21930,8 @@ type UpdateCustomClaimsForUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]CustomClaimDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21929,9 +21939,9 @@ func (r UpdateCustomClaimsForUserResponse) GetJSON200() *[]CustomClaimDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateCustomClaimsForUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateCustomClaimsForUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -21968,8 +21978,8 @@ type ListOIDCClaimMappingPoliciesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedClaimmappingpolicyOIDCClaimMappingPolicyMetadataDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -21977,9 +21987,9 @@ func (r ListOIDCClaimMappingPoliciesResponse) GetJSON200() *PaginatedClaimmappin
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListOIDCClaimMappingPoliciesResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListOIDCClaimMappingPoliciesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22016,8 +22026,8 @@ type CreateOIDCClaimMappingPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *OIDCClaimMappingPolicyDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -22025,9 +22035,9 @@ func (r CreateOIDCClaimMappingPolicyResponse) GetJSON201() *OIDCClaimMappingPoli
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateOIDCClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22064,8 +22074,8 @@ type PreviewClaimMappingsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ClaimMappingsPreview
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22073,9 +22083,9 @@ func (r PreviewClaimMappingsResponse) GetJSON200() *ClaimMappingsPreview {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PreviewClaimMappingsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PreviewClaimMappingsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22110,13 +22120,13 @@ func (r PreviewClaimMappingsResponse) ContentType() string {
 type DeleteOIDCClaimMappingPolicyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteOIDCClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22153,8 +22163,8 @@ type GetOIDCClaimMappingPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClaimMappingPolicyDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22162,9 +22172,9 @@ func (r GetOIDCClaimMappingPolicyResponse) GetJSON200() *OIDCClaimMappingPolicyD
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetOIDCClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22201,8 +22211,8 @@ type PatchOIDCClaimMappingPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClaimMappingPolicyDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22210,9 +22220,9 @@ func (r PatchOIDCClaimMappingPolicyResponse) GetJSON200() *OIDCClaimMappingPolic
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchOIDCClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22249,8 +22259,8 @@ type UpdateOIDCClaimMappingPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClaimMappingPolicyDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22258,9 +22268,9 @@ func (r UpdateOIDCClaimMappingPolicyResponse) GetJSON200() *OIDCClaimMappingPoli
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateOIDCClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22297,8 +22307,8 @@ type ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedDtoOIDCClientMetaDataDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22306,9 +22316,9 @@ func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetJS
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22345,8 +22355,8 @@ type ListOIDCClientsUsingClaimMappingPolicyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedDtoOIDCClientMetaDataDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22354,9 +22364,9 @@ func (r ListOIDCClientsUsingClaimMappingPolicyResponse) GetJSON200() *PaginatedD
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListOIDCClientsUsingClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListOIDCClientsUsingClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22391,13 +22401,13 @@ func (r ListOIDCClientsUsingClaimMappingPolicyResponse) ContentType() string {
 type DetachOIDCClientFromClaimMappingPolicyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DetachOIDCClientFromClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DetachOIDCClientFromClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22432,13 +22442,13 @@ func (r DetachOIDCClientFromClaimMappingPolicyResponse) ContentType() string {
 type AssignOIDCClientToClaimMappingPolicyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r AssignOIDCClientToClaimMappingPolicyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r AssignOIDCClientToClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22475,8 +22485,8 @@ type ListOIDCClientsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedDtoOIDCClientWithAllowedGroupsDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22484,9 +22494,9 @@ func (r ListOIDCClientsResponse) GetJSON200() *PaginatedDtoOIDCClientWithAllowed
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListOIDCClientsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListOIDCClientsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22523,8 +22533,8 @@ type CreateOIDCClientResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *OIDCClientCreatedDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -22532,9 +22542,9 @@ func (r CreateOIDCClientResponse) GetJSON201() *OIDCClientCreatedDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateOIDCClientResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22569,13 +22579,13 @@ func (r CreateOIDCClientResponse) ContentType() string {
 type DeleteOIDCClientResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteOIDCClientResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22612,8 +22622,8 @@ type GetOIDCClientResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClientWithAllowedUserGroupsDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22621,9 +22631,9 @@ func (r GetOIDCClientResponse) GetJSON200() *OIDCClientWithAllowedUserGroupsDto 
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetOIDCClientResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22660,8 +22670,8 @@ type PatchOIDCClientResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClientWithAllowedUserGroupsDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22669,9 +22679,9 @@ func (r PatchOIDCClientResponse) GetJSON200() *OIDCClientWithAllowedUserGroupsDt
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchOIDCClientResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22708,8 +22718,8 @@ type UpdateOIDCClientResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClientWithAllowedUserGroupsDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22717,9 +22727,9 @@ func (r UpdateOIDCClientResponse) GetJSON200() *OIDCClientWithAllowedUserGroupsD
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateOIDCClientResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22756,8 +22766,8 @@ type UpdateAllowedUserGroupsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClientDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22765,9 +22775,9 @@ func (r UpdateAllowedUserGroupsResponse) GetJSON200() *OIDCClientDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateAllowedUserGroupsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateAllowedUserGroupsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22802,13 +22812,13 @@ func (r UpdateAllowedUserGroupsResponse) ContentType() string {
 type DeleteClientLogoResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteClientLogoResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22843,13 +22853,13 @@ func (r DeleteClientLogoResponse) ContentType() string {
 type UpdateClientLogoResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateClientLogoResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22886,8 +22896,8 @@ type PreviewOIDCClientDataForUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClientPreviewDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22895,9 +22905,9 @@ func (r PreviewOIDCClientDataForUserResponse) GetJSON200() *OIDCClientPreviewDto
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PreviewOIDCClientDataForUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PreviewOIDCClientDataForUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22934,8 +22944,8 @@ type RefreshClientMetadataDocumentResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OIDCClientWithAllowedUserGroupsDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22943,9 +22953,9 @@ func (r RefreshClientMetadataDocumentResponse) GetJSON200() *OIDCClientWithAllow
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RefreshClientMetadataDocumentResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RefreshClientMetadataDocumentResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -22982,8 +22992,8 @@ type GetSCIMServiceProviderResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *SCIMServiceProviderDTO
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -22991,9 +23001,9 @@ func (r GetSCIMServiceProviderResponse) GetJSON200() *SCIMServiceProviderDTO {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetSCIMServiceProviderResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetSCIMServiceProviderResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23030,8 +23040,8 @@ type ListClientSecretsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]OIDCClientSecretDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23039,9 +23049,9 @@ func (r ListClientSecretsResponse) GetJSON200() *[]OIDCClientSecretDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListClientSecretsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClientSecretsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23078,8 +23088,8 @@ type CreateClientSecretResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *OIDCClientSecretCreatedDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -23087,9 +23097,9 @@ func (r CreateClientSecretResponse) GetJSON201() *OIDCClientSecretCreatedDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateClientSecretResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateClientSecretResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23124,13 +23134,13 @@ func (r CreateClientSecretResponse) ContentType() string {
 type DeleteClientSecretResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteClientSecretResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteClientSecretResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23167,8 +23177,8 @@ type ListCustomOIDCScopesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedClaimmappingpolicyCustomScopeDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23176,9 +23186,9 @@ func (r ListCustomOIDCScopesResponse) GetJSON200() *PaginatedClaimmappingpolicyC
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListCustomOIDCScopesResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListCustomOIDCScopesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23215,8 +23225,8 @@ type CreateCustomOIDCScopeResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CustomScopeDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -23224,9 +23234,9 @@ func (r CreateCustomOIDCScopeResponse) GetJSON201() *CustomScopeDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateCustomOIDCScopeResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateCustomOIDCScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23263,8 +23273,8 @@ type ListKeysOfAllCustomOIDCScopesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]string
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23272,9 +23282,9 @@ func (r ListKeysOfAllCustomOIDCScopesResponse) GetJSON200() *[]string {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListKeysOfAllCustomOIDCScopesResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListKeysOfAllCustomOIDCScopesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23309,13 +23319,13 @@ func (r ListKeysOfAllCustomOIDCScopesResponse) ContentType() string {
 type DeleteCustomOIDCScopeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteCustomOIDCScopeResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteCustomOIDCScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23352,8 +23362,8 @@ type PatchCustomOIDCScopeResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CustomScopeDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23361,9 +23371,9 @@ func (r PatchCustomOIDCScopeResponse) GetJSON200() *CustomScopeDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchCustomOIDCScopeResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchCustomOIDCScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23400,8 +23410,8 @@ type UpdateCustomOIDCScopeResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CustomScopeDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23409,9 +23419,9 @@ func (r UpdateCustomOIDCScopeResponse) GetJSON200() *CustomScopeDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateCustomOIDCScopeResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateCustomOIDCScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23448,8 +23458,8 @@ type SearchLogoPresetsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]LogoPresetDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23457,9 +23467,9 @@ func (r SearchLogoPresetsResponse) GetJSON200() *[]LogoPresetDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r SearchLogoPresetsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SearchLogoPresetsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23496,8 +23506,8 @@ type ListAuthorizedClientsForUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedDtoAuthorizedOIDCClientDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23505,9 +23515,9 @@ func (r ListAuthorizedClientsForUserResponse) GetJSON200() *PaginatedDtoAuthoriz
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAuthorizedClientsForUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAuthorizedClientsForUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23544,8 +23554,8 @@ type CreateSCIMServiceProviderResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *SCIMServiceProviderDTO
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -23553,9 +23563,9 @@ func (r CreateSCIMServiceProviderResponse) GetJSON201() *SCIMServiceProviderDTO 
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateSCIMServiceProviderResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateSCIMServiceProviderResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23590,13 +23600,13 @@ func (r CreateSCIMServiceProviderResponse) ContentType() string {
 type DeleteSCIMServiceProviderResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteSCIMServiceProviderResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteSCIMServiceProviderResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23633,8 +23643,8 @@ type PatchSCIMServiceProviderResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *SCIMServiceProviderDTO
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23642,9 +23652,9 @@ func (r PatchSCIMServiceProviderResponse) GetJSON200() *SCIMServiceProviderDTO {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchSCIMServiceProviderResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchSCIMServiceProviderResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23681,8 +23691,8 @@ type UpdateSCIMServiceProviderResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *SCIMServiceProviderDTO
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23690,9 +23700,9 @@ func (r UpdateSCIMServiceProviderResponse) GetJSON200() *SCIMServiceProviderDTO 
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateSCIMServiceProviderResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateSCIMServiceProviderResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23727,13 +23737,13 @@ func (r UpdateSCIMServiceProviderResponse) ContentType() string {
 type SyncSCIMServiceProviderResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r SyncSCIMServiceProviderResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SyncSCIMServiceProviderResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23770,8 +23780,8 @@ type ListSignupTokensResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedUsersignupSignupTokenDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23779,9 +23789,9 @@ func (r ListSignupTokensResponse) GetJSON200() *PaginatedUsersignupSignupTokenDt
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListSignupTokensResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListSignupTokensResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23818,8 +23828,8 @@ type CreateSignupTokenResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *SignupTokenDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -23827,9 +23837,9 @@ func (r CreateSignupTokenResponse) GetJSON201() *SignupTokenDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateSignupTokenResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateSignupTokenResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23864,13 +23874,13 @@ func (r CreateSignupTokenResponse) ContentType() string {
 type DeleteSignupTokenResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteSignupTokenResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteSignupTokenResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23907,8 +23917,8 @@ type ListUserGroupsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedDtoUserGroupMinimalDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -23916,9 +23926,9 @@ func (r ListUserGroupsResponse) GetJSON200() *PaginatedDtoUserGroupMinimalDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListUserGroupsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListUserGroupsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -23955,8 +23965,8 @@ type CreateUserGroupResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *UserGroupDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -23964,9 +23974,9 @@ func (r CreateUserGroupResponse) GetJSON201() *UserGroupDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateUserGroupResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateUserGroupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24001,13 +24011,13 @@ func (r CreateUserGroupResponse) ContentType() string {
 type DeleteUserGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteUserGroupResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteUserGroupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24044,8 +24054,8 @@ type GetUserGroupByIDResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserGroupDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24053,9 +24063,9 @@ func (r GetUserGroupByIDResponse) GetJSON200() *UserGroupDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetUserGroupByIDResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetUserGroupByIDResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24092,8 +24102,8 @@ type PatchUserGroupResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserGroupDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24101,9 +24111,9 @@ func (r PatchUserGroupResponse) GetJSON200() *UserGroupDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchUserGroupResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchUserGroupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24140,8 +24150,8 @@ type UpdateUserGroupResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserGroupDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24149,9 +24159,9 @@ func (r UpdateUserGroupResponse) GetJSON200() *UserGroupDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateUserGroupResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateUserGroupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24188,8 +24198,8 @@ type UpdateAllowedOIDCClientsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserGroupDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24197,9 +24207,9 @@ func (r UpdateAllowedOIDCClientsResponse) GetJSON200() *UserGroupDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateAllowedOIDCClientsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateAllowedOIDCClientsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24236,8 +24246,8 @@ type UpdateUsersInGroupResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserGroupDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24245,9 +24255,9 @@ func (r UpdateUsersInGroupResponse) GetJSON200() *UserGroupDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateUsersInGroupResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateUsersInGroupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24284,8 +24294,8 @@ type ListUsersResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedDtoUserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24293,9 +24303,9 @@ func (r ListUsersResponse) GetJSON200() *PaginatedDtoUserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListUsersResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListUsersResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24332,8 +24342,8 @@ type CreateUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -24341,9 +24351,9 @@ func (r CreateUserResponse) GetJSON201() *UserDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24378,13 +24388,13 @@ func (r CreateUserResponse) ContentType() string {
 type DeleteUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24421,8 +24431,8 @@ type GetUserByIDResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24430,9 +24440,9 @@ func (r GetUserByIDResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetUserByIDResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetUserByIDResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24469,8 +24479,8 @@ type PatchUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24478,9 +24488,9 @@ func (r PatchUserResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24517,8 +24527,8 @@ type UpdateUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24526,9 +24536,9 @@ func (r UpdateUserResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24565,8 +24575,8 @@ type GetUserGroupsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]UserGroupDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24574,9 +24584,9 @@ func (r GetUserGroupsResponse) GetJSON200() *[]UserGroupDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetUserGroupsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetUserGroupsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24611,13 +24621,13 @@ func (r GetUserGroupsResponse) ContentType() string {
 type RequestOneTimeAccessEmailAdminResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RequestOneTimeAccessEmailAdminResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RequestOneTimeAccessEmailAdminResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24654,8 +24664,8 @@ type CreateOneTimeAccessTokenForUserAdminResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *TokenCreatedDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -24663,9 +24673,9 @@ func (r CreateOneTimeAccessTokenForUserAdminResponse) GetJSON201() *TokenCreated
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateOneTimeAccessTokenForUserAdminResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateOneTimeAccessTokenForUserAdminResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24700,13 +24710,13 @@ func (r CreateOneTimeAccessTokenForUserAdminResponse) ContentType() string {
 type ResetUserProfilePictureResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ResetUserProfilePictureResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ResetUserProfilePictureResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24741,13 +24751,13 @@ func (r ResetUserProfilePictureResponse) ContentType() string {
 type UpdateUserProfilePictureResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateUserProfilePictureResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateUserProfilePictureResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24782,13 +24792,13 @@ func (r UpdateUserProfilePictureResponse) ContentType() string {
 type RevokeAllSessionsOfUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RevokeAllSessionsOfUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeAllSessionsOfUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24825,8 +24835,8 @@ type ListSessionsOfUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]SessionDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24834,9 +24844,9 @@ func (r ListSessionsOfUserResponse) GetJSON200() *[]SessionDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListSessionsOfUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListSessionsOfUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24871,13 +24881,13 @@ func (r ListSessionsOfUserResponse) ContentType() string {
 type RevokeSessionOfUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RevokeSessionOfUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeSessionOfUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24914,8 +24924,8 @@ type UpdateUserGroupsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24923,9 +24933,9 @@ func (r UpdateUserGroupsResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateUserGroupsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateUserGroupsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -24962,8 +24972,8 @@ type ListUserPasskeysResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]WebauthnCredentialDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24971,9 +24981,9 @@ func (r ListUserPasskeysResponse) GetJSON200() *[]WebauthnCredentialDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListUserPasskeysResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListUserPasskeysResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25008,13 +25018,13 @@ func (r ListUserPasskeysResponse) ContentType() string {
 type DeleteUserPasskeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DeleteUserPasskeyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteUserPasskeyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25051,8 +25061,8 @@ type GetWarningsForAdminsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *WarningsDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25060,9 +25070,9 @@ func (r GetWarningsForAdminsResponse) GetJSON200() *WarningsDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetWarningsForAdminsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetWarningsForAdminsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25099,8 +25109,8 @@ type ListAPIKeysResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedApikeyAPIKeyDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25108,9 +25118,9 @@ func (r ListAPIKeysResponse) GetJSON200() *PaginatedApikeyAPIKeyDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAPIKeysResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAPIKeysResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25147,8 +25157,8 @@ type CreateAPIKeyResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *APIKeyResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -25156,9 +25166,9 @@ func (r CreateAPIKeyResponse) GetJSON201() *APIKeyResponseDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateAPIKeyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateAPIKeyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25193,13 +25203,13 @@ func (r CreateAPIKeyResponse) ContentType() string {
 type RevokeAPIKeyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RevokeAPIKeyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeAPIKeyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25236,8 +25246,8 @@ type PatchAPIKeyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIKeyDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25245,9 +25255,9 @@ func (r PatchAPIKeyResponse) GetJSON200() *APIKeyDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchAPIKeyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchAPIKeyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25284,8 +25294,8 @@ type UpdateAPIKeyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIKeyDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25293,9 +25303,9 @@ func (r UpdateAPIKeyResponse) GetJSON200() *APIKeyDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateAPIKeyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateAPIKeyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25332,8 +25342,8 @@ type RenewAPIKeyResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *APIKeyResponseDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25341,9 +25351,9 @@ func (r RenewAPIKeyResponse) GetJSON200() *APIKeyResponseDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RenewAPIKeyResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RenewAPIKeyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25378,13 +25388,13 @@ func (r RenewAPIKeyResponse) ContentType() string {
 type GetBackgroundImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetBackgroundImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetBackgroundImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25419,13 +25429,13 @@ func (r GetBackgroundImageResponse) ContentType() string {
 type GetEmailLogoImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetEmailLogoImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetEmailLogoImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25460,13 +25470,13 @@ func (r GetEmailLogoImageResponse) ContentType() string {
 type GetFaviconResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetFaviconResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetFaviconResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25501,13 +25511,13 @@ func (r GetFaviconResponse) ContentType() string {
 type GetTitleFontResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetTitleFontResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetTitleFontResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25542,13 +25552,13 @@ func (r GetTitleFontResponse) ContentType() string {
 type GetLogoImageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetLogoImageResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetLogoImageResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25585,8 +25595,8 @@ type ListPublicApplicationConfigurationsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]PublicAppConfigVariableDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25594,9 +25604,9 @@ func (r ListPublicApplicationConfigurationsResponse) GetJSON200() *[]PublicAppCo
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListPublicApplicationConfigurationsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListPublicApplicationConfigurationsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25633,8 +25643,8 @@ type ListAuditLogsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedAuditlogsAuditLogDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25642,9 +25652,9 @@ func (r ListAuditLogsResponse) GetJSON200() *PaginatedAuditlogsAuditLogDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAuditLogsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAuditLogsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25681,8 +25691,8 @@ type CreateDeviceLoginRequestResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *RequestCreateDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -25690,9 +25700,9 @@ func (r CreateDeviceLoginRequestResponse) GetJSON201() *RequestCreateDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CreateDeviceLoginRequestResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateDeviceLoginRequestResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25729,8 +25739,8 @@ type ExchangeDeviceLoginRequestResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25738,9 +25748,9 @@ func (r ExchangeDeviceLoginRequestResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ExchangeDeviceLoginRequestResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ExchangeDeviceLoginRequestResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25777,8 +25787,8 @@ type InspectDeviceLoginRequestResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *VerificationInfoDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25786,9 +25796,9 @@ func (r InspectDeviceLoginRequestResponse) GetJSON200() *VerificationInfoDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r InspectDeviceLoginRequestResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r InspectDeviceLoginRequestResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25823,13 +25833,13 @@ func (r InspectDeviceLoginRequestResponse) ContentType() string {
 type DecideDeviceLoginRequestResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r DecideDeviceLoginRequestResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DecideDeviceLoginRequestResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25866,8 +25876,8 @@ type ListOptionalFeaturesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]Status
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25875,9 +25885,9 @@ func (r ListOptionalFeaturesResponse) GetJSON200() *map[string]Status {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListOptionalFeaturesResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListOptionalFeaturesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25912,13 +25922,13 @@ func (r ListOptionalFeaturesResponse) ContentType() string {
 type GetClientLogoResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetClientLogoResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -25955,8 +25965,8 @@ type IntrospectOIDCTokensResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]any
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -25964,9 +25974,9 @@ func (r IntrospectOIDCTokensResponse) GetJSON200() *map[string]any {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r IntrospectOIDCTokensResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r IntrospectOIDCTokensResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26003,8 +26013,8 @@ type GetUserInformationResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]any
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26012,9 +26022,9 @@ func (r GetUserInformationResponse) GetJSON200() *map[string]any {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetUserInformationResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetUserInformationResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26051,8 +26061,8 @@ type ListAuthorizedClientsForCurrentUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedDtoAuthorizedOIDCClientDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26060,9 +26070,9 @@ func (r ListAuthorizedClientsForCurrentUserResponse) GetJSON200() *PaginatedDtoA
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAuthorizedClientsForCurrentUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAuthorizedClientsForCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26097,13 +26107,13 @@ func (r ListAuthorizedClientsForCurrentUserResponse) ContentType() string {
 type RevokeAuthorizationForOIDCClientResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RevokeAuthorizationForOIDCClientResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeAuthorizationForOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26140,8 +26150,8 @@ type ListAccessibleOIDCClientsForCurrentUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *PaginatedDtoAccessibleOIDCClientDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26149,9 +26159,9 @@ func (r ListAccessibleOIDCClientsForCurrentUserResponse) GetJSON200() *Paginated
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListAccessibleOIDCClientsForCurrentUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAccessibleOIDCClientsForCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26186,13 +26196,13 @@ func (r ListAccessibleOIDCClientsForCurrentUserResponse) ContentType() string {
 type RequestOneTimeAccessEmailResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RequestOneTimeAccessEmailResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RequestOneTimeAccessEmailResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26229,8 +26239,8 @@ type ExchangeOneTimeAccessTokenResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26238,9 +26248,9 @@ func (r ExchangeOneTimeAccessTokenResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ExchangeOneTimeAccessTokenResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ExchangeOneTimeAccessTokenResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26275,13 +26285,13 @@ func (r ExchangeOneTimeAccessTokenResponse) ContentType() string {
 type RevokeOtherOwnSessionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RevokeOtherOwnSessionsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeOtherOwnSessionsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26318,8 +26328,8 @@ type ListOwnSessionsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]SessionDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26327,9 +26337,9 @@ func (r ListOwnSessionsResponse) GetJSON200() *[]SessionDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ListOwnSessionsResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListOwnSessionsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26364,13 +26374,13 @@ func (r ListOwnSessionsResponse) ContentType() string {
 type RememberCurrentSessionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RememberCurrentSessionResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RememberCurrentSessionResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26405,13 +26415,13 @@ func (r RememberCurrentSessionResponse) ContentType() string {
 type RevokeOwnSessionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RevokeOwnSessionResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeOwnSessionResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26448,8 +26458,8 @@ type SignUpResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -26457,9 +26467,9 @@ func (r SignUpResponse) GetJSON201() *UserDto {
 	return r.JSON201
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r SignUpResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SignUpResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26494,13 +26504,13 @@ func (r SignUpResponse) ContentType() string {
 type CheckInitialAdminSetupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CheckInitialAdminSetupResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CheckInitialAdminSetupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26537,8 +26547,8 @@ type SignUpInitialAdminUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26546,9 +26556,9 @@ func (r SignUpInitialAdminUserResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r SignUpInitialAdminUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SignUpInitialAdminUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26585,8 +26595,8 @@ type GetCurrentUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26594,9 +26604,9 @@ func (r GetCurrentUserResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetCurrentUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26633,8 +26643,8 @@ type PatchCurrentUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26642,9 +26652,9 @@ func (r PatchCurrentUserResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchCurrentUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26681,8 +26691,8 @@ type UpdateCurrentUserResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26690,9 +26700,9 @@ func (r UpdateCurrentUserResponse) GetJSON200() *UserDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateCurrentUserResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26727,13 +26737,13 @@ func (r UpdateCurrentUserResponse) ContentType() string {
 type CancelPendingEmailChangeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r CancelPendingEmailChangeResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CancelPendingEmailChangeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26770,8 +26780,8 @@ type GetPendingEmailChangeResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *EmailChangeDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26779,9 +26789,9 @@ func (r GetPendingEmailChangeResponse) GetJSON200() *EmailChangeDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetPendingEmailChangeResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetPendingEmailChangeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26818,8 +26828,8 @@ type GetCurrentUserPreferencesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserPreferencesDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26827,9 +26837,9 @@ func (r GetCurrentUserPreferencesResponse) GetJSON200() *UserPreferencesDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetCurrentUserPreferencesResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetCurrentUserPreferencesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26866,8 +26876,8 @@ type PatchCurrentUserPreferencesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserPreferencesDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26875,9 +26885,9 @@ func (r PatchCurrentUserPreferencesResponse) GetJSON200() *UserPreferencesDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PatchCurrentUserPreferencesResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchCurrentUserPreferencesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26914,8 +26924,8 @@ type UpdateCurrentUserPreferencesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *UserPreferencesDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -26923,9 +26933,9 @@ func (r UpdateCurrentUserPreferencesResponse) GetJSON200() *UserPreferencesDto {
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateCurrentUserPreferencesResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateCurrentUserPreferencesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -26960,13 +26970,13 @@ func (r UpdateCurrentUserPreferencesResponse) ContentType() string {
 type ResetCurrentUserProfilePictureResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r ResetCurrentUserProfilePictureResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ResetCurrentUserProfilePictureResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27001,13 +27011,13 @@ func (r ResetCurrentUserProfilePictureResponse) ContentType() string {
 type UpdateCurrentUserProfilePictureResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r UpdateCurrentUserProfilePictureResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateCurrentUserProfilePictureResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27042,13 +27052,13 @@ func (r UpdateCurrentUserProfilePictureResponse) ContentType() string {
 type SendEmailVerificationResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r SendEmailVerificationResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r SendEmailVerificationResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27083,13 +27093,13 @@ func (r SendEmailVerificationResponse) ContentType() string {
 type VerifyEmailResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r VerifyEmailResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r VerifyEmailResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27124,13 +27134,13 @@ func (r VerifyEmailResponse) ContentType() string {
 type GetUserProfilePictureResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetUserProfilePictureResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetUserProfilePictureResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27167,8 +27177,8 @@ type GetCurrentDeployedVersionOfPocketIDResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CurrentVersionDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -27176,9 +27186,9 @@ func (r GetCurrentDeployedVersionOfPocketIDResponse) GetJSON200() *CurrentVersio
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetCurrentDeployedVersionOfPocketIDResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetCurrentDeployedVersionOfPocketIDResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27215,8 +27225,8 @@ type GetLatestAvailableVersionOfPocketIDResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *LatestVersionDto
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -27224,9 +27234,9 @@ func (r GetLatestAvailableVersionOfPocketIDResponse) GetJSON200() *LatestVersion
 	return r.JSON200
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetLatestAvailableVersionOfPocketIDResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetLatestAvailableVersionOfPocketIDResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27261,13 +27271,13 @@ func (r GetLatestAvailableVersionOfPocketIDResponse) ContentType() string {
 type LogoutResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r LogoutResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r LogoutResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27302,13 +27312,13 @@ func (r LogoutResponse) ContentType() string {
 type RespondsToHealthchecksResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RespondsToHealthchecksResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RespondsToHealthchecksResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -27343,13 +27353,13 @@ func (r RespondsToHealthchecksResponse) ContentType() string {
 type RespondsToLivenessChecksResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *ErrorDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
 }
 
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r RespondsToLivenessChecksResponse) GetJSONDefault() *ErrorDto {
-	return r.JSONDefault
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RespondsToLivenessChecksResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
@@ -30943,11 +30953,11 @@ func ParseGetJSONWebKeySetJWKSResponse(rsp *http.Response) (*GetJSONWebKeySetJWK
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -30976,11 +30986,11 @@ func ParseGetOAuth2AuthorizationServerMetadataResponse(rsp *http.Response) (*Get
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31009,11 +31019,11 @@ func ParseGetOAuth2ProtectedResourceMetadataOfMCPEndpointResponse(rsp *http.Resp
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31042,11 +31052,11 @@ func ParseGetOpenIDConnectDiscoveryConfigurationResponse(rsp *http.Response) (*G
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31075,11 +31085,11 @@ func ParseListAPIsClientMayAccessResponse(rsp *http.Response) (*ListAPIsClientMa
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31108,11 +31118,11 @@ func ParseListAPIsClientCanStillBeGrantedAccessToResponse(rsp *http.Response) (*
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31141,11 +31151,11 @@ func ParseListAPIsResponse(rsp *http.Response) (*ListAPIsResponse, error) {
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31174,11 +31184,11 @@ func ParseCreateAPIResponse(rsp *http.Response) (*CreateAPIResponse, error) {
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31203,11 +31213,11 @@ func ParseDeleteAPIResponse(rsp *http.Response) (*DeleteAPIResponse, error) {
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31236,11 +31246,11 @@ func ParseGetAPIByIDResponse(rsp *http.Response) (*GetAPIByIDResponse, error) {
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31269,11 +31279,11 @@ func ParsePatchAPIResponse(rsp *http.Response) (*PatchAPIResponse, error) {
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31302,11 +31312,11 @@ func ParseUpdateAPIResponse(rsp *http.Response) (*UpdateAPIResponse, error) {
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31335,11 +31345,11 @@ func ParseListClientsThatCanStillBeGrantedAccessToAPIResponse(rsp *http.Response
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31368,11 +31378,11 @@ func ParseUpdateMetadataDocumentClientAccessResponse(rsp *http.Response) (*Updat
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31401,11 +31411,11 @@ func ParseListClientsWithAccessToAPIResponse(rsp *http.Response) (*ListClientsWi
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31430,11 +31440,11 @@ func ParseRevokeClientAccessToAPIResponse(rsp *http.Response) (*RevokeClientAcce
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31463,11 +31473,11 @@ func ParseUpdateClientAccessToAPIResponse(rsp *http.Response) (*UpdateClientAcce
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31496,11 +31506,11 @@ func ParseUpdateAPIPermissionsResponse(rsp *http.Response) (*UpdateAPIPermission
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31525,11 +31535,11 @@ func ParseDeleteBackgroundImageResponse(rsp *http.Response) (*DeleteBackgroundIm
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31554,11 +31564,11 @@ func ParseUpdateBackgroundImageResponse(rsp *http.Response) (*UpdateBackgroundIm
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31583,11 +31593,11 @@ func ParseDeleteDefaultProfilePictureImageResponse(rsp *http.Response) (*DeleteD
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31609,11 +31619,11 @@ func ParseGetDefaultProfilePictureImageResponse(rsp *http.Response) (*GetDefault
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31638,11 +31648,11 @@ func ParseUpdateDefaultProfilePictureImageResponse(rsp *http.Response) (*UpdateD
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31667,11 +31677,11 @@ func ParseUpdateEmailLogoResponse(rsp *http.Response) (*UpdateEmailLogoResponse,
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31696,11 +31706,11 @@ func ParseUpdateFaviconResponse(rsp *http.Response) (*UpdateFaviconResponse, err
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31725,11 +31735,11 @@ func ParseDeleteTitleFontResponse(rsp *http.Response) (*DeleteTitleFontResponse,
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31754,11 +31764,11 @@ func ParseUpdateTitleFontResponse(rsp *http.Response) (*UpdateTitleFontResponse,
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31783,11 +31793,11 @@ func ParseDeleteLogoImageResponse(rsp *http.Response) (*DeleteLogoImageResponse,
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31812,11 +31822,11 @@ func ParseUpdateLogoResponse(rsp *http.Response) (*UpdateLogoResponse, error) {
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31845,11 +31855,11 @@ func ParseListAllApplicationConfigurationsResponse(rsp *http.Response) (*ListAll
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31878,11 +31888,11 @@ func ParsePatchApplicationConfigurationsResponse(rsp *http.Response) (*PatchAppl
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31911,11 +31921,11 @@ func ParseUpdateApplicationConfigurationsResponse(rsp *http.Response) (*UpdateAp
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31940,11 +31950,11 @@ func ParseSynchronizeLDAPResponse(rsp *http.Response) (*SynchronizeLDAPResponse,
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -31969,11 +31979,11 @@ func ParseSendTestEmailResponse(rsp *http.Response) (*SendTestEmailResponse, err
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32002,11 +32012,11 @@ func ParseListAllAuditLogsResponse(rsp *http.Response) (*ListAllAuditLogsRespons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32035,11 +32045,11 @@ func ParseListClientNamesResponse(rsp *http.Response) (*ListClientNamesResponse,
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32068,11 +32078,11 @@ func ParseListUsersWithIDsResponse(rsp *http.Response) (*ListUsersWithIDsRespons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32101,11 +32111,11 @@ func ParseGetCustomClaimSuggestionsResponse(rsp *http.Response) (*GetCustomClaim
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32134,11 +32144,11 @@ func ParseUpdateCustomClaimsForUserGroupResponse(rsp *http.Response) (*UpdateCus
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32167,11 +32177,11 @@ func ParseUpdateCustomClaimsForUserResponse(rsp *http.Response) (*UpdateCustomCl
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32200,11 +32210,11 @@ func ParseListOIDCClaimMappingPoliciesResponse(rsp *http.Response) (*ListOIDCCla
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32233,11 +32243,11 @@ func ParseCreateOIDCClaimMappingPolicyResponse(rsp *http.Response) (*CreateOIDCC
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32266,11 +32276,11 @@ func ParsePreviewClaimMappingsResponse(rsp *http.Response) (*PreviewClaimMapping
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32295,11 +32305,11 @@ func ParseDeleteOIDCClaimMappingPolicyResponse(rsp *http.Response) (*DeleteOIDCC
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32328,11 +32338,11 @@ func ParseGetOIDCClaimMappingPolicyResponse(rsp *http.Response) (*GetOIDCClaimMa
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32361,11 +32371,11 @@ func ParsePatchOIDCClaimMappingPolicyResponse(rsp *http.Response) (*PatchOIDCCla
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32394,11 +32404,11 @@ func ParseUpdateOIDCClaimMappingPolicyResponse(rsp *http.Response) (*UpdateOIDCC
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32427,11 +32437,11 @@ func ParseListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse(rsp 
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32460,11 +32470,11 @@ func ParseListOIDCClientsUsingClaimMappingPolicyResponse(rsp *http.Response) (*L
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32489,11 +32499,11 @@ func ParseDetachOIDCClientFromClaimMappingPolicyResponse(rsp *http.Response) (*D
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32518,11 +32528,11 @@ func ParseAssignOIDCClientToClaimMappingPolicyResponse(rsp *http.Response) (*Ass
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32551,11 +32561,11 @@ func ParseListOIDCClientsResponse(rsp *http.Response) (*ListOIDCClientsResponse,
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32584,11 +32594,11 @@ func ParseCreateOIDCClientResponse(rsp *http.Response) (*CreateOIDCClientRespons
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32613,11 +32623,11 @@ func ParseDeleteOIDCClientResponse(rsp *http.Response) (*DeleteOIDCClientRespons
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32646,11 +32656,11 @@ func ParseGetOIDCClientResponse(rsp *http.Response) (*GetOIDCClientResponse, err
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32679,11 +32689,11 @@ func ParsePatchOIDCClientResponse(rsp *http.Response) (*PatchOIDCClientResponse,
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32712,11 +32722,11 @@ func ParseUpdateOIDCClientResponse(rsp *http.Response) (*UpdateOIDCClientRespons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32745,11 +32755,11 @@ func ParseUpdateAllowedUserGroupsResponse(rsp *http.Response) (*UpdateAllowedUse
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32774,11 +32784,11 @@ func ParseDeleteClientLogoResponse(rsp *http.Response) (*DeleteClientLogoRespons
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32803,11 +32813,11 @@ func ParseUpdateClientLogoResponse(rsp *http.Response) (*UpdateClientLogoRespons
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32836,11 +32846,11 @@ func ParsePreviewOIDCClientDataForUserResponse(rsp *http.Response) (*PreviewOIDC
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32869,11 +32879,11 @@ func ParseRefreshClientMetadataDocumentResponse(rsp *http.Response) (*RefreshCli
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32902,11 +32912,11 @@ func ParseGetSCIMServiceProviderResponse(rsp *http.Response) (*GetSCIMServicePro
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32935,11 +32945,11 @@ func ParseListClientSecretsResponse(rsp *http.Response) (*ListClientSecretsRespo
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32968,11 +32978,11 @@ func ParseCreateClientSecretResponse(rsp *http.Response) (*CreateClientSecretRes
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -32997,11 +33007,11 @@ func ParseDeleteClientSecretResponse(rsp *http.Response) (*DeleteClientSecretRes
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33030,11 +33040,11 @@ func ParseListCustomOIDCScopesResponse(rsp *http.Response) (*ListCustomOIDCScope
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33063,11 +33073,11 @@ func ParseCreateCustomOIDCScopeResponse(rsp *http.Response) (*CreateCustomOIDCSc
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33096,11 +33106,11 @@ func ParseListKeysOfAllCustomOIDCScopesResponse(rsp *http.Response) (*ListKeysOf
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33125,11 +33135,11 @@ func ParseDeleteCustomOIDCScopeResponse(rsp *http.Response) (*DeleteCustomOIDCSc
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33158,11 +33168,11 @@ func ParsePatchCustomOIDCScopeResponse(rsp *http.Response) (*PatchCustomOIDCScop
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33191,11 +33201,11 @@ func ParseUpdateCustomOIDCScopeResponse(rsp *http.Response) (*UpdateCustomOIDCSc
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33224,11 +33234,11 @@ func ParseSearchLogoPresetsResponse(rsp *http.Response) (*SearchLogoPresetsRespo
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33257,11 +33267,11 @@ func ParseListAuthorizedClientsForUserResponse(rsp *http.Response) (*ListAuthori
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33290,11 +33300,11 @@ func ParseCreateSCIMServiceProviderResponse(rsp *http.Response) (*CreateSCIMServ
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33319,11 +33329,11 @@ func ParseDeleteSCIMServiceProviderResponse(rsp *http.Response) (*DeleteSCIMServ
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33352,11 +33362,11 @@ func ParsePatchSCIMServiceProviderResponse(rsp *http.Response) (*PatchSCIMServic
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33385,11 +33395,11 @@ func ParseUpdateSCIMServiceProviderResponse(rsp *http.Response) (*UpdateSCIMServ
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33414,11 +33424,11 @@ func ParseSyncSCIMServiceProviderResponse(rsp *http.Response) (*SyncSCIMServiceP
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33447,11 +33457,11 @@ func ParseListSignupTokensResponse(rsp *http.Response) (*ListSignupTokensRespons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33480,11 +33490,11 @@ func ParseCreateSignupTokenResponse(rsp *http.Response) (*CreateSignupTokenRespo
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33509,11 +33519,11 @@ func ParseDeleteSignupTokenResponse(rsp *http.Response) (*DeleteSignupTokenRespo
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33542,11 +33552,11 @@ func ParseListUserGroupsResponse(rsp *http.Response) (*ListUserGroupsResponse, e
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33575,11 +33585,11 @@ func ParseCreateUserGroupResponse(rsp *http.Response) (*CreateUserGroupResponse,
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33604,11 +33614,11 @@ func ParseDeleteUserGroupResponse(rsp *http.Response) (*DeleteUserGroupResponse,
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33637,11 +33647,11 @@ func ParseGetUserGroupByIDResponse(rsp *http.Response) (*GetUserGroupByIDRespons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33670,11 +33680,11 @@ func ParsePatchUserGroupResponse(rsp *http.Response) (*PatchUserGroupResponse, e
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33703,11 +33713,11 @@ func ParseUpdateUserGroupResponse(rsp *http.Response) (*UpdateUserGroupResponse,
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33736,11 +33746,11 @@ func ParseUpdateAllowedOIDCClientsResponse(rsp *http.Response) (*UpdateAllowedOI
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33769,11 +33779,11 @@ func ParseUpdateUsersInGroupResponse(rsp *http.Response) (*UpdateUsersInGroupRes
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33802,11 +33812,11 @@ func ParseListUsersResponse(rsp *http.Response) (*ListUsersResponse, error) {
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33835,11 +33845,11 @@ func ParseCreateUserResponse(rsp *http.Response) (*CreateUserResponse, error) {
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33864,11 +33874,11 @@ func ParseDeleteUserResponse(rsp *http.Response) (*DeleteUserResponse, error) {
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33897,11 +33907,11 @@ func ParseGetUserByIDResponse(rsp *http.Response) (*GetUserByIDResponse, error) 
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33930,11 +33940,11 @@ func ParsePatchUserResponse(rsp *http.Response) (*PatchUserResponse, error) {
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33963,11 +33973,11 @@ func ParseUpdateUserResponse(rsp *http.Response) (*UpdateUserResponse, error) {
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -33996,11 +34006,11 @@ func ParseGetUserGroupsResponse(rsp *http.Response) (*GetUserGroupsResponse, err
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34025,11 +34035,11 @@ func ParseRequestOneTimeAccessEmailAdminResponse(rsp *http.Response) (*RequestOn
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34058,11 +34068,11 @@ func ParseCreateOneTimeAccessTokenForUserAdminResponse(rsp *http.Response) (*Cre
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34087,11 +34097,11 @@ func ParseResetUserProfilePictureResponse(rsp *http.Response) (*ResetUserProfile
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34116,11 +34126,11 @@ func ParseUpdateUserProfilePictureResponse(rsp *http.Response) (*UpdateUserProfi
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34145,11 +34155,11 @@ func ParseRevokeAllSessionsOfUserResponse(rsp *http.Response) (*RevokeAllSession
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34178,11 +34188,11 @@ func ParseListSessionsOfUserResponse(rsp *http.Response) (*ListSessionsOfUserRes
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34207,11 +34217,11 @@ func ParseRevokeSessionOfUserResponse(rsp *http.Response) (*RevokeSessionOfUserR
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34240,11 +34250,11 @@ func ParseUpdateUserGroupsResponse(rsp *http.Response) (*UpdateUserGroupsRespons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34273,11 +34283,11 @@ func ParseListUserPasskeysResponse(rsp *http.Response) (*ListUserPasskeysRespons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34302,11 +34312,11 @@ func ParseDeleteUserPasskeyResponse(rsp *http.Response) (*DeleteUserPasskeyRespo
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34335,11 +34345,11 @@ func ParseGetWarningsForAdminsResponse(rsp *http.Response) (*GetWarningsForAdmin
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34368,11 +34378,11 @@ func ParseListAPIKeysResponse(rsp *http.Response) (*ListAPIKeysResponse, error) 
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34401,11 +34411,11 @@ func ParseCreateAPIKeyResponse(rsp *http.Response) (*CreateAPIKeyResponse, error
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34430,11 +34440,11 @@ func ParseRevokeAPIKeyResponse(rsp *http.Response) (*RevokeAPIKeyResponse, error
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34463,11 +34473,11 @@ func ParsePatchAPIKeyResponse(rsp *http.Response) (*PatchAPIKeyResponse, error) 
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34496,11 +34506,11 @@ func ParseUpdateAPIKeyResponse(rsp *http.Response) (*UpdateAPIKeyResponse, error
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34529,11 +34539,11 @@ func ParseRenewAPIKeyResponse(rsp *http.Response) (*RenewAPIKeyResponse, error) 
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34555,11 +34565,11 @@ func ParseGetBackgroundImageResponse(rsp *http.Response) (*GetBackgroundImageRes
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34581,11 +34591,11 @@ func ParseGetEmailLogoImageResponse(rsp *http.Response) (*GetEmailLogoImageRespo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34607,11 +34617,11 @@ func ParseGetFaviconResponse(rsp *http.Response) (*GetFaviconResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34633,11 +34643,11 @@ func ParseGetTitleFontResponse(rsp *http.Response) (*GetTitleFontResponse, error
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34659,11 +34669,11 @@ func ParseGetLogoImageResponse(rsp *http.Response) (*GetLogoImageResponse, error
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34692,11 +34702,11 @@ func ParseListPublicApplicationConfigurationsResponse(rsp *http.Response) (*List
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34725,11 +34735,11 @@ func ParseListAuditLogsResponse(rsp *http.Response) (*ListAuditLogsResponse, err
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34758,11 +34768,11 @@ func ParseCreateDeviceLoginRequestResponse(rsp *http.Response) (*CreateDeviceLog
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34794,11 +34804,11 @@ func ParseExchangeDeviceLoginRequestResponse(rsp *http.Response) (*ExchangeDevic
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34827,11 +34837,11 @@ func ParseInspectDeviceLoginRequestResponse(rsp *http.Response) (*InspectDeviceL
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34856,11 +34866,11 @@ func ParseDecideDeviceLoginRequestResponse(rsp *http.Response) (*DecideDeviceLog
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34889,11 +34899,11 @@ func ParseListOptionalFeaturesResponse(rsp *http.Response) (*ListOptionalFeature
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34915,11 +34925,11 @@ func ParseGetClientLogoResponse(rsp *http.Response) (*GetClientLogoResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34948,11 +34958,11 @@ func ParseIntrospectOIDCTokensResponse(rsp *http.Response) (*IntrospectOIDCToken
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -34981,11 +34991,11 @@ func ParseGetUserInformationResponse(rsp *http.Response) (*GetUserInformationRes
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35014,11 +35024,11 @@ func ParseListAuthorizedClientsForCurrentUserResponse(rsp *http.Response) (*List
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35043,11 +35053,11 @@ func ParseRevokeAuthorizationForOIDCClientResponse(rsp *http.Response) (*RevokeA
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35076,11 +35086,11 @@ func ParseListAccessibleOIDCClientsForCurrentUserResponse(rsp *http.Response) (*
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35105,11 +35115,11 @@ func ParseRequestOneTimeAccessEmailResponse(rsp *http.Response) (*RequestOneTime
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35138,11 +35148,11 @@ func ParseExchangeOneTimeAccessTokenResponse(rsp *http.Response) (*ExchangeOneTi
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35167,11 +35177,11 @@ func ParseRevokeOtherOwnSessionsResponse(rsp *http.Response) (*RevokeOtherOwnSes
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35200,11 +35210,11 @@ func ParseListOwnSessionsResponse(rsp *http.Response) (*ListOwnSessionsResponse,
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35229,11 +35239,11 @@ func ParseRememberCurrentSessionResponse(rsp *http.Response) (*RememberCurrentSe
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35258,11 +35268,11 @@ func ParseRevokeOwnSessionResponse(rsp *http.Response) (*RevokeOwnSessionRespons
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35291,11 +35301,11 @@ func ParseSignUpResponse(rsp *http.Response) (*SignUpResponse, error) {
 		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35320,11 +35330,11 @@ func ParseCheckInitialAdminSetupResponse(rsp *http.Response) (*CheckInitialAdmin
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35353,11 +35363,11 @@ func ParseSignUpInitialAdminUserResponse(rsp *http.Response) (*SignUpInitialAdmi
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35386,11 +35396,11 @@ func ParseGetCurrentUserResponse(rsp *http.Response) (*GetCurrentUserResponse, e
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35419,11 +35429,11 @@ func ParsePatchCurrentUserResponse(rsp *http.Response) (*PatchCurrentUserRespons
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35452,11 +35462,11 @@ func ParseUpdateCurrentUserResponse(rsp *http.Response) (*UpdateCurrentUserRespo
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35481,11 +35491,11 @@ func ParseCancelPendingEmailChangeResponse(rsp *http.Response) (*CancelPendingEm
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35517,11 +35527,11 @@ func ParseGetPendingEmailChangeResponse(rsp *http.Response) (*GetPendingEmailCha
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35550,11 +35560,11 @@ func ParseGetCurrentUserPreferencesResponse(rsp *http.Response) (*GetCurrentUser
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35583,11 +35593,11 @@ func ParsePatchCurrentUserPreferencesResponse(rsp *http.Response) (*PatchCurrent
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35616,11 +35626,11 @@ func ParseUpdateCurrentUserPreferencesResponse(rsp *http.Response) (*UpdateCurre
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35645,11 +35655,11 @@ func ParseResetCurrentUserProfilePictureResponse(rsp *http.Response) (*ResetCurr
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35674,11 +35684,11 @@ func ParseUpdateCurrentUserProfilePictureResponse(rsp *http.Response) (*UpdateCu
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35703,11 +35713,11 @@ func ParseSendEmailVerificationResponse(rsp *http.Response) (*SendEmailVerificat
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35732,11 +35742,11 @@ func ParseVerifyEmailResponse(rsp *http.Response) (*VerifyEmailResponse, error) 
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35758,11 +35768,11 @@ func ParseGetUserProfilePictureResponse(rsp *http.Response) (*GetUserProfilePict
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35791,11 +35801,11 @@ func ParseGetCurrentDeployedVersionOfPocketIDResponse(rsp *http.Response) (*GetC
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35824,11 +35834,11 @@ func ParseGetLatestAvailableVersionOfPocketIDResponse(rsp *http.Response) (*GetL
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35853,11 +35863,11 @@ func ParseLogoutResponse(rsp *http.Response) (*LogoutResponse, error) {
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35882,11 +35892,11 @@ func ParseRespondsToHealthchecksResponse(rsp *http.Response) (*RespondsToHealthc
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
@@ -35911,11 +35921,11 @@ func ParseRespondsToLivenessChecksResponse(rsp *http.Response) (*RespondsToLiven
 		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ErrorDto
+		var dest ProblemDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSONDefault = &dest
+		response.ApplicationProblemJSONDefault = &dest
 
 	}
 
