@@ -4,6 +4,7 @@
 [settings]
 lockfile = true
 lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+minimum_release_age = "3h"
 
 [tools]
 go = "1.27.5"
