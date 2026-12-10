@@ -6,7 +6,7 @@ lockfile = true
 lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
 
 [tools]
-go = "1.27.4"
+go = "1.27.5"
 
 # Go client generation from the OpenAPI spec (config: oapi-codegen.yaml)
 oapi-codegen = "v2.9.0"
