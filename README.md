@@ -60,12 +60,12 @@ The `Code` constants are generated from upstream's `apperror` package. `Message`
 
 ## Updates
 
-OIDC client ID path parameters take `client.OIDCClientID(rawID)`. Pass the raw ID, including the full metadata URL for a CIMD client; the client encodes every ID as `~base64url`, which Pocket ID decodes and validates. Keep JSON body IDs as strings.
+Client ID path parameters take `client.ClientID(rawID)`. Pass the raw ID, including the full metadata URL for a CIMD client; the client encodes every ID as `~base64url`, which Pocket ID decodes and validates. Keep JSON body IDs as strings.
 
 PATCH bodies are JSON merge patches: omitted fields are left alone. Set fields with `new(v)`, and clear nullable ones with `nullable.NewNullNullable`:
 
 ```go
-err = client.Check(c.PatchOIDCClient(ctx, id, client.PatchOIDCClientJSONRequestBody{
+err = client.Check(c.PatchClient(ctx, id, client.PatchClientJSONRequestBody{
 	Name:      new("renamed"),
 	LaunchURL: nullable.NewNullNullable[string](),
 }))

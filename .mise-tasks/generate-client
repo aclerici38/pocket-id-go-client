@@ -34,12 +34,12 @@ def input_name: sub("(Dto)?$"; "InputDto");
     | .description = ([(.description // empty | sub("(?<![.!?:])$"; ".")), "Credentials: \([.security[] | keys[] | "`\(.)`"] | join(", ")).\($scope)"] | join("\n\n"))
   end
 
-# Encode OIDC client IDs at the path boundary, including every nested client route.
+# Encode client IDs at the path boundary, including every nested client route.
 # Match route keys here because RFC 9535 JSONPath cannot filter object keys by prefix.
 | .paths |= with_entries(.key as $path | .value |= (
     (.. | objects | select(.in? == "path" and
-      (.name == "clientId" or (.name == "id" and ($path | startswith("/api/admin/oidc/clients/{id}")))))
-      | .schema["x-go-type"]) = "OIDCClientID"
+      (.name == "clientId" or (.name == "id" and ($path | test("^/api(/admin)?/clients/\\{id\\}")))))
+      | .schema["x-go-type"]) = "ClientID"
   ))
 
 # Upstream emits one schema per Go type, and one that requests also use keeps only the
