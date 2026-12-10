@@ -38,6 +38,27 @@ func (e AppConfigUpdateDtoAllowUserSignups) Valid() bool {
 	}
 }
 
+// Defines values for AppConfigUpdateDtoEmailLoginCodes.
+const (
+	AppConfigUpdateDtoEmailLoginCodesDisabled AppConfigUpdateDtoEmailLoginCodes = "disabled"
+	AppConfigUpdateDtoEmailLoginCodesEnabled  AppConfigUpdateDtoEmailLoginCodes = "enabled"
+	AppConfigUpdateDtoEmailLoginCodesOptIn    AppConfigUpdateDtoEmailLoginCodes = "optIn"
+)
+
+// Valid indicates whether the value is a known member of the AppConfigUpdateDtoEmailLoginCodes enum.
+func (e AppConfigUpdateDtoEmailLoginCodes) Valid() bool {
+	switch e {
+	case AppConfigUpdateDtoEmailLoginCodesDisabled:
+		return true
+	case AppConfigUpdateDtoEmailLoginCodesEnabled:
+		return true
+	case AppConfigUpdateDtoEmailLoginCodesOptIn:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AppConfigUpdateDtoEmailVerification.
 const (
 	AppConfigUpdateDtoEmailVerificationDisabled AppConfigUpdateDtoEmailVerification = "disabled"
@@ -146,42 +167,102 @@ func (e AppConfigUpdateDtoWebauthnUserVerification) Valid() bool {
 	}
 }
 
-// Defines values for OIDCClaimMappingDtoSourceType.
+// Defines values for ClaimMappingDtoSourceType.
 const (
-	OIDCClaimMappingDtoSourceTypeCustomClaim OIDCClaimMappingDtoSourceType = "custom_claim"
-	OIDCClaimMappingDtoSourceTypeStatic      OIDCClaimMappingDtoSourceType = "static"
-	OIDCClaimMappingDtoSourceTypeUserField   OIDCClaimMappingDtoSourceType = "user_field"
+	ClaimMappingDtoSourceTypeCustomClaim ClaimMappingDtoSourceType = "custom_claim"
+	ClaimMappingDtoSourceTypeStatic      ClaimMappingDtoSourceType = "static"
+	ClaimMappingDtoSourceTypeUserField   ClaimMappingDtoSourceType = "user_field"
 )
 
-// Valid indicates whether the value is a known member of the OIDCClaimMappingDtoSourceType enum.
-func (e OIDCClaimMappingDtoSourceType) Valid() bool {
+// Valid indicates whether the value is a known member of the ClaimMappingDtoSourceType enum.
+func (e ClaimMappingDtoSourceType) Valid() bool {
 	switch e {
-	case OIDCClaimMappingDtoSourceTypeCustomClaim:
+	case ClaimMappingDtoSourceTypeCustomClaim:
 		return true
-	case OIDCClaimMappingDtoSourceTypeStatic:
+	case ClaimMappingDtoSourceTypeStatic:
 		return true
-	case OIDCClaimMappingDtoSourceTypeUserField:
+	case ClaimMappingDtoSourceTypeUserField:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for OIDCClaimMappingInputDtoSourceType.
+// Defines values for ClaimMappingInputDtoSourceType.
 const (
-	OIDCClaimMappingInputDtoSourceTypeCustomClaim OIDCClaimMappingInputDtoSourceType = "custom_claim"
-	OIDCClaimMappingInputDtoSourceTypeStatic      OIDCClaimMappingInputDtoSourceType = "static"
-	OIDCClaimMappingInputDtoSourceTypeUserField   OIDCClaimMappingInputDtoSourceType = "user_field"
+	ClaimMappingInputDtoSourceTypeCustomClaim ClaimMappingInputDtoSourceType = "custom_claim"
+	ClaimMappingInputDtoSourceTypeStatic      ClaimMappingInputDtoSourceType = "static"
+	ClaimMappingInputDtoSourceTypeUserField   ClaimMappingInputDtoSourceType = "user_field"
 )
 
-// Valid indicates whether the value is a known member of the OIDCClaimMappingInputDtoSourceType enum.
-func (e OIDCClaimMappingInputDtoSourceType) Valid() bool {
+// Valid indicates whether the value is a known member of the ClaimMappingInputDtoSourceType enum.
+func (e ClaimMappingInputDtoSourceType) Valid() bool {
 	switch e {
-	case OIDCClaimMappingInputDtoSourceTypeCustomClaim:
+	case ClaimMappingInputDtoSourceTypeCustomClaim:
 		return true
-	case OIDCClaimMappingInputDtoSourceTypeStatic:
+	case ClaimMappingInputDtoSourceTypeStatic:
 		return true
-	case OIDCClaimMappingInputDtoSourceTypeUserField:
+	case ClaimMappingInputDtoSourceTypeUserField:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClientCreateDtoTokenSigningAlg.
+const (
+	ClientCreateDtoTokenSigningAlgES256   ClientCreateDtoTokenSigningAlg = "ES256"
+	ClientCreateDtoTokenSigningAlgES384   ClientCreateDtoTokenSigningAlg = "ES384"
+	ClientCreateDtoTokenSigningAlgMLDSA65 ClientCreateDtoTokenSigningAlg = "ML-DSA-65"
+	ClientCreateDtoTokenSigningAlgMLDSA87 ClientCreateDtoTokenSigningAlg = "ML-DSA-87"
+	ClientCreateDtoTokenSigningAlgPS256   ClientCreateDtoTokenSigningAlg = "PS256"
+	ClientCreateDtoTokenSigningAlgRS256   ClientCreateDtoTokenSigningAlg = "RS256"
+)
+
+// Valid indicates whether the value is a known member of the ClientCreateDtoTokenSigningAlg enum.
+func (e ClientCreateDtoTokenSigningAlg) Valid() bool {
+	switch e {
+	case ClientCreateDtoTokenSigningAlgES256:
+		return true
+	case ClientCreateDtoTokenSigningAlgES384:
+		return true
+	case ClientCreateDtoTokenSigningAlgMLDSA65:
+		return true
+	case ClientCreateDtoTokenSigningAlgMLDSA87:
+		return true
+	case ClientCreateDtoTokenSigningAlgPS256:
+		return true
+	case ClientCreateDtoTokenSigningAlgRS256:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClientUpdateDtoTokenSigningAlg.
+const (
+	ClientUpdateDtoTokenSigningAlgES256   ClientUpdateDtoTokenSigningAlg = "ES256"
+	ClientUpdateDtoTokenSigningAlgES384   ClientUpdateDtoTokenSigningAlg = "ES384"
+	ClientUpdateDtoTokenSigningAlgMLDSA65 ClientUpdateDtoTokenSigningAlg = "ML-DSA-65"
+	ClientUpdateDtoTokenSigningAlgMLDSA87 ClientUpdateDtoTokenSigningAlg = "ML-DSA-87"
+	ClientUpdateDtoTokenSigningAlgPS256   ClientUpdateDtoTokenSigningAlg = "PS256"
+	ClientUpdateDtoTokenSigningAlgRS256   ClientUpdateDtoTokenSigningAlg = "RS256"
+)
+
+// Valid indicates whether the value is a known member of the ClientUpdateDtoTokenSigningAlg enum.
+func (e ClientUpdateDtoTokenSigningAlg) Valid() bool {
+	switch e {
+	case ClientUpdateDtoTokenSigningAlgES256:
+		return true
+	case ClientUpdateDtoTokenSigningAlgES384:
+		return true
+	case ClientUpdateDtoTokenSigningAlgMLDSA65:
+		return true
+	case ClientUpdateDtoTokenSigningAlgMLDSA87:
+		return true
+	case ClientUpdateDtoTokenSigningAlgPS256:
+		return true
+	case ClientUpdateDtoTokenSigningAlgRS256:
 		return true
 	default:
 		return false
@@ -224,6 +305,36 @@ func (e UserPreferencesInputDtoSignInNotifications) Valid() bool {
 	case UserPreferencesInputDtoSignInNotificationsDisabled:
 		return true
 	case UserPreferencesInputDtoSignInNotificationsUnrecognizedBrowser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for APIUpdateDtoAccessTokenSigningAlg.
+const (
+	APIUpdateDtoAccessTokenSigningAlgES256   APIUpdateDtoAccessTokenSigningAlg = "ES256"
+	APIUpdateDtoAccessTokenSigningAlgES384   APIUpdateDtoAccessTokenSigningAlg = "ES384"
+	APIUpdateDtoAccessTokenSigningAlgMLDSA65 APIUpdateDtoAccessTokenSigningAlg = "ML-DSA-65"
+	APIUpdateDtoAccessTokenSigningAlgMLDSA87 APIUpdateDtoAccessTokenSigningAlg = "ML-DSA-87"
+	APIUpdateDtoAccessTokenSigningAlgPS256   APIUpdateDtoAccessTokenSigningAlg = "PS256"
+	APIUpdateDtoAccessTokenSigningAlgRS256   APIUpdateDtoAccessTokenSigningAlg = "RS256"
+)
+
+// Valid indicates whether the value is a known member of the APIUpdateDtoAccessTokenSigningAlg enum.
+func (e APIUpdateDtoAccessTokenSigningAlg) Valid() bool {
+	switch e {
+	case APIUpdateDtoAccessTokenSigningAlgES256:
+		return true
+	case APIUpdateDtoAccessTokenSigningAlgES384:
+		return true
+	case APIUpdateDtoAccessTokenSigningAlgMLDSA65:
+		return true
+	case APIUpdateDtoAccessTokenSigningAlgMLDSA87:
+		return true
+	case APIUpdateDtoAccessTokenSigningAlgPS256:
+		return true
+	case APIUpdateDtoAccessTokenSigningAlgRS256:
 		return true
 	default:
 		return false
@@ -326,6 +437,36 @@ func (e ListAPIsParamsSortDirection) Valid() bool {
 	case ListAPIsParamsSortDirectionAsc:
 		return true
 	case ListAPIsParamsSortDirectionDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchAPIJSONBodyAccessTokenSigningAlg.
+const (
+	PatchAPIJSONBodyAccessTokenSigningAlgES256   PatchAPIJSONBodyAccessTokenSigningAlg = "ES256"
+	PatchAPIJSONBodyAccessTokenSigningAlgES384   PatchAPIJSONBodyAccessTokenSigningAlg = "ES384"
+	PatchAPIJSONBodyAccessTokenSigningAlgMLDSA65 PatchAPIJSONBodyAccessTokenSigningAlg = "ML-DSA-65"
+	PatchAPIJSONBodyAccessTokenSigningAlgMLDSA87 PatchAPIJSONBodyAccessTokenSigningAlg = "ML-DSA-87"
+	PatchAPIJSONBodyAccessTokenSigningAlgPS256   PatchAPIJSONBodyAccessTokenSigningAlg = "PS256"
+	PatchAPIJSONBodyAccessTokenSigningAlgRS256   PatchAPIJSONBodyAccessTokenSigningAlg = "RS256"
+)
+
+// Valid indicates whether the value is a known member of the PatchAPIJSONBodyAccessTokenSigningAlg enum.
+func (e PatchAPIJSONBodyAccessTokenSigningAlg) Valid() bool {
+	switch e {
+	case PatchAPIJSONBodyAccessTokenSigningAlgES256:
+		return true
+	case PatchAPIJSONBodyAccessTokenSigningAlgES384:
+		return true
+	case PatchAPIJSONBodyAccessTokenSigningAlgMLDSA65:
+		return true
+	case PatchAPIJSONBodyAccessTokenSigningAlgMLDSA87:
+		return true
+	case PatchAPIJSONBodyAccessTokenSigningAlgPS256:
+		return true
+	case PatchAPIJSONBodyAccessTokenSigningAlgRS256:
 		return true
 	default:
 		return false
@@ -467,6 +608,27 @@ func (e PatchApplicationConfigurationsJSONBodyAllowUserSignups) Valid() bool {
 	case PatchApplicationConfigurationsJSONBodyAllowUserSignupsOpen:
 		return true
 	case PatchApplicationConfigurationsJSONBodyAllowUserSignupsWithToken:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchApplicationConfigurationsJSONBodyEmailLoginCodes.
+const (
+	PatchApplicationConfigurationsJSONBodyEmailLoginCodesDisabled PatchApplicationConfigurationsJSONBodyEmailLoginCodes = "disabled"
+	PatchApplicationConfigurationsJSONBodyEmailLoginCodesEnabled  PatchApplicationConfigurationsJSONBodyEmailLoginCodes = "enabled"
+	PatchApplicationConfigurationsJSONBodyEmailLoginCodesOptIn    PatchApplicationConfigurationsJSONBodyEmailLoginCodes = "optIn"
+)
+
+// Valid indicates whether the value is a known member of the PatchApplicationConfigurationsJSONBodyEmailLoginCodes enum.
+func (e PatchApplicationConfigurationsJSONBodyEmailLoginCodes) Valid() bool {
+	switch e {
+	case PatchApplicationConfigurationsJSONBodyEmailLoginCodesDisabled:
+		return true
+	case PatchApplicationConfigurationsJSONBodyEmailLoginCodesEnabled:
+		return true
+	case PatchApplicationConfigurationsJSONBodyEmailLoginCodesOptIn:
 		return true
 	default:
 		return false
@@ -629,297 +791,291 @@ func (e ListAllAuditLogsParamsSortDirection) Valid() bool {
 	}
 }
 
-// Defines values for ListOIDCClaimMappingPoliciesParamsSortColumn.
+// Defines values for ListClaimMappingPoliciesParamsSortColumn.
 const (
-	ListOIDCClaimMappingPoliciesParamsSortColumnCreatedAt ListOIDCClaimMappingPoliciesParamsSortColumn = "createdAt"
-	ListOIDCClaimMappingPoliciesParamsSortColumnIsDefault ListOIDCClaimMappingPoliciesParamsSortColumn = "isDefault"
-	ListOIDCClaimMappingPoliciesParamsSortColumnName      ListOIDCClaimMappingPoliciesParamsSortColumn = "name"
+	ListClaimMappingPoliciesParamsSortColumnCreatedAt ListClaimMappingPoliciesParamsSortColumn = "createdAt"
+	ListClaimMappingPoliciesParamsSortColumnIsDefault ListClaimMappingPoliciesParamsSortColumn = "isDefault"
+	ListClaimMappingPoliciesParamsSortColumnName      ListClaimMappingPoliciesParamsSortColumn = "name"
 )
 
-// Valid indicates whether the value is a known member of the ListOIDCClaimMappingPoliciesParamsSortColumn enum.
-func (e ListOIDCClaimMappingPoliciesParamsSortColumn) Valid() bool {
+// Valid indicates whether the value is a known member of the ListClaimMappingPoliciesParamsSortColumn enum.
+func (e ListClaimMappingPoliciesParamsSortColumn) Valid() bool {
 	switch e {
-	case ListOIDCClaimMappingPoliciesParamsSortColumnCreatedAt:
+	case ListClaimMappingPoliciesParamsSortColumnCreatedAt:
 		return true
-	case ListOIDCClaimMappingPoliciesParamsSortColumnIsDefault:
+	case ListClaimMappingPoliciesParamsSortColumnIsDefault:
 		return true
-	case ListOIDCClaimMappingPoliciesParamsSortColumnName:
+	case ListClaimMappingPoliciesParamsSortColumnName:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListOIDCClaimMappingPoliciesParamsSortDirection.
+// Defines values for ListClaimMappingPoliciesParamsSortDirection.
 const (
-	ListOIDCClaimMappingPoliciesParamsSortDirectionAsc  ListOIDCClaimMappingPoliciesParamsSortDirection = "asc"
-	ListOIDCClaimMappingPoliciesParamsSortDirectionDesc ListOIDCClaimMappingPoliciesParamsSortDirection = "desc"
+	ListClaimMappingPoliciesParamsSortDirectionAsc  ListClaimMappingPoliciesParamsSortDirection = "asc"
+	ListClaimMappingPoliciesParamsSortDirectionDesc ListClaimMappingPoliciesParamsSortDirection = "desc"
 )
 
-// Valid indicates whether the value is a known member of the ListOIDCClaimMappingPoliciesParamsSortDirection enum.
-func (e ListOIDCClaimMappingPoliciesParamsSortDirection) Valid() bool {
+// Valid indicates whether the value is a known member of the ListClaimMappingPoliciesParamsSortDirection enum.
+func (e ListClaimMappingPoliciesParamsSortDirection) Valid() bool {
 	switch e {
-	case ListOIDCClaimMappingPoliciesParamsSortDirectionAsc:
+	case ListClaimMappingPoliciesParamsSortDirectionAsc:
 		return true
-	case ListOIDCClaimMappingPoliciesParamsSortDirectionDesc:
+	case ListClaimMappingPoliciesParamsSortDirectionDesc:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn.
+// Defines values for ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn.
 const (
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnClientType                          ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "clientType"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnCreatedAt                           ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "createdAt"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnDisabled                            ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "disabled"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnIsGroupRestricted                   ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "isGroupRestricted"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnName                                ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "name"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnPKCEEnabled                         ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "pkceEnabled"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnPKCESupported                       ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "pkceSupported"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnRequiresPushedAuthorizationRequests ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "requiresPushedAuthorizationRequests"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnRequiresReauthentication            ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "requiresReauthentication"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnSkipConsent                         ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "skipConsent"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnClientType                          ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "clientType"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnCreatedAt                           ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "createdAt"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnDisabled                            ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "disabled"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnIsGroupRestricted                   ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "isGroupRestricted"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnName                                ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "name"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnPKCEEnabled                         ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "pkceEnabled"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnPKCESupported                       ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "pkceSupported"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnRequiresPushedAuthorizationRequests ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "requiresPushedAuthorizationRequests"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnRequiresReauthentication            ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "requiresReauthentication"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnSkipConsent                         ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn = "skipConsent"
 )
 
-// Valid indicates whether the value is a known member of the ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn enum.
-func (e ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn) Valid() bool {
+// Valid indicates whether the value is a known member of the ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn enum.
+func (e ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn) Valid() bool {
 	switch e {
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnClientType:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnClientType:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnCreatedAt:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnCreatedAt:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnDisabled:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnDisabled:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnIsGroupRestricted:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnIsGroupRestricted:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnName:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnName:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnPKCEEnabled:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnPKCEEnabled:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnPKCESupported:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnPKCESupported:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnRequiresPushedAuthorizationRequests:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnRequiresPushedAuthorizationRequests:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnRequiresReauthentication:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnRequiresReauthentication:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnSkipConsent:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumnSkipConsent:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection.
+// Defines values for ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection.
 const (
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirectionAsc  ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection = "asc"
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirectionDesc ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection = "desc"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirectionAsc  ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection = "asc"
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirectionDesc ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection = "desc"
 )
 
-// Valid indicates whether the value is a known member of the ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection enum.
-func (e ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection) Valid() bool {
+// Valid indicates whether the value is a known member of the ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection enum.
+func (e ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection) Valid() bool {
 	switch e {
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirectionAsc:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirectionAsc:
 		return true
-	case ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirectionDesc:
+	case ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirectionDesc:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn.
+// Defines values for ListClientsUsingClaimMappingPolicyParamsSortColumn.
 const (
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnClientType                          ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "clientType"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnCreatedAt                           ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "createdAt"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnDisabled                            ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "disabled"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnIsGroupRestricted                   ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "isGroupRestricted"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnName                                ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "name"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnPKCEEnabled                         ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "pkceEnabled"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnPKCESupported                       ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "pkceSupported"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnRequiresPushedAuthorizationRequests ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "requiresPushedAuthorizationRequests"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnRequiresReauthentication            ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "requiresReauthentication"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnSkipConsent                         ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn = "skipConsent"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnClientType                          ListClientsUsingClaimMappingPolicyParamsSortColumn = "clientType"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnCreatedAt                           ListClientsUsingClaimMappingPolicyParamsSortColumn = "createdAt"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnDisabled                            ListClientsUsingClaimMappingPolicyParamsSortColumn = "disabled"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnIsGroupRestricted                   ListClientsUsingClaimMappingPolicyParamsSortColumn = "isGroupRestricted"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnName                                ListClientsUsingClaimMappingPolicyParamsSortColumn = "name"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnPKCEEnabled                         ListClientsUsingClaimMappingPolicyParamsSortColumn = "pkceEnabled"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnPKCESupported                       ListClientsUsingClaimMappingPolicyParamsSortColumn = "pkceSupported"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnRequiresPushedAuthorizationRequests ListClientsUsingClaimMappingPolicyParamsSortColumn = "requiresPushedAuthorizationRequests"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnRequiresReauthentication            ListClientsUsingClaimMappingPolicyParamsSortColumn = "requiresReauthentication"
+	ListClientsUsingClaimMappingPolicyParamsSortColumnSkipConsent                         ListClientsUsingClaimMappingPolicyParamsSortColumn = "skipConsent"
 )
 
-// Valid indicates whether the value is a known member of the ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn enum.
-func (e ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn) Valid() bool {
+// Valid indicates whether the value is a known member of the ListClientsUsingClaimMappingPolicyParamsSortColumn enum.
+func (e ListClientsUsingClaimMappingPolicyParamsSortColumn) Valid() bool {
 	switch e {
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnClientType:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnClientType:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnCreatedAt:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnCreatedAt:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnDisabled:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnDisabled:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnIsGroupRestricted:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnIsGroupRestricted:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnName:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnName:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnPKCEEnabled:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnPKCEEnabled:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnPKCESupported:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnPKCESupported:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnRequiresPushedAuthorizationRequests:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnRequiresPushedAuthorizationRequests:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnRequiresReauthentication:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnRequiresReauthentication:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortColumnSkipConsent:
+	case ListClientsUsingClaimMappingPolicyParamsSortColumnSkipConsent:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListOIDCClientsUsingClaimMappingPolicyParamsSortDirection.
+// Defines values for ListClientsUsingClaimMappingPolicyParamsSortDirection.
 const (
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortDirectionAsc  ListOIDCClientsUsingClaimMappingPolicyParamsSortDirection = "asc"
-	ListOIDCClientsUsingClaimMappingPolicyParamsSortDirectionDesc ListOIDCClientsUsingClaimMappingPolicyParamsSortDirection = "desc"
+	ListClientsUsingClaimMappingPolicyParamsSortDirectionAsc  ListClientsUsingClaimMappingPolicyParamsSortDirection = "asc"
+	ListClientsUsingClaimMappingPolicyParamsSortDirectionDesc ListClientsUsingClaimMappingPolicyParamsSortDirection = "desc"
 )
 
-// Valid indicates whether the value is a known member of the ListOIDCClientsUsingClaimMappingPolicyParamsSortDirection enum.
-func (e ListOIDCClientsUsingClaimMappingPolicyParamsSortDirection) Valid() bool {
+// Valid indicates whether the value is a known member of the ListClientsUsingClaimMappingPolicyParamsSortDirection enum.
+func (e ListClientsUsingClaimMappingPolicyParamsSortDirection) Valid() bool {
 	switch e {
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortDirectionAsc:
+	case ListClientsUsingClaimMappingPolicyParamsSortDirectionAsc:
 		return true
-	case ListOIDCClientsUsingClaimMappingPolicyParamsSortDirectionDesc:
+	case ListClientsUsingClaimMappingPolicyParamsSortDirectionDesc:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListOIDCClientsParamsSortColumn.
+// Defines values for ListClientsParamsSortColumn.
 const (
-	ListOIDCClientsParamsSortColumnAllowedUserGroups                   ListOIDCClientsParamsSortColumn = "allowedUserGroups"
-	ListOIDCClientsParamsSortColumnClientType                          ListOIDCClientsParamsSortColumn = "clientType"
-	ListOIDCClientsParamsSortColumnCreatedAt                           ListOIDCClientsParamsSortColumn = "createdAt"
-	ListOIDCClientsParamsSortColumnDisabled                            ListOIDCClientsParamsSortColumn = "disabled"
-	ListOIDCClientsParamsSortColumnIsGroupRestricted                   ListOIDCClientsParamsSortColumn = "isGroupRestricted"
-	ListOIDCClientsParamsSortColumnName                                ListOIDCClientsParamsSortColumn = "name"
-	ListOIDCClientsParamsSortColumnPKCEEnabled                         ListOIDCClientsParamsSortColumn = "pkceEnabled"
-	ListOIDCClientsParamsSortColumnPKCESupported                       ListOIDCClientsParamsSortColumn = "pkceSupported"
-	ListOIDCClientsParamsSortColumnRequiresPushedAuthorizationRequests ListOIDCClientsParamsSortColumn = "requiresPushedAuthorizationRequests"
-	ListOIDCClientsParamsSortColumnRequiresReauthentication            ListOIDCClientsParamsSortColumn = "requiresReauthentication"
-	ListOIDCClientsParamsSortColumnSkipConsent                         ListOIDCClientsParamsSortColumn = "skipConsent"
+	ListClientsParamsSortColumnAllowedUserGroups                   ListClientsParamsSortColumn = "allowedUserGroups"
+	ListClientsParamsSortColumnClientType                          ListClientsParamsSortColumn = "clientType"
+	ListClientsParamsSortColumnCreatedAt                           ListClientsParamsSortColumn = "createdAt"
+	ListClientsParamsSortColumnDisabled                            ListClientsParamsSortColumn = "disabled"
+	ListClientsParamsSortColumnIsGroupRestricted                   ListClientsParamsSortColumn = "isGroupRestricted"
+	ListClientsParamsSortColumnName                                ListClientsParamsSortColumn = "name"
+	ListClientsParamsSortColumnPKCEEnabled                         ListClientsParamsSortColumn = "pkceEnabled"
+	ListClientsParamsSortColumnPKCESupported                       ListClientsParamsSortColumn = "pkceSupported"
+	ListClientsParamsSortColumnRequiresPushedAuthorizationRequests ListClientsParamsSortColumn = "requiresPushedAuthorizationRequests"
+	ListClientsParamsSortColumnRequiresReauthentication            ListClientsParamsSortColumn = "requiresReauthentication"
+	ListClientsParamsSortColumnSkipConsent                         ListClientsParamsSortColumn = "skipConsent"
 )
 
-// Valid indicates whether the value is a known member of the ListOIDCClientsParamsSortColumn enum.
-func (e ListOIDCClientsParamsSortColumn) Valid() bool {
+// Valid indicates whether the value is a known member of the ListClientsParamsSortColumn enum.
+func (e ListClientsParamsSortColumn) Valid() bool {
 	switch e {
-	case ListOIDCClientsParamsSortColumnAllowedUserGroups:
+	case ListClientsParamsSortColumnAllowedUserGroups:
 		return true
-	case ListOIDCClientsParamsSortColumnClientType:
+	case ListClientsParamsSortColumnClientType:
 		return true
-	case ListOIDCClientsParamsSortColumnCreatedAt:
+	case ListClientsParamsSortColumnCreatedAt:
 		return true
-	case ListOIDCClientsParamsSortColumnDisabled:
+	case ListClientsParamsSortColumnDisabled:
 		return true
-	case ListOIDCClientsParamsSortColumnIsGroupRestricted:
+	case ListClientsParamsSortColumnIsGroupRestricted:
 		return true
-	case ListOIDCClientsParamsSortColumnName:
+	case ListClientsParamsSortColumnName:
 		return true
-	case ListOIDCClientsParamsSortColumnPKCEEnabled:
+	case ListClientsParamsSortColumnPKCEEnabled:
 		return true
-	case ListOIDCClientsParamsSortColumnPKCESupported:
+	case ListClientsParamsSortColumnPKCESupported:
 		return true
-	case ListOIDCClientsParamsSortColumnRequiresPushedAuthorizationRequests:
+	case ListClientsParamsSortColumnRequiresPushedAuthorizationRequests:
 		return true
-	case ListOIDCClientsParamsSortColumnRequiresReauthentication:
+	case ListClientsParamsSortColumnRequiresReauthentication:
 		return true
-	case ListOIDCClientsParamsSortColumnSkipConsent:
+	case ListClientsParamsSortColumnSkipConsent:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListOIDCClientsParamsSortDirection.
+// Defines values for ListClientsParamsSortDirection.
 const (
-	ListOIDCClientsParamsSortDirectionAsc  ListOIDCClientsParamsSortDirection = "asc"
-	ListOIDCClientsParamsSortDirectionDesc ListOIDCClientsParamsSortDirection = "desc"
+	ListClientsParamsSortDirectionAsc  ListClientsParamsSortDirection = "asc"
+	ListClientsParamsSortDirectionDesc ListClientsParamsSortDirection = "desc"
 )
 
-// Valid indicates whether the value is a known member of the ListOIDCClientsParamsSortDirection enum.
-func (e ListOIDCClientsParamsSortDirection) Valid() bool {
+// Valid indicates whether the value is a known member of the ListClientsParamsSortDirection enum.
+func (e ListClientsParamsSortDirection) Valid() bool {
 	switch e {
-	case ListOIDCClientsParamsSortDirectionAsc:
+	case ListClientsParamsSortDirectionAsc:
 		return true
-	case ListOIDCClientsParamsSortDirectionDesc:
+	case ListClientsParamsSortDirectionDesc:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListCustomOIDCScopesParamsSortColumn.
+// Defines values for PatchClientJSONBodyTokenSigningAlg.
 const (
-	ListCustomOIDCScopesParamsSortColumnCreatedAt ListCustomOIDCScopesParamsSortColumn = "createdAt"
-	ListCustomOIDCScopesParamsSortColumnKey       ListCustomOIDCScopesParamsSortColumn = "key"
-	ListCustomOIDCScopesParamsSortColumnName      ListCustomOIDCScopesParamsSortColumn = "name"
+	PatchClientJSONBodyTokenSigningAlgES256   PatchClientJSONBodyTokenSigningAlg = "ES256"
+	PatchClientJSONBodyTokenSigningAlgES384   PatchClientJSONBodyTokenSigningAlg = "ES384"
+	PatchClientJSONBodyTokenSigningAlgMLDSA65 PatchClientJSONBodyTokenSigningAlg = "ML-DSA-65"
+	PatchClientJSONBodyTokenSigningAlgMLDSA87 PatchClientJSONBodyTokenSigningAlg = "ML-DSA-87"
+	PatchClientJSONBodyTokenSigningAlgPS256   PatchClientJSONBodyTokenSigningAlg = "PS256"
+	PatchClientJSONBodyTokenSigningAlgRS256   PatchClientJSONBodyTokenSigningAlg = "RS256"
 )
 
-// Valid indicates whether the value is a known member of the ListCustomOIDCScopesParamsSortColumn enum.
-func (e ListCustomOIDCScopesParamsSortColumn) Valid() bool {
+// Valid indicates whether the value is a known member of the PatchClientJSONBodyTokenSigningAlg enum.
+func (e PatchClientJSONBodyTokenSigningAlg) Valid() bool {
 	switch e {
-	case ListCustomOIDCScopesParamsSortColumnCreatedAt:
+	case PatchClientJSONBodyTokenSigningAlgES256:
 		return true
-	case ListCustomOIDCScopesParamsSortColumnKey:
+	case PatchClientJSONBodyTokenSigningAlgES384:
 		return true
-	case ListCustomOIDCScopesParamsSortColumnName:
+	case PatchClientJSONBodyTokenSigningAlgMLDSA65:
+		return true
+	case PatchClientJSONBodyTokenSigningAlgMLDSA87:
+		return true
+	case PatchClientJSONBodyTokenSigningAlgPS256:
+		return true
+	case PatchClientJSONBodyTokenSigningAlgRS256:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListCustomOIDCScopesParamsSortDirection.
+// Defines values for ListCustomScopesParamsSortColumn.
 const (
-	ListCustomOIDCScopesParamsSortDirectionAsc  ListCustomOIDCScopesParamsSortDirection = "asc"
-	ListCustomOIDCScopesParamsSortDirectionDesc ListCustomOIDCScopesParamsSortDirection = "desc"
+	ListCustomScopesParamsSortColumnCreatedAt ListCustomScopesParamsSortColumn = "createdAt"
+	ListCustomScopesParamsSortColumnKey       ListCustomScopesParamsSortColumn = "key"
+	ListCustomScopesParamsSortColumnName      ListCustomScopesParamsSortColumn = "name"
 )
 
-// Valid indicates whether the value is a known member of the ListCustomOIDCScopesParamsSortDirection enum.
-func (e ListCustomOIDCScopesParamsSortDirection) Valid() bool {
+// Valid indicates whether the value is a known member of the ListCustomScopesParamsSortColumn enum.
+func (e ListCustomScopesParamsSortColumn) Valid() bool {
 	switch e {
-	case ListCustomOIDCScopesParamsSortDirectionAsc:
+	case ListCustomScopesParamsSortColumnCreatedAt:
 		return true
-	case ListCustomOIDCScopesParamsSortDirectionDesc:
+	case ListCustomScopesParamsSortColumnKey:
+		return true
+	case ListCustomScopesParamsSortColumnName:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListAuthorizedClientsForUserParamsSortColumn.
+// Defines values for ListCustomScopesParamsSortDirection.
 const (
-	ListAuthorizedClientsForUserParamsSortColumnLastUsedAt ListAuthorizedClientsForUserParamsSortColumn = "lastUsedAt"
-	ListAuthorizedClientsForUserParamsSortColumnName       ListAuthorizedClientsForUserParamsSortColumn = "name"
+	ListCustomScopesParamsSortDirectionAsc  ListCustomScopesParamsSortDirection = "asc"
+	ListCustomScopesParamsSortDirectionDesc ListCustomScopesParamsSortDirection = "desc"
 )
 
-// Valid indicates whether the value is a known member of the ListAuthorizedClientsForUserParamsSortColumn enum.
-func (e ListAuthorizedClientsForUserParamsSortColumn) Valid() bool {
+// Valid indicates whether the value is a known member of the ListCustomScopesParamsSortDirection enum.
+func (e ListCustomScopesParamsSortDirection) Valid() bool {
 	switch e {
-	case ListAuthorizedClientsForUserParamsSortColumnLastUsedAt:
+	case ListCustomScopesParamsSortDirectionAsc:
 		return true
-	case ListAuthorizedClientsForUserParamsSortColumnName:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListAuthorizedClientsForUserParamsSortDirection.
-const (
-	ListAuthorizedClientsForUserParamsSortDirectionAsc  ListAuthorizedClientsForUserParamsSortDirection = "asc"
-	ListAuthorizedClientsForUserParamsSortDirectionDesc ListAuthorizedClientsForUserParamsSortDirection = "desc"
-)
-
-// Valid indicates whether the value is a known member of the ListAuthorizedClientsForUserParamsSortDirection enum.
-func (e ListAuthorizedClientsForUserParamsSortDirection) Valid() bool {
-	switch e {
-	case ListAuthorizedClientsForUserParamsSortDirectionAsc:
-		return true
-	case ListAuthorizedClientsForUserParamsSortDirectionDesc:
+	case ListCustomScopesParamsSortDirectionDesc:
 		return true
 	default:
 		return false
@@ -1067,6 +1223,42 @@ func (e ListUsersParamsSortDirection) Valid() bool {
 	}
 }
 
+// Defines values for ListAuthorizedClientsForUserParamsSortColumn.
+const (
+	ListAuthorizedClientsForUserParamsSortColumnLastUsedAt ListAuthorizedClientsForUserParamsSortColumn = "lastUsedAt"
+	ListAuthorizedClientsForUserParamsSortColumnName       ListAuthorizedClientsForUserParamsSortColumn = "name"
+)
+
+// Valid indicates whether the value is a known member of the ListAuthorizedClientsForUserParamsSortColumn enum.
+func (e ListAuthorizedClientsForUserParamsSortColumn) Valid() bool {
+	switch e {
+	case ListAuthorizedClientsForUserParamsSortColumnLastUsedAt:
+		return true
+	case ListAuthorizedClientsForUserParamsSortColumnName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListAuthorizedClientsForUserParamsSortDirection.
+const (
+	ListAuthorizedClientsForUserParamsSortDirectionAsc  ListAuthorizedClientsForUserParamsSortDirection = "asc"
+	ListAuthorizedClientsForUserParamsSortDirectionDesc ListAuthorizedClientsForUserParamsSortDirection = "desc"
+)
+
+// Valid indicates whether the value is a known member of the ListAuthorizedClientsForUserParamsSortDirection enum.
+func (e ListAuthorizedClientsForUserParamsSortDirection) Valid() bool {
+	switch e {
+	case ListAuthorizedClientsForUserParamsSortDirectionAsc:
+		return true
+	case ListAuthorizedClientsForUserParamsSortDirectionDesc:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListAPIKeysParamsSortColumn.
 const (
 	ListAPIKeysParamsSortColumnCreatedAt  ListAPIKeysParamsSortColumn = "createdAt"
@@ -1193,63 +1385,63 @@ func (e ListAuthorizedClientsForCurrentUserParamsSortDirection) Valid() bool {
 	}
 }
 
-// Defines values for ListAccessibleOIDCClientsForCurrentUserParamsSortColumn.
+// Defines values for ListAccessibleClientsForCurrentUserParamsSortColumn.
 const (
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnClientType                          ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "clientType"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnCreatedAt                           ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "createdAt"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnDisabled                            ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "disabled"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnIsGroupRestricted                   ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "isGroupRestricted"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnLastUsedAt                          ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "lastUsedAt"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnName                                ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "name"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnPKCEEnabled                         ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "pkceEnabled"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnPKCESupported                       ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "pkceSupported"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnRequiresPushedAuthorizationRequests ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "requiresPushedAuthorizationRequests"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnRequiresReauthentication            ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "requiresReauthentication"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortColumnSkipConsent                         ListAccessibleOIDCClientsForCurrentUserParamsSortColumn = "skipConsent"
+	ListAccessibleClientsForCurrentUserParamsSortColumnClientType                          ListAccessibleClientsForCurrentUserParamsSortColumn = "clientType"
+	ListAccessibleClientsForCurrentUserParamsSortColumnCreatedAt                           ListAccessibleClientsForCurrentUserParamsSortColumn = "createdAt"
+	ListAccessibleClientsForCurrentUserParamsSortColumnDisabled                            ListAccessibleClientsForCurrentUserParamsSortColumn = "disabled"
+	ListAccessibleClientsForCurrentUserParamsSortColumnIsGroupRestricted                   ListAccessibleClientsForCurrentUserParamsSortColumn = "isGroupRestricted"
+	ListAccessibleClientsForCurrentUserParamsSortColumnLastUsedAt                          ListAccessibleClientsForCurrentUserParamsSortColumn = "lastUsedAt"
+	ListAccessibleClientsForCurrentUserParamsSortColumnName                                ListAccessibleClientsForCurrentUserParamsSortColumn = "name"
+	ListAccessibleClientsForCurrentUserParamsSortColumnPKCEEnabled                         ListAccessibleClientsForCurrentUserParamsSortColumn = "pkceEnabled"
+	ListAccessibleClientsForCurrentUserParamsSortColumnPKCESupported                       ListAccessibleClientsForCurrentUserParamsSortColumn = "pkceSupported"
+	ListAccessibleClientsForCurrentUserParamsSortColumnRequiresPushedAuthorizationRequests ListAccessibleClientsForCurrentUserParamsSortColumn = "requiresPushedAuthorizationRequests"
+	ListAccessibleClientsForCurrentUserParamsSortColumnRequiresReauthentication            ListAccessibleClientsForCurrentUserParamsSortColumn = "requiresReauthentication"
+	ListAccessibleClientsForCurrentUserParamsSortColumnSkipConsent                         ListAccessibleClientsForCurrentUserParamsSortColumn = "skipConsent"
 )
 
-// Valid indicates whether the value is a known member of the ListAccessibleOIDCClientsForCurrentUserParamsSortColumn enum.
-func (e ListAccessibleOIDCClientsForCurrentUserParamsSortColumn) Valid() bool {
+// Valid indicates whether the value is a known member of the ListAccessibleClientsForCurrentUserParamsSortColumn enum.
+func (e ListAccessibleClientsForCurrentUserParamsSortColumn) Valid() bool {
 	switch e {
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnClientType:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnClientType:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnCreatedAt:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnCreatedAt:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnDisabled:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnDisabled:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnIsGroupRestricted:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnIsGroupRestricted:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnLastUsedAt:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnLastUsedAt:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnName:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnName:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnPKCEEnabled:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnPKCEEnabled:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnPKCESupported:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnPKCESupported:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnRequiresPushedAuthorizationRequests:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnRequiresPushedAuthorizationRequests:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnRequiresReauthentication:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnRequiresReauthentication:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortColumnSkipConsent:
+	case ListAccessibleClientsForCurrentUserParamsSortColumnSkipConsent:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ListAccessibleOIDCClientsForCurrentUserParamsSortDirection.
+// Defines values for ListAccessibleClientsForCurrentUserParamsSortDirection.
 const (
-	ListAccessibleOIDCClientsForCurrentUserParamsSortDirectionAsc  ListAccessibleOIDCClientsForCurrentUserParamsSortDirection = "asc"
-	ListAccessibleOIDCClientsForCurrentUserParamsSortDirectionDesc ListAccessibleOIDCClientsForCurrentUserParamsSortDirection = "desc"
+	ListAccessibleClientsForCurrentUserParamsSortDirectionAsc  ListAccessibleClientsForCurrentUserParamsSortDirection = "asc"
+	ListAccessibleClientsForCurrentUserParamsSortDirectionDesc ListAccessibleClientsForCurrentUserParamsSortDirection = "desc"
 )
 
-// Valid indicates whether the value is a known member of the ListAccessibleOIDCClientsForCurrentUserParamsSortDirection enum.
-func (e ListAccessibleOIDCClientsForCurrentUserParamsSortDirection) Valid() bool {
+// Valid indicates whether the value is a known member of the ListAccessibleClientsForCurrentUserParamsSortDirection enum.
+func (e ListAccessibleClientsForCurrentUserParamsSortDirection) Valid() bool {
 	switch e {
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortDirectionAsc:
+	case ListAccessibleClientsForCurrentUserParamsSortDirectionAsc:
 		return true
-	case ListAccessibleOIDCClientsForCurrentUserParamsSortDirectionDesc:
+	case ListAccessibleClientsForCurrentUserParamsSortDirectionDesc:
 		return true
 	default:
 		return false
@@ -1277,8 +1469,8 @@ func (e PatchCurrentUserPreferencesJSONBodySignInNotifications) Valid() bool {
 	}
 }
 
-// AccessibleOIDCClientDto defines model for AccessibleOidcClientDto.
-type AccessibleOIDCClientDto struct {
+// AccessibleClientDto defines model for AccessibleClientDto.
+type AccessibleClientDto struct {
 	ClientType               string     `json:"clientType"`
 	HasDarkLogo              bool       `json:"hasDarkLogo"`
 	HasLogo                  bool       `json:"hasLogo"`
@@ -1291,60 +1483,64 @@ type AccessibleOIDCClientDto struct {
 
 // AppConfigUpdateDto defines model for AppConfigUpdateDto.
 type AppConfigUpdateDto struct {
-	AllowOwnAccountEdit                        string                                            `json:"allowOwnAccountEdit"`
-	AllowUserSignups                           AppConfigUpdateDtoAllowUserSignups                `json:"allowUserSignups"`
-	AppName                                    string                                            `json:"appName"`
-	Appearance                                 *string                                           `json:"appearance,omitempty"`
-	AutoCreateOIDCClientSecret                 string                                            `json:"autoCreateOidcClientSecret"`
-	CIMDURLAllowlist                           *string                                           `json:"cimdUrlAllowlist,omitempty"`
-	DeviceLoginEnabled                         string                                            `json:"deviceLoginEnabled"`
-	EmailOneTimeAccessAsUnauthenticatedEnabled string                                            `json:"emailOneTimeAccessAsUnauthenticatedEnabled"`
-	EmailVerification                          AppConfigUpdateDtoEmailVerification               `json:"emailVerification"`
-	EmailsVerified                             string                                            `json:"emailsVerified"`
-	EnabledFeatures                            *string                                           `json:"enabledFeatures,omitempty"`
-	HomePageURL                                string                                            `json:"homePageUrl"`
-	LDAPAdminGroupName                         *string                                           `json:"ldapAdminGroupName,omitempty"`
-	LDAPAllowProfilePictureOverride            string                                            `json:"ldapAllowProfilePictureOverride"`
-	LDAPAttributeGroupMember                   *string                                           `json:"ldapAttributeGroupMember,omitempty"`
-	LDAPAttributeGroupName                     *string                                           `json:"ldapAttributeGroupName,omitempty"`
-	LDAPAttributeGroupUniqueIdentifier         *string                                           `json:"ldapAttributeGroupUniqueIdentifier,omitempty"`
-	LDAPAttributeUserDisplayName               *string                                           `json:"ldapAttributeUserDisplayName,omitempty"`
-	LDAPAttributeUserEmail                     *string                                           `json:"ldapAttributeUserEmail,omitempty"`
-	LDAPAttributeUserFirstName                 *string                                           `json:"ldapAttributeUserFirstName,omitempty"`
-	LDAPAttributeUserLanguage                  *string                                           `json:"ldapAttributeUserLanguage,omitempty"`
-	LDAPAttributeUserLastName                  *string                                           `json:"ldapAttributeUserLastName,omitempty"`
-	LDAPAttributeUserProfilePicture            *string                                           `json:"ldapAttributeUserProfilePicture,omitempty"`
-	LDAPAttributeUserUniqueIdentifier          *string                                           `json:"ldapAttributeUserUniqueIdentifier,omitempty"`
-	LDAPAttributeUserUsername                  *string                                           `json:"ldapAttributeUserUsername,omitempty"`
-	LDAPBase                                   *string                                           `json:"ldapBase,omitempty"`
-	LDAPBindDn                                 *string                                           `json:"ldapBindDn,omitempty"`
-	LDAPBindPassword                           *string                                           `json:"ldapBindPassword,omitempty"`
-	LDAPEnabled                                string                                            `json:"ldapEnabled"`
-	LDAPSkipCertVerify                         string                                            `json:"ldapSkipCertVerify"`
-	LDAPSoftDeleteUsers                        string                                            `json:"ldapSoftDeleteUsers"`
-	LDAPURL                                    *string                                           `json:"ldapUrl,omitempty"`
-	LDAPUserGroupSearchFilter                  *string                                           `json:"ldapUserGroupSearchFilter,omitempty"`
-	LDAPUserSearchFilter                       *string                                           `json:"ldapUserSearchFilter,omitempty"`
-	RequireUserEmail                           string                                            `json:"requireUserEmail"`
-	SessionDuration                            string                                            `json:"sessionDuration"`
-	SignupDefaultCustomClaims                  *string                                           `json:"signupDefaultCustomClaims,omitempty"`
-	SignupDefaultUserGroupIDs                  *string                                           `json:"signupDefaultUserGroupIDs,omitempty"`
-	SMTPEnabled                                string                                            `json:"smtpEnabled"`
-	SMTPFrom                                   *string                                           `json:"smtpFrom,omitempty"`
-	SMTPHost                                   *string                                           `json:"smtpHost,omitempty"`
-	SMTPPassword                               *string                                           `json:"smtpPassword,omitempty"`
-	SMTPPort                                   *string                                           `json:"smtpPort,omitempty"`
-	SMTPSkipCertVerify                         string                                            `json:"smtpSkipCertVerify"`
-	SMTPTLS                                    AppConfigUpdateDtoSMTPTLS                         `json:"smtpTls"`
-	SMTPUser                                   *string                                           `json:"smtpUser,omitempty"`
-	WebauthnAllowSyncedPasskeys                string                                            `json:"webauthnAllowSyncedPasskeys"`
-	WebauthnAttestation                        AppConfigUpdateDtoWebauthnAttestation             `json:"webauthnAttestation"`
-	WebauthnAuthenticatorAttachment            AppConfigUpdateDtoWebauthnAuthenticatorAttachment `json:"webauthnAuthenticatorAttachment"`
-	WebauthnUserVerification                   AppConfigUpdateDtoWebauthnUserVerification        `json:"webauthnUserVerification"`
+	AllowOwnAccountEdit                string                                            `json:"allowOwnAccountEdit"`
+	AllowUserSignups                   AppConfigUpdateDtoAllowUserSignups                `json:"allowUserSignups"`
+	AppName                            string                                            `json:"appName"`
+	Appearance                         *string                                           `json:"appearance,omitempty"`
+	AutoCreateClientSecret             string                                            `json:"autoCreateClientSecret"`
+	CIMDURLAllowlist                   *string                                           `json:"cimdUrlAllowlist,omitempty"`
+	DeviceLoginEnabled                 string                                            `json:"deviceLoginEnabled"`
+	EmailLoginCodes                    AppConfigUpdateDtoEmailLoginCodes                 `json:"emailLoginCodes"`
+	EmailLoginCodesForAdmins           string                                            `json:"emailLoginCodesForAdmins"`
+	EmailVerification                  AppConfigUpdateDtoEmailVerification               `json:"emailVerification"`
+	EmailsVerified                     string                                            `json:"emailsVerified"`
+	EnabledFeatures                    *string                                           `json:"enabledFeatures,omitempty"`
+	HomePageURL                        string                                            `json:"homePageUrl"`
+	LDAPAdminGroupName                 *string                                           `json:"ldapAdminGroupName,omitempty"`
+	LDAPAllowProfilePictureOverride    string                                            `json:"ldapAllowProfilePictureOverride"`
+	LDAPAttributeGroupMember           *string                                           `json:"ldapAttributeGroupMember,omitempty"`
+	LDAPAttributeGroupName             *string                                           `json:"ldapAttributeGroupName,omitempty"`
+	LDAPAttributeGroupUniqueIdentifier *string                                           `json:"ldapAttributeGroupUniqueIdentifier,omitempty"`
+	LDAPAttributeUserDisplayName       *string                                           `json:"ldapAttributeUserDisplayName,omitempty"`
+	LDAPAttributeUserEmail             *string                                           `json:"ldapAttributeUserEmail,omitempty"`
+	LDAPAttributeUserFirstName         *string                                           `json:"ldapAttributeUserFirstName,omitempty"`
+	LDAPAttributeUserLanguage          *string                                           `json:"ldapAttributeUserLanguage,omitempty"`
+	LDAPAttributeUserLastName          *string                                           `json:"ldapAttributeUserLastName,omitempty"`
+	LDAPAttributeUserProfilePicture    *string                                           `json:"ldapAttributeUserProfilePicture,omitempty"`
+	LDAPAttributeUserUniqueIdentifier  *string                                           `json:"ldapAttributeUserUniqueIdentifier,omitempty"`
+	LDAPAttributeUserUsername          *string                                           `json:"ldapAttributeUserUsername,omitempty"`
+	LDAPBase                           *string                                           `json:"ldapBase,omitempty"`
+	LDAPBindDn                         *string                                           `json:"ldapBindDn,omitempty"`
+	LDAPBindPassword                   *string                                           `json:"ldapBindPassword,omitempty"`
+	LDAPEnabled                        string                                            `json:"ldapEnabled"`
+	LDAPSkipCertVerify                 string                                            `json:"ldapSkipCertVerify"`
+	LDAPSoftDeleteUsers                string                                            `json:"ldapSoftDeleteUsers"`
+	LDAPURL                            *string                                           `json:"ldapUrl,omitempty"`
+	LDAPUserGroupSearchFilter          *string                                           `json:"ldapUserGroupSearchFilter,omitempty"`
+	LDAPUserSearchFilter               *string                                           `json:"ldapUserSearchFilter,omitempty"`
+	RequireUserEmail                   string                                            `json:"requireUserEmail"`
+	SessionDuration                    string                                            `json:"sessionDuration"`
+	SignupDefaultCustomClaims          *string                                           `json:"signupDefaultCustomClaims,omitempty"`
+	SignupDefaultUserGroupIDs          *string                                           `json:"signupDefaultUserGroupIDs,omitempty"`
+	SMTPEnabled                        string                                            `json:"smtpEnabled"`
+	SMTPFrom                           *string                                           `json:"smtpFrom,omitempty"`
+	SMTPHost                           *string                                           `json:"smtpHost,omitempty"`
+	SMTPPassword                       *string                                           `json:"smtpPassword,omitempty"`
+	SMTPPort                           *string                                           `json:"smtpPort,omitempty"`
+	SMTPSkipCertVerify                 string                                            `json:"smtpSkipCertVerify"`
+	SMTPTLS                            AppConfigUpdateDtoSMTPTLS                         `json:"smtpTls"`
+	SMTPUser                           *string                                           `json:"smtpUser,omitempty"`
+	WebauthnAllowSyncedPasskeys        string                                            `json:"webauthnAllowSyncedPasskeys"`
+	WebauthnAttestation                AppConfigUpdateDtoWebauthnAttestation             `json:"webauthnAttestation"`
+	WebauthnAuthenticatorAttachment    AppConfigUpdateDtoWebauthnAuthenticatorAttachment `json:"webauthnAuthenticatorAttachment"`
+	WebauthnUserVerification           AppConfigUpdateDtoWebauthnUserVerification        `json:"webauthnUserVerification"`
 }
 
 // AppConfigUpdateDtoAllowUserSignups defines model for AppConfigUpdateDto.AllowUserSignups.
 type AppConfigUpdateDtoAllowUserSignups string
+
+// AppConfigUpdateDtoEmailLoginCodes defines model for AppConfigUpdateDto.EmailLoginCodes.
+type AppConfigUpdateDtoEmailLoginCodes string
 
 // AppConfigUpdateDtoEmailVerification defines model for AppConfigUpdateDto.EmailVerification.
 type AppConfigUpdateDtoEmailVerification string
@@ -1370,11 +1566,71 @@ type AppConfigVariableDto struct {
 	Value       string `json:"value"`
 }
 
-// AuthorizedOIDCClientDto defines model for AuthorizedOidcClientDto.
-type AuthorizedOIDCClientDto struct {
-	Client     OIDCClientMetaDataDto `json:"client"`
-	LastUsedAt time.Time             `json:"lastUsedAt"`
-	Scope      string                `json:"scope"`
+// AuthorizedClientDto defines model for AuthorizedClientDto.
+type AuthorizedClientDto struct {
+	Client     ClientMetaDataDto `json:"client"`
+	LastUsedAt time.Time         `json:"lastUsedAt"`
+	Scope      string            `json:"scope"`
+}
+
+// ClaimMappingDto defines model for ClaimMappingDto.
+type ClaimMappingDto struct {
+	AccessToken bool                      `json:"accessToken"`
+	ClaimName   string                    `json:"claimName"`
+	IDToken     bool                      `json:"idToken"`
+	Scope       []string                  `json:"scope"`
+	SourceType  ClaimMappingDtoSourceType `json:"sourceType"`
+	SourceValue string                    `json:"sourceValue"`
+	UserInfo    bool                      `json:"userInfo"`
+}
+
+// ClaimMappingDtoSourceType defines model for ClaimMappingDto.SourceType.
+type ClaimMappingDtoSourceType string
+
+// ClaimMappingInputDto defines model for ClaimMappingInputDto.
+type ClaimMappingInputDto struct {
+	AccessToken *bool                          `json:"accessToken,omitempty"`
+	ClaimName   string                         `json:"claimName"`
+	IDToken     *bool                          `json:"idToken,omitempty"`
+	Scope       *[]string                      `json:"scope,omitempty"`
+	SourceType  ClaimMappingInputDtoSourceType `json:"sourceType"`
+	SourceValue string                         `json:"sourceValue"`
+	UserInfo    *bool                          `json:"userInfo,omitempty"`
+}
+
+// ClaimMappingInputDtoSourceType defines model for ClaimMappingInputDto.SourceType.
+type ClaimMappingInputDtoSourceType string
+
+// ClaimMappingPolicyDto defines model for ClaimMappingPolicyDto.
+type ClaimMappingPolicyDto struct {
+	ClaimCount    int               `json:"claimCount"`
+	ClaimMappings []ClaimMappingDto `json:"claimMappings"`
+	ClientCount   int64             `json:"clientCount"`
+	CreatedAt     time.Time         `json:"createdAt"`
+	ID            string            `json:"id"`
+	IsDefault     bool              `json:"isDefault"`
+	Name          string            `json:"name"`
+}
+
+// ClaimMappingPolicyInputDto defines model for ClaimMappingPolicyInputDto.
+type ClaimMappingPolicyInputDto struct {
+	ClaimCount    *int                                      `json:"claimCount,omitempty"`
+	ClaimMappings nullable.Nullable[[]ClaimMappingInputDto] `json:"claimMappings,omitempty"`
+	ClientCount   *int64                                    `json:"clientCount,omitempty"`
+	CreatedAt     *time.Time                                `json:"createdAt,omitempty"`
+	ID            *string                                   `json:"id,omitempty"`
+	IsDefault     *bool                                     `json:"isDefault,omitempty"`
+	Name          string                                    `json:"name"`
+}
+
+// ClaimMappingPolicyMetadataDto defines model for ClaimMappingPolicyMetadataDto.
+type ClaimMappingPolicyMetadataDto struct {
+	ClaimCount  int       `json:"claimCount"`
+	ClientCount int64     `json:"clientCount"`
+	CreatedAt   time.Time `json:"createdAt"`
+	ID          string    `json:"id"`
+	IsDefault   bool      `json:"isDefault"`
+	Name        string    `json:"name"`
 }
 
 // ClaimMappingsPreview defines model for ClaimMappingsPreview.
@@ -1382,6 +1638,244 @@ type ClaimMappingsPreview struct {
 	AccessToken map[string]any `json:"accessToken"`
 	IDToken     map[string]any `json:"idToken"`
 	UserInfo    map[string]any `json:"userInfo"`
+}
+
+// ClientCreateDto defines model for ClientCreateDto.
+type ClientCreateDto struct {
+	AccessTokenDurationMinutes          *int64                          `json:"accessTokenDurationMinutes,omitempty"`
+	BackchannelLogoutURL                *string                         `json:"backchannelLogoutURL,omitempty"`
+	CallbackURLs                        nullable.Nullable[[]string]     `json:"callbackURLs,omitempty"`
+	ClaimMappingPolicyID                *string                         `json:"claimMappingPolicyId,omitempty"`
+	Credentials                         *ClientCredentialsInputDto      `json:"credentials,omitempty"`
+	DarkLogoURL                         nullable.Nullable[string]       `json:"darkLogoUrl,omitempty"`
+	DeviceCodeEnabled                   nullable.Nullable[bool]         `json:"deviceCodeEnabled,omitempty"`
+	Disabled                            *bool                           `json:"disabled,omitempty"`
+	HasDarkLogo                         *bool                           `json:"hasDarkLogo,omitempty"`
+	HasLogo                             *bool                           `json:"hasLogo,omitempty"`
+	ID                                  *string                         `json:"id,omitempty"`
+	IsGroupRestricted                   *bool                           `json:"isGroupRestricted,omitempty"`
+	IsPublic                            *bool                           `json:"isPublic,omitempty"`
+	LaunchURL                           nullable.Nullable[string]       `json:"launchURL,omitempty"`
+	LogoURL                             nullable.Nullable[string]       `json:"logoUrl,omitempty"`
+	LogoutCallbackURLs                  nullable.Nullable[[]string]     `json:"logoutCallbackURLs,omitempty"`
+	Name                                string                          `json:"name"`
+	Notes                               *string                         `json:"notes,omitempty"`
+	PKCEEnabled                         *bool                           `json:"pkceEnabled,omitempty"`
+	RefreshTokenDurationMinutes         *int64                          `json:"refreshTokenDurationMinutes,omitempty"`
+	RequiresPushedAuthorizationRequests *bool                           `json:"requiresPushedAuthorizationRequests,omitempty"`
+	RequiresReauthentication            *bool                           `json:"requiresReauthentication,omitempty"`
+	SkipConsent                         *bool                           `json:"skipConsent,omitempty"`
+	TokenSigningAlg                     *ClientCreateDtoTokenSigningAlg `json:"tokenSigningAlg,omitempty"`
+}
+
+// ClientCreateDtoTokenSigningAlg defines model for ClientCreateDto.TokenSigningAlg.
+type ClientCreateDtoTokenSigningAlg string
+
+// ClientCreatedDto defines model for ClientCreatedDto.
+type ClientCreatedDto struct {
+	AccessTokenDurationMinutes          int64                   `json:"accessTokenDurationMinutes"`
+	AllowedUserGroups                   []UserGroupMinimalDto   `json:"allowedUserGroups"`
+	BackchannelLogoutURL                string                  `json:"backchannelLogoutURL"`
+	CallbackURLs                        []string                `json:"callbackURLs"`
+	ClaimMappingPolicyID                string                  `json:"claimMappingPolicyId"`
+	ClientType                          string                  `json:"clientType"`
+	CreatedSecret                       *ClientSecretCreatedDto `json:"createdSecret,omitempty"`
+	Credentials                         ClientCredentialsDto    `json:"credentials"`
+	DeviceCodeEnabled                   bool                    `json:"deviceCodeEnabled"`
+	Disabled                            bool                    `json:"disabled"`
+	HasDarkLogo                         bool                    `json:"hasDarkLogo"`
+	HasLogo                             bool                    `json:"hasLogo"`
+	ID                                  string                  `json:"id"`
+	IsGroupRestricted                   bool                    `json:"isGroupRestricted"`
+	IsPublic                            bool                    `json:"isPublic"`
+	LaunchURL                           string                  `json:"launchURL"`
+	LogoutCallbackURLs                  []string                `json:"logoutCallbackURLs"`
+	Name                                string                  `json:"name"`
+	Notes                               string                  `json:"notes"`
+	PKCEEnabled                         bool                    `json:"pkceEnabled"`
+	PKCESupported                       bool                    `json:"pkceSupported"`
+	RefreshTokenDurationMinutes         int64                   `json:"refreshTokenDurationMinutes"`
+	RequiresPushedAuthorizationRequests bool                    `json:"requiresPushedAuthorizationRequests"`
+	RequiresReauthentication            bool                    `json:"requiresReauthentication"`
+	SkipConsent                         bool                    `json:"skipConsent"`
+	TokenSigningAlg                     string                  `json:"tokenSigningAlg"`
+}
+
+// ClientCredentialsDto defines model for ClientCredentialsDto.
+type ClientCredentialsDto struct {
+	FederatedIdentities []ClientFederatedIdentityDto `json:"federatedIdentities"`
+	Secrets             []ClientSecretDto            `json:"secrets"`
+}
+
+// ClientCredentialsInputDto defines model for ClientCredentialsInputDto.
+type ClientCredentialsInputDto struct {
+	FederatedIdentities nullable.Nullable[[]ClientFederatedIdentityInputDto] `json:"federatedIdentities,omitempty"`
+	Secrets             nullable.Nullable[[]ClientSecretInputDto]            `json:"secrets,omitempty"`
+}
+
+// ClientFederatedIdentityDto defines model for ClientFederatedIdentityDto.
+type ClientFederatedIdentityDto struct {
+	Audience         string `json:"audience"`
+	Issuer           string `json:"issuer"`
+	JWKS             string `json:"jwks"`
+	PublicKeys       []any  `json:"publicKeys"`
+	ReplayProtection bool   `json:"replayProtection"`
+	Subject          string `json:"subject"`
+}
+
+// ClientFederatedIdentityInputDto defines model for ClientFederatedIdentityInputDto.
+type ClientFederatedIdentityInputDto struct {
+	Audience         *string                  `json:"audience,omitempty"`
+	Issuer           *string                  `json:"issuer,omitempty"`
+	JWKS             *string                  `json:"jwks,omitempty"`
+	PublicKeys       nullable.Nullable[[]any] `json:"publicKeys,omitempty"`
+	ReplayProtection *bool                    `json:"replayProtection,omitempty"`
+	Subject          *string                  `json:"subject,omitempty"`
+}
+
+// ClientMetaDataDto defines model for ClientMetaDataDto.
+type ClientMetaDataDto struct {
+	ClientType               string `json:"clientType"`
+	HasDarkLogo              bool   `json:"hasDarkLogo"`
+	HasLogo                  bool   `json:"hasLogo"`
+	ID                       string `json:"id"`
+	LaunchURL                string `json:"launchURL"`
+	Name                     string `json:"name"`
+	RequiresReauthentication bool   `json:"requiresReauthentication"`
+}
+
+// ClientPreviewDto defines model for ClientPreviewDto.
+type ClientPreviewDto struct {
+	AccessToken map[string]any `json:"accessToken"`
+	IDToken     map[string]any `json:"idToken"`
+	UserInfo    map[string]any `json:"userInfo"`
+}
+
+// ClientSecretCreateDto defines model for ClientSecretCreateDto.
+type ClientSecretCreateDto struct {
+	ExpiresAt nullable.Nullable[time.Time] `json:"expiresAt,omitempty"`
+	Secret    *string                      `json:"secret,omitempty"`
+}
+
+// ClientSecretCreatedDto defines model for ClientSecretCreatedDto.
+type ClientSecretCreatedDto struct {
+	CreatedAt time.Time  `json:"createdAt"`
+	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+	ID        string     `json:"id"`
+	IsActive  bool       `json:"isActive"`
+	Prefix    string     `json:"prefix"`
+	Secret    string     `json:"secret"`
+}
+
+// ClientSecretDto defines model for ClientSecretDto.
+type ClientSecretDto struct {
+	CreatedAt time.Time  `json:"createdAt"`
+	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+	ID        string     `json:"id"`
+	IsActive  bool       `json:"isActive"`
+	Prefix    string     `json:"prefix"`
+}
+
+// ClientSecretInputDto defines model for ClientSecretInputDto.
+type ClientSecretInputDto struct {
+	CreatedAt *time.Time                   `json:"createdAt,omitempty"`
+	ExpiresAt nullable.Nullable[time.Time] `json:"expiresAt,omitempty"`
+	ID        *string                      `json:"id,omitempty"`
+	IsActive  *bool                        `json:"isActive,omitempty"`
+	Prefix    *string                      `json:"prefix,omitempty"`
+}
+
+// ClientUpdateAllowedUserGroupsDto defines model for ClientUpdateAllowedUserGroupsDto.
+type ClientUpdateAllowedUserGroupsDto struct {
+	UserGroupIDs []string `json:"userGroupIds"`
+}
+
+// ClientUpdateDto defines model for ClientUpdateDto.
+type ClientUpdateDto struct {
+	AccessTokenDurationMinutes          *int64                          `json:"accessTokenDurationMinutes,omitempty"`
+	BackchannelLogoutURL                *string                         `json:"backchannelLogoutURL,omitempty"`
+	CallbackURLs                        nullable.Nullable[[]string]     `json:"callbackURLs,omitempty"`
+	ClaimMappingPolicyID                *string                         `json:"claimMappingPolicyId,omitempty"`
+	Credentials                         *ClientCredentialsInputDto      `json:"credentials,omitempty"`
+	DarkLogoURL                         nullable.Nullable[string]       `json:"darkLogoUrl,omitempty"`
+	DeviceCodeEnabled                   nullable.Nullable[bool]         `json:"deviceCodeEnabled,omitempty"`
+	Disabled                            *bool                           `json:"disabled,omitempty"`
+	HasDarkLogo                         *bool                           `json:"hasDarkLogo,omitempty"`
+	HasLogo                             *bool                           `json:"hasLogo,omitempty"`
+	IsGroupRestricted                   *bool                           `json:"isGroupRestricted,omitempty"`
+	IsPublic                            *bool                           `json:"isPublic,omitempty"`
+	LaunchURL                           nullable.Nullable[string]       `json:"launchURL,omitempty"`
+	LogoURL                             nullable.Nullable[string]       `json:"logoUrl,omitempty"`
+	LogoutCallbackURLs                  nullable.Nullable[[]string]     `json:"logoutCallbackURLs,omitempty"`
+	Name                                string                          `json:"name"`
+	Notes                               *string                         `json:"notes,omitempty"`
+	PKCEEnabled                         *bool                           `json:"pkceEnabled,omitempty"`
+	RefreshTokenDurationMinutes         *int64                          `json:"refreshTokenDurationMinutes,omitempty"`
+	RequiresPushedAuthorizationRequests *bool                           `json:"requiresPushedAuthorizationRequests,omitempty"`
+	RequiresReauthentication            *bool                           `json:"requiresReauthentication,omitempty"`
+	SkipConsent                         *bool                           `json:"skipConsent,omitempty"`
+	TokenSigningAlg                     *ClientUpdateDtoTokenSigningAlg `json:"tokenSigningAlg,omitempty"`
+}
+
+// ClientUpdateDtoTokenSigningAlg defines model for ClientUpdateDto.TokenSigningAlg.
+type ClientUpdateDtoTokenSigningAlg string
+
+// ClientWithAllowedGroupsDto defines model for ClientWithAllowedGroupsDto.
+type ClientWithAllowedGroupsDto struct {
+	AccessTokenDurationMinutes          int64                 `json:"accessTokenDurationMinutes"`
+	AllowedUserGroups                   []UserGroupMinimalDto `json:"allowedUserGroups"`
+	BackchannelLogoutURL                string                `json:"backchannelLogoutURL"`
+	CallbackURLs                        []string              `json:"callbackURLs"`
+	ClaimMappingPolicyID                string                `json:"claimMappingPolicyId"`
+	ClientType                          string                `json:"clientType"`
+	Credentials                         ClientCredentialsDto  `json:"credentials"`
+	DeviceCodeEnabled                   bool                  `json:"deviceCodeEnabled"`
+	Disabled                            bool                  `json:"disabled"`
+	HasDarkLogo                         bool                  `json:"hasDarkLogo"`
+	HasLogo                             bool                  `json:"hasLogo"`
+	ID                                  string                `json:"id"`
+	IsGroupRestricted                   bool                  `json:"isGroupRestricted"`
+	IsPublic                            bool                  `json:"isPublic"`
+	LaunchURL                           string                `json:"launchURL"`
+	LogoutCallbackURLs                  []string              `json:"logoutCallbackURLs"`
+	Name                                string                `json:"name"`
+	Notes                               string                `json:"notes"`
+	PKCEEnabled                         bool                  `json:"pkceEnabled"`
+	PKCESupported                       bool                  `json:"pkceSupported"`
+	RefreshTokenDurationMinutes         int64                 `json:"refreshTokenDurationMinutes"`
+	RequiresPushedAuthorizationRequests bool                  `json:"requiresPushedAuthorizationRequests"`
+	RequiresReauthentication            bool                  `json:"requiresReauthentication"`
+	SkipConsent                         bool                  `json:"skipConsent"`
+	TokenSigningAlg                     string                `json:"tokenSigningAlg"`
+}
+
+// ClientWithAllowedUserGroupsDto defines model for ClientWithAllowedUserGroupsDto.
+type ClientWithAllowedUserGroupsDto struct {
+	AccessTokenDurationMinutes          int64                 `json:"accessTokenDurationMinutes"`
+	AllowedUserGroups                   []UserGroupMinimalDto `json:"allowedUserGroups"`
+	BackchannelLogoutURL                string                `json:"backchannelLogoutURL"`
+	CallbackURLs                        []string              `json:"callbackURLs"`
+	ClaimMappingPolicyID                string                `json:"claimMappingPolicyId"`
+	ClientType                          string                `json:"clientType"`
+	Credentials                         ClientCredentialsDto  `json:"credentials"`
+	DeviceCodeEnabled                   bool                  `json:"deviceCodeEnabled"`
+	Disabled                            bool                  `json:"disabled"`
+	HasDarkLogo                         bool                  `json:"hasDarkLogo"`
+	HasLogo                             bool                  `json:"hasLogo"`
+	ID                                  string                `json:"id"`
+	IsGroupRestricted                   bool                  `json:"isGroupRestricted"`
+	IsPublic                            bool                  `json:"isPublic"`
+	LaunchURL                           string                `json:"launchURL"`
+	LogoutCallbackURLs                  []string              `json:"logoutCallbackURLs"`
+	Name                                string                `json:"name"`
+	Notes                               string                `json:"notes"`
+	PKCEEnabled                         bool                  `json:"pkceEnabled"`
+	PKCESupported                       bool                  `json:"pkceSupported"`
+	RefreshTokenDurationMinutes         int64                 `json:"refreshTokenDurationMinutes"`
+	RequiresPushedAuthorizationRequests bool                  `json:"requiresPushedAuthorizationRequests"`
+	RequiresReauthentication            bool                  `json:"requiresReauthentication"`
+	SkipConsent                         bool                  `json:"skipConsent"`
+	TokenSigningAlg                     string                `json:"tokenSigningAlg"`
 }
 
 // CustomClaimCreateDto defines model for CustomClaimCreateDto.
@@ -1430,320 +1924,6 @@ type FieldError struct {
 	Message string `json:"message"`
 }
 
-// OIDCClaimMappingDto defines model for OidcClaimMappingDto.
-type OIDCClaimMappingDto struct {
-	AccessToken bool                          `json:"accessToken"`
-	ClaimName   string                        `json:"claimName"`
-	IDToken     bool                          `json:"idToken"`
-	Scope       []string                      `json:"scope"`
-	SourceType  OIDCClaimMappingDtoSourceType `json:"sourceType"`
-	SourceValue string                        `json:"sourceValue"`
-	UserInfo    bool                          `json:"userInfo"`
-}
-
-// OIDCClaimMappingDtoSourceType defines model for OIDCClaimMappingDto.SourceType.
-type OIDCClaimMappingDtoSourceType string
-
-// OIDCClaimMappingInputDto defines model for OidcClaimMappingInputDto.
-type OIDCClaimMappingInputDto struct {
-	AccessToken *bool                              `json:"accessToken,omitempty"`
-	ClaimName   string                             `json:"claimName"`
-	IDToken     *bool                              `json:"idToken,omitempty"`
-	Scope       *[]string                          `json:"scope,omitempty"`
-	SourceType  OIDCClaimMappingInputDtoSourceType `json:"sourceType"`
-	SourceValue string                             `json:"sourceValue"`
-	UserInfo    *bool                              `json:"userInfo,omitempty"`
-}
-
-// OIDCClaimMappingInputDtoSourceType defines model for OIDCClaimMappingInputDto.SourceType.
-type OIDCClaimMappingInputDtoSourceType string
-
-// OIDCClaimMappingPolicyDto defines model for OidcClaimMappingPolicyDto.
-type OIDCClaimMappingPolicyDto struct {
-	ClaimCount    int                   `json:"claimCount"`
-	ClaimMappings []OIDCClaimMappingDto `json:"claimMappings"`
-	ClientCount   int64                 `json:"clientCount"`
-	CreatedAt     time.Time             `json:"createdAt"`
-	ID            string                `json:"id"`
-	IsDefault     bool                  `json:"isDefault"`
-	Name          string                `json:"name"`
-}
-
-// OIDCClaimMappingPolicyInputDto defines model for OidcClaimMappingPolicyInputDto.
-type OIDCClaimMappingPolicyInputDto struct {
-	ClaimCount    *int                                          `json:"claimCount,omitempty"`
-	ClaimMappings nullable.Nullable[[]OIDCClaimMappingInputDto] `json:"claimMappings,omitempty"`
-	ClientCount   *int64                                        `json:"clientCount,omitempty"`
-	CreatedAt     *time.Time                                    `json:"createdAt,omitempty"`
-	ID            *string                                       `json:"id,omitempty"`
-	IsDefault     *bool                                         `json:"isDefault,omitempty"`
-	Name          string                                        `json:"name"`
-}
-
-// OIDCClaimMappingPolicyMetadataDto defines model for OidcClaimMappingPolicyMetadataDto.
-type OIDCClaimMappingPolicyMetadataDto struct {
-	ClaimCount  int       `json:"claimCount"`
-	ClientCount int64     `json:"clientCount"`
-	CreatedAt   time.Time `json:"createdAt"`
-	ID          string    `json:"id"`
-	IsDefault   bool      `json:"isDefault"`
-	Name        string    `json:"name"`
-}
-
-// OIDCClientCreateDto defines model for OidcClientCreateDto.
-type OIDCClientCreateDto struct {
-	AccessTokenDurationMinutes          *int64                         `json:"accessTokenDurationMinutes,omitempty"`
-	BackchannelLogoutURL                *string                        `json:"backchannelLogoutURL,omitempty"`
-	CallbackURLs                        nullable.Nullable[[]string]    `json:"callbackURLs,omitempty"`
-	ClaimMappingPolicyID                *string                        `json:"claimMappingPolicyId,omitempty"`
-	Credentials                         *OIDCClientCredentialsInputDto `json:"credentials,omitempty"`
-	DarkLogoURL                         nullable.Nullable[string]      `json:"darkLogoUrl,omitempty"`
-	DeviceCodeEnabled                   nullable.Nullable[bool]        `json:"deviceCodeEnabled,omitempty"`
-	Disabled                            *bool                          `json:"disabled,omitempty"`
-	HasDarkLogo                         *bool                          `json:"hasDarkLogo,omitempty"`
-	HasLogo                             *bool                          `json:"hasLogo,omitempty"`
-	ID                                  *string                        `json:"id,omitempty"`
-	IsGroupRestricted                   *bool                          `json:"isGroupRestricted,omitempty"`
-	IsPublic                            *bool                          `json:"isPublic,omitempty"`
-	LaunchURL                           nullable.Nullable[string]      `json:"launchURL,omitempty"`
-	LogoURL                             nullable.Nullable[string]      `json:"logoUrl,omitempty"`
-	LogoutCallbackURLs                  nullable.Nullable[[]string]    `json:"logoutCallbackURLs,omitempty"`
-	Name                                string                         `json:"name"`
-	Notes                               *string                        `json:"notes,omitempty"`
-	PKCEEnabled                         *bool                          `json:"pkceEnabled,omitempty"`
-	RefreshTokenDurationMinutes         *int64                         `json:"refreshTokenDurationMinutes,omitempty"`
-	RequiresPushedAuthorizationRequests *bool                          `json:"requiresPushedAuthorizationRequests,omitempty"`
-	RequiresReauthentication            *bool                          `json:"requiresReauthentication,omitempty"`
-	SkipConsent                         *bool                          `json:"skipConsent,omitempty"`
-}
-
-// OIDCClientCreatedDto defines model for OidcClientCreatedDto.
-type OIDCClientCreatedDto struct {
-	AccessTokenDurationMinutes          int64                       `json:"accessTokenDurationMinutes"`
-	AllowedUserGroups                   []UserGroupMinimalDto       `json:"allowedUserGroups"`
-	BackchannelLogoutURL                string                      `json:"backchannelLogoutURL"`
-	CallbackURLs                        []string                    `json:"callbackURLs"`
-	ClaimMappingPolicyID                string                      `json:"claimMappingPolicyId"`
-	ClientType                          string                      `json:"clientType"`
-	CreatedSecret                       *OIDCClientSecretCreatedDto `json:"createdSecret,omitempty"`
-	Credentials                         OIDCClientCredentialsDto    `json:"credentials"`
-	DeviceCodeEnabled                   bool                        `json:"deviceCodeEnabled"`
-	Disabled                            bool                        `json:"disabled"`
-	HasDarkLogo                         bool                        `json:"hasDarkLogo"`
-	HasLogo                             bool                        `json:"hasLogo"`
-	ID                                  string                      `json:"id"`
-	IsGroupRestricted                   bool                        `json:"isGroupRestricted"`
-	IsPublic                            bool                        `json:"isPublic"`
-	LaunchURL                           string                      `json:"launchURL"`
-	LogoutCallbackURLs                  []string                    `json:"logoutCallbackURLs"`
-	Name                                string                      `json:"name"`
-	Notes                               string                      `json:"notes"`
-	PKCEEnabled                         bool                        `json:"pkceEnabled"`
-	PKCESupported                       bool                        `json:"pkceSupported"`
-	RefreshTokenDurationMinutes         int64                       `json:"refreshTokenDurationMinutes"`
-	RequiresPushedAuthorizationRequests bool                        `json:"requiresPushedAuthorizationRequests"`
-	RequiresReauthentication            bool                        `json:"requiresReauthentication"`
-	SkipConsent                         bool                        `json:"skipConsent"`
-}
-
-// OIDCClientCredentialsDto defines model for OidcClientCredentialsDto.
-type OIDCClientCredentialsDto struct {
-	FederatedIdentities []OIDCClientFederatedIdentityDto `json:"federatedIdentities"`
-	Secrets             []OIDCClientSecretDto            `json:"secrets"`
-}
-
-// OIDCClientCredentialsInputDto defines model for OidcClientCredentialsInputDto.
-type OIDCClientCredentialsInputDto struct {
-	FederatedIdentities nullable.Nullable[[]OIDCClientFederatedIdentityInputDto] `json:"federatedIdentities,omitempty"`
-	Secrets             nullable.Nullable[[]OIDCClientSecretInputDto]            `json:"secrets,omitempty"`
-}
-
-// OIDCClientDto defines model for OidcClientDto.
-type OIDCClientDto struct {
-	AccessTokenDurationMinutes          int64                    `json:"accessTokenDurationMinutes"`
-	BackchannelLogoutURL                string                   `json:"backchannelLogoutURL"`
-	CallbackURLs                        []string                 `json:"callbackURLs"`
-	ClaimMappingPolicyID                string                   `json:"claimMappingPolicyId"`
-	ClientType                          string                   `json:"clientType"`
-	Credentials                         OIDCClientCredentialsDto `json:"credentials"`
-	DeviceCodeEnabled                   bool                     `json:"deviceCodeEnabled"`
-	Disabled                            bool                     `json:"disabled"`
-	HasDarkLogo                         bool                     `json:"hasDarkLogo"`
-	HasLogo                             bool                     `json:"hasLogo"`
-	ID                                  string                   `json:"id"`
-	IsGroupRestricted                   bool                     `json:"isGroupRestricted"`
-	IsPublic                            bool                     `json:"isPublic"`
-	LaunchURL                           string                   `json:"launchURL"`
-	LogoutCallbackURLs                  []string                 `json:"logoutCallbackURLs"`
-	Name                                string                   `json:"name"`
-	Notes                               string                   `json:"notes"`
-	PKCEEnabled                         bool                     `json:"pkceEnabled"`
-	PKCESupported                       bool                     `json:"pkceSupported"`
-	RefreshTokenDurationMinutes         int64                    `json:"refreshTokenDurationMinutes"`
-	RequiresPushedAuthorizationRequests bool                     `json:"requiresPushedAuthorizationRequests"`
-	RequiresReauthentication            bool                     `json:"requiresReauthentication"`
-	SkipConsent                         bool                     `json:"skipConsent"`
-}
-
-// OIDCClientFederatedIdentityDto defines model for OidcClientFederatedIdentityDto.
-type OIDCClientFederatedIdentityDto struct {
-	Audience         string `json:"audience"`
-	Issuer           string `json:"issuer"`
-	JWKS             string `json:"jwks"`
-	PublicKeys       []any  `json:"publicKeys"`
-	ReplayProtection bool   `json:"replayProtection"`
-	Subject          string `json:"subject"`
-}
-
-// OIDCClientFederatedIdentityInputDto defines model for OidcClientFederatedIdentityInputDto.
-type OIDCClientFederatedIdentityInputDto struct {
-	Audience         *string                  `json:"audience,omitempty"`
-	Issuer           *string                  `json:"issuer,omitempty"`
-	JWKS             *string                  `json:"jwks,omitempty"`
-	PublicKeys       nullable.Nullable[[]any] `json:"publicKeys,omitempty"`
-	ReplayProtection *bool                    `json:"replayProtection,omitempty"`
-	Subject          *string                  `json:"subject,omitempty"`
-}
-
-// OIDCClientMetaDataDto defines model for OidcClientMetaDataDto.
-type OIDCClientMetaDataDto struct {
-	ClientType               string `json:"clientType"`
-	HasDarkLogo              bool   `json:"hasDarkLogo"`
-	HasLogo                  bool   `json:"hasLogo"`
-	ID                       string `json:"id"`
-	LaunchURL                string `json:"launchURL"`
-	Name                     string `json:"name"`
-	RequiresReauthentication bool   `json:"requiresReauthentication"`
-}
-
-// OIDCClientPreviewDto defines model for OidcClientPreviewDto.
-type OIDCClientPreviewDto struct {
-	AccessToken map[string]any `json:"accessToken"`
-	IDToken     map[string]any `json:"idToken"`
-	UserInfo    map[string]any `json:"userInfo"`
-}
-
-// OIDCClientSecretCreateDto defines model for OidcClientSecretCreateDto.
-type OIDCClientSecretCreateDto struct {
-	ExpiresAt nullable.Nullable[time.Time] `json:"expiresAt,omitempty"`
-	Secret    *string                      `json:"secret,omitempty"`
-}
-
-// OIDCClientSecretCreatedDto defines model for OidcClientSecretCreatedDto.
-type OIDCClientSecretCreatedDto struct {
-	CreatedAt time.Time  `json:"createdAt"`
-	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
-	ID        string     `json:"id"`
-	IsActive  bool       `json:"isActive"`
-	Prefix    string     `json:"prefix"`
-	Secret    string     `json:"secret"`
-}
-
-// OIDCClientSecretDto defines model for OidcClientSecretDto.
-type OIDCClientSecretDto struct {
-	CreatedAt time.Time  `json:"createdAt"`
-	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
-	ID        string     `json:"id"`
-	IsActive  bool       `json:"isActive"`
-	Prefix    string     `json:"prefix"`
-}
-
-// OIDCClientSecretInputDto defines model for OidcClientSecretInputDto.
-type OIDCClientSecretInputDto struct {
-	CreatedAt *time.Time                   `json:"createdAt,omitempty"`
-	ExpiresAt nullable.Nullable[time.Time] `json:"expiresAt,omitempty"`
-	ID        *string                      `json:"id,omitempty"`
-	IsActive  *bool                        `json:"isActive,omitempty"`
-	Prefix    *string                      `json:"prefix,omitempty"`
-}
-
-// OIDCClientUpdateDto defines model for OidcClientUpdateDto.
-type OIDCClientUpdateDto struct {
-	AccessTokenDurationMinutes          *int64                         `json:"accessTokenDurationMinutes,omitempty"`
-	BackchannelLogoutURL                *string                        `json:"backchannelLogoutURL,omitempty"`
-	CallbackURLs                        nullable.Nullable[[]string]    `json:"callbackURLs,omitempty"`
-	ClaimMappingPolicyID                *string                        `json:"claimMappingPolicyId,omitempty"`
-	Credentials                         *OIDCClientCredentialsInputDto `json:"credentials,omitempty"`
-	DarkLogoURL                         nullable.Nullable[string]      `json:"darkLogoUrl,omitempty"`
-	DeviceCodeEnabled                   nullable.Nullable[bool]        `json:"deviceCodeEnabled,omitempty"`
-	Disabled                            *bool                          `json:"disabled,omitempty"`
-	HasDarkLogo                         *bool                          `json:"hasDarkLogo,omitempty"`
-	HasLogo                             *bool                          `json:"hasLogo,omitempty"`
-	IsGroupRestricted                   *bool                          `json:"isGroupRestricted,omitempty"`
-	IsPublic                            *bool                          `json:"isPublic,omitempty"`
-	LaunchURL                           nullable.Nullable[string]      `json:"launchURL,omitempty"`
-	LogoURL                             nullable.Nullable[string]      `json:"logoUrl,omitempty"`
-	LogoutCallbackURLs                  nullable.Nullable[[]string]    `json:"logoutCallbackURLs,omitempty"`
-	Name                                string                         `json:"name"`
-	Notes                               *string                        `json:"notes,omitempty"`
-	PKCEEnabled                         *bool                          `json:"pkceEnabled,omitempty"`
-	RefreshTokenDurationMinutes         *int64                         `json:"refreshTokenDurationMinutes,omitempty"`
-	RequiresPushedAuthorizationRequests *bool                          `json:"requiresPushedAuthorizationRequests,omitempty"`
-	RequiresReauthentication            *bool                          `json:"requiresReauthentication,omitempty"`
-	SkipConsent                         *bool                          `json:"skipConsent,omitempty"`
-}
-
-// OIDCClientWithAllowedGroupsDto defines model for OidcClientWithAllowedGroupsDto.
-type OIDCClientWithAllowedGroupsDto struct {
-	AccessTokenDurationMinutes          int64                    `json:"accessTokenDurationMinutes"`
-	AllowedUserGroups                   []UserGroupMinimalDto    `json:"allowedUserGroups"`
-	BackchannelLogoutURL                string                   `json:"backchannelLogoutURL"`
-	CallbackURLs                        []string                 `json:"callbackURLs"`
-	ClaimMappingPolicyID                string                   `json:"claimMappingPolicyId"`
-	ClientType                          string                   `json:"clientType"`
-	Credentials                         OIDCClientCredentialsDto `json:"credentials"`
-	DeviceCodeEnabled                   bool                     `json:"deviceCodeEnabled"`
-	Disabled                            bool                     `json:"disabled"`
-	HasDarkLogo                         bool                     `json:"hasDarkLogo"`
-	HasLogo                             bool                     `json:"hasLogo"`
-	ID                                  string                   `json:"id"`
-	IsGroupRestricted                   bool                     `json:"isGroupRestricted"`
-	IsPublic                            bool                     `json:"isPublic"`
-	LaunchURL                           string                   `json:"launchURL"`
-	LogoutCallbackURLs                  []string                 `json:"logoutCallbackURLs"`
-	Name                                string                   `json:"name"`
-	Notes                               string                   `json:"notes"`
-	PKCEEnabled                         bool                     `json:"pkceEnabled"`
-	PKCESupported                       bool                     `json:"pkceSupported"`
-	RefreshTokenDurationMinutes         int64                    `json:"refreshTokenDurationMinutes"`
-	RequiresPushedAuthorizationRequests bool                     `json:"requiresPushedAuthorizationRequests"`
-	RequiresReauthentication            bool                     `json:"requiresReauthentication"`
-	SkipConsent                         bool                     `json:"skipConsent"`
-}
-
-// OIDCClientWithAllowedUserGroupsDto defines model for OidcClientWithAllowedUserGroupsDto.
-type OIDCClientWithAllowedUserGroupsDto struct {
-	AccessTokenDurationMinutes          int64                    `json:"accessTokenDurationMinutes"`
-	AllowedUserGroups                   []UserGroupMinimalDto    `json:"allowedUserGroups"`
-	BackchannelLogoutURL                string                   `json:"backchannelLogoutURL"`
-	CallbackURLs                        []string                 `json:"callbackURLs"`
-	ClaimMappingPolicyID                string                   `json:"claimMappingPolicyId"`
-	ClientType                          string                   `json:"clientType"`
-	Credentials                         OIDCClientCredentialsDto `json:"credentials"`
-	DeviceCodeEnabled                   bool                     `json:"deviceCodeEnabled"`
-	Disabled                            bool                     `json:"disabled"`
-	HasDarkLogo                         bool                     `json:"hasDarkLogo"`
-	HasLogo                             bool                     `json:"hasLogo"`
-	ID                                  string                   `json:"id"`
-	IsGroupRestricted                   bool                     `json:"isGroupRestricted"`
-	IsPublic                            bool                     `json:"isPublic"`
-	LaunchURL                           string                   `json:"launchURL"`
-	LogoutCallbackURLs                  []string                 `json:"logoutCallbackURLs"`
-	Name                                string                   `json:"name"`
-	Notes                               string                   `json:"notes"`
-	PKCEEnabled                         bool                     `json:"pkceEnabled"`
-	PKCESupported                       bool                     `json:"pkceSupported"`
-	RefreshTokenDurationMinutes         int64                    `json:"refreshTokenDurationMinutes"`
-	RequiresPushedAuthorizationRequests bool                     `json:"requiresPushedAuthorizationRequests"`
-	RequiresReauthentication            bool                     `json:"requiresReauthentication"`
-	SkipConsent                         bool                     `json:"skipConsent"`
-}
-
-// OIDCUpdateAllowedUserGroupsDto defines model for OidcUpdateAllowedUserGroupsDto.
-type OIDCUpdateAllowedUserGroupsDto struct {
-	UserGroupIDs []string `json:"userGroupIds"`
-}
-
 // PaginatedAPIAPIClientAccessDto defines model for Paginated_api.apiClientAccessDto.
 type PaginatedAPIAPIClientAccessDto struct {
 	Data       []APIClientAccessDto `json:"data"`
@@ -1774,40 +1954,40 @@ type PaginatedAuditlogsAuditLogDto struct {
 	Pagination PaginationResponse `json:"pagination"`
 }
 
+// PaginatedClaimmappingpolicyClaimMappingPolicyMetadataDto defines model for Paginated_claimmappingpolicy.ClaimMappingPolicyMetadataDto.
+type PaginatedClaimmappingpolicyClaimMappingPolicyMetadataDto struct {
+	Data       []ClaimMappingPolicyMetadataDto `json:"data"`
+	Pagination PaginationResponse              `json:"pagination"`
+}
+
 // PaginatedClaimmappingpolicyCustomScopeDto defines model for Paginated_claimmappingpolicy.CustomScopeDto.
 type PaginatedClaimmappingpolicyCustomScopeDto struct {
 	Data       []CustomScopeDto   `json:"data"`
 	Pagination PaginationResponse `json:"pagination"`
 }
 
-// PaginatedClaimmappingpolicyOIDCClaimMappingPolicyMetadataDto defines model for Paginated_claimmappingpolicy.OidcClaimMappingPolicyMetadataDto.
-type PaginatedClaimmappingpolicyOIDCClaimMappingPolicyMetadataDto struct {
-	Data       []OIDCClaimMappingPolicyMetadataDto `json:"data"`
-	Pagination PaginationResponse                  `json:"pagination"`
+// PaginatedDtoAccessibleClientDto defines model for Paginated_dto.AccessibleClientDto.
+type PaginatedDtoAccessibleClientDto struct {
+	Data       []AccessibleClientDto `json:"data"`
+	Pagination PaginationResponse    `json:"pagination"`
 }
 
-// PaginatedDtoAccessibleOIDCClientDto defines model for Paginated_dto.AccessibleOidcClientDto.
-type PaginatedDtoAccessibleOIDCClientDto struct {
-	Data       []AccessibleOIDCClientDto `json:"data"`
-	Pagination PaginationResponse        `json:"pagination"`
+// PaginatedDtoAuthorizedClientDto defines model for Paginated_dto.AuthorizedClientDto.
+type PaginatedDtoAuthorizedClientDto struct {
+	Data       []AuthorizedClientDto `json:"data"`
+	Pagination PaginationResponse    `json:"pagination"`
 }
 
-// PaginatedDtoAuthorizedOIDCClientDto defines model for Paginated_dto.AuthorizedOidcClientDto.
-type PaginatedDtoAuthorizedOIDCClientDto struct {
-	Data       []AuthorizedOIDCClientDto `json:"data"`
-	Pagination PaginationResponse        `json:"pagination"`
+// PaginatedDtoClientMetaDataDto defines model for Paginated_dto.ClientMetaDataDto.
+type PaginatedDtoClientMetaDataDto struct {
+	Data       []ClientMetaDataDto `json:"data"`
+	Pagination PaginationResponse  `json:"pagination"`
 }
 
-// PaginatedDtoOIDCClientMetaDataDto defines model for Paginated_dto.OidcClientMetaDataDto.
-type PaginatedDtoOIDCClientMetaDataDto struct {
-	Data       []OIDCClientMetaDataDto `json:"data"`
-	Pagination PaginationResponse      `json:"pagination"`
-}
-
-// PaginatedDtoOIDCClientWithAllowedGroupsDto defines model for Paginated_dto.OidcClientWithAllowedGroupsDto.
-type PaginatedDtoOIDCClientWithAllowedGroupsDto struct {
-	Data       []OIDCClientWithAllowedGroupsDto `json:"data"`
-	Pagination PaginationResponse               `json:"pagination"`
+// PaginatedDtoClientWithAllowedGroupsDto defines model for Paginated_dto.ClientWithAllowedGroupsDto.
+type PaginatedDtoClientWithAllowedGroupsDto struct {
+	Data       []ClientWithAllowedGroupsDto `json:"data"`
+	Pagination PaginationResponse           `json:"pagination"`
 }
 
 // PaginatedDtoUserDto defines model for Paginated_dto.UserDto.
@@ -1856,9 +2036,9 @@ type PublicAppConfigVariableDto struct {
 
 // SCIMServiceProviderCreateDTO defines model for ScimServiceProviderCreateDTO.
 type SCIMServiceProviderCreateDTO struct {
+	ClientID       string                    `json:"clientId"`
 	Disabled       *bool                     `json:"disabled,omitempty"`
 	Endpoint       string                    `json:"endpoint"`
-	OIDCClientID   string                    `json:"oidcClientId"`
 	SkipCertVerify *bool                     `json:"skipCertVerify,omitempty"`
 	Token          nullable.Nullable[string] `json:"token,omitempty"`
 }
@@ -1922,15 +2102,15 @@ type UserGroupCreateDto struct {
 
 // UserGroupDto defines model for UserGroupDto.
 type UserGroupDto struct {
-	AllowedOIDCClients []OIDCClientMetaDataDto `json:"allowedOidcClients"`
-	CreatedAt          time.Time               `json:"createdAt"`
-	CustomClaims       []CustomClaimDto        `json:"customClaims"`
-	FriendlyName       string                  `json:"friendlyName"`
-	ID                 string                  `json:"id"`
-	LDAPID             string                  `json:"ldapId"`
-	Name               string                  `json:"name"`
-	Notes              string                  `json:"notes"`
-	Users              []UserDto               `json:"users"`
+	AllowedClients []ClientMetaDataDto `json:"allowedClients"`
+	CreatedAt      time.Time           `json:"createdAt"`
+	CustomClaims   []CustomClaimDto    `json:"customClaims"`
+	FriendlyName   string              `json:"friendlyName"`
+	ID             string              `json:"id"`
+	LDAPID         string              `json:"ldapId"`
+	Name           string              `json:"name"`
+	Notes          string              `json:"notes"`
+	Users          []UserDto           `json:"users"`
 }
 
 // UserGroupMinimalDto defines model for UserGroupMinimalDto.
@@ -1944,9 +2124,9 @@ type UserGroupMinimalDto struct {
 	UserCount    int64            `json:"userCount"`
 }
 
-// UserGroupUpdateAllowedOIDCClientsDto defines model for UserGroupUpdateAllowedOidcClientsDto.
-type UserGroupUpdateAllowedOIDCClientsDto struct {
-	OIDCClientIDs []string `json:"oidcClientIds"`
+// UserGroupUpdateAllowedClientsDto defines model for UserGroupUpdateAllowedClientsDto.
+type UserGroupUpdateAllowedClientsDto struct {
+	ClientIDs []string `json:"clientIds"`
 }
 
 // UserGroupUpdateUsersDto defines model for UserGroupUpdateUsersDto.
@@ -1968,7 +2148,7 @@ type UserPreferencesDtoSignInNotifications string
 // UserPreferencesInputDto defines model for UserPreferencesInputDto.
 type UserPreferencesInputDto struct {
 	APIKeyExpiryEmails  *bool                                      `json:"apiKeyExpiryEmails,omitempty"`
-	EmailLoginCodes     *bool                                      `json:"emailLoginCodes,omitempty"`
+	EmailLoginCodes     nullable.Nullable[bool]                    `json:"emailLoginCodes,omitempty"`
 	PinnedApps          []string                                   `json:"pinnedApps"`
 	SignInNotifications UserPreferencesInputDtoSignInNotifications `json:"signInNotifications"`
 }
@@ -2111,18 +2291,23 @@ type APIPermissionsUpdateDto struct {
 
 // APIResponseDto defines model for apiResponseDto.
 type APIResponseDto struct {
-	AllowCIMDClients bool                       `json:"allowCimdClients"`
-	CreatedAt        time.Time                  `json:"createdAt"`
-	ID               string                     `json:"id"`
-	Name             string                     `json:"name"`
-	Permissions      []APIPermissionResponseDto `json:"permissions"`
-	Resource         string                     `json:"resource"`
+	AccessTokenSigningAlg string                     `json:"accessTokenSigningAlg"`
+	AllowCIMDClients      bool                       `json:"allowCimdClients"`
+	CreatedAt             time.Time                  `json:"createdAt"`
+	ID                    string                     `json:"id"`
+	Name                  string                     `json:"name"`
+	Permissions           []APIPermissionResponseDto `json:"permissions"`
+	Resource              string                     `json:"resource"`
 }
 
 // APIUpdateDto defines model for apiUpdateDto.
 type APIUpdateDto struct {
-	Name string `json:"name"`
+	AccessTokenSigningAlg *APIUpdateDtoAccessTokenSigningAlg `json:"accessTokenSigningAlg,omitempty"`
+	Name                  string                             `json:"name"`
 }
+
+// APIUpdateDtoAccessTokenSigningAlg defines model for APIUpdateDto.AccessTokenSigningAlg.
+type APIUpdateDtoAccessTokenSigningAlg string
 
 // AuditLogDto defines model for auditLogDto.
 type AuditLogDto struct {
@@ -2143,9 +2328,9 @@ type AuditLogDto struct {
 
 // ClaimMappingsPreviewInput defines model for claimMappingsPreviewInput.
 type ClaimMappingsPreviewInput struct {
-	ClaimMappings nullable.Nullable[[]OIDCClaimMappingInputDto] `json:"claimMappings,omitempty"`
-	Scopes        nullable.Nullable[[]string]                   `json:"scopes,omitempty"`
-	UserID        string                                        `json:"userId"`
+	ClaimMappings nullable.Nullable[[]ClaimMappingInputDto] `json:"claimMappings,omitempty"`
+	Scopes        nullable.Nullable[[]string]               `json:"scopes,omitempty"`
+	UserID        string                                    `json:"userId"`
 }
 
 // ClientAPIGrantDto defines model for clientApiGrantDto.
@@ -2366,8 +2551,12 @@ type ListAPIsParamsSortDirection string
 
 // PatchAPIJSONBody defines body for PatchAPI for application/json ContentType.
 type PatchAPIJSONBody struct {
-	Name *string `json:"name,omitempty"`
+	AccessTokenSigningAlg *PatchAPIJSONBodyAccessTokenSigningAlg `json:"accessTokenSigningAlg,omitempty"`
+	Name                  *string                                `json:"name,omitempty"`
 }
+
+// PatchAPIJSONBodyAccessTokenSigningAlg defines model for PatchAPIJSONBody.AccessTokenSigningAlg.
+type PatchAPIJSONBodyAccessTokenSigningAlg string
 
 // ListClientsThatCanStillBeGrantedAccessToAPIParams defines parameters for ListClientsThatCanStillBeGrantedAccessToAPI.
 type ListClientsThatCanStillBeGrantedAccessToAPIParams struct {
@@ -2521,60 +2710,64 @@ type UpdateLogoParams struct {
 
 // PatchApplicationConfigurationsJSONBody defines body for PatchApplicationConfigurations for application/json ContentType.
 type PatchApplicationConfigurationsJSONBody struct {
-	AllowOwnAccountEdit                        *string                                                                `json:"allowOwnAccountEdit,omitempty"`
-	AllowUserSignups                           *PatchApplicationConfigurationsJSONBodyAllowUserSignups                `json:"allowUserSignups,omitempty"`
-	AppName                                    *string                                                                `json:"appName,omitempty"`
-	Appearance                                 *string                                                                `json:"appearance,omitempty"`
-	AutoCreateOIDCClientSecret                 *string                                                                `json:"autoCreateOidcClientSecret,omitempty"`
-	CIMDURLAllowlist                           *string                                                                `json:"cimdUrlAllowlist,omitempty"`
-	DeviceLoginEnabled                         *string                                                                `json:"deviceLoginEnabled,omitempty"`
-	EmailOneTimeAccessAsUnauthenticatedEnabled *string                                                                `json:"emailOneTimeAccessAsUnauthenticatedEnabled,omitempty"`
-	EmailVerification                          *PatchApplicationConfigurationsJSONBodyEmailVerification               `json:"emailVerification,omitempty"`
-	EmailsVerified                             *string                                                                `json:"emailsVerified,omitempty"`
-	EnabledFeatures                            *string                                                                `json:"enabledFeatures,omitempty"`
-	HomePageURL                                *string                                                                `json:"homePageUrl,omitempty"`
-	LDAPAdminGroupName                         *string                                                                `json:"ldapAdminGroupName,omitempty"`
-	LDAPAllowProfilePictureOverride            *string                                                                `json:"ldapAllowProfilePictureOverride,omitempty"`
-	LDAPAttributeGroupMember                   *string                                                                `json:"ldapAttributeGroupMember,omitempty"`
-	LDAPAttributeGroupName                     *string                                                                `json:"ldapAttributeGroupName,omitempty"`
-	LDAPAttributeGroupUniqueIdentifier         *string                                                                `json:"ldapAttributeGroupUniqueIdentifier,omitempty"`
-	LDAPAttributeUserDisplayName               *string                                                                `json:"ldapAttributeUserDisplayName,omitempty"`
-	LDAPAttributeUserEmail                     *string                                                                `json:"ldapAttributeUserEmail,omitempty"`
-	LDAPAttributeUserFirstName                 *string                                                                `json:"ldapAttributeUserFirstName,omitempty"`
-	LDAPAttributeUserLanguage                  *string                                                                `json:"ldapAttributeUserLanguage,omitempty"`
-	LDAPAttributeUserLastName                  *string                                                                `json:"ldapAttributeUserLastName,omitempty"`
-	LDAPAttributeUserProfilePicture            *string                                                                `json:"ldapAttributeUserProfilePicture,omitempty"`
-	LDAPAttributeUserUniqueIdentifier          *string                                                                `json:"ldapAttributeUserUniqueIdentifier,omitempty"`
-	LDAPAttributeUserUsername                  *string                                                                `json:"ldapAttributeUserUsername,omitempty"`
-	LDAPBase                                   *string                                                                `json:"ldapBase,omitempty"`
-	LDAPBindDn                                 *string                                                                `json:"ldapBindDn,omitempty"`
-	LDAPBindPassword                           *string                                                                `json:"ldapBindPassword,omitempty"`
-	LDAPEnabled                                *string                                                                `json:"ldapEnabled,omitempty"`
-	LDAPSkipCertVerify                         *string                                                                `json:"ldapSkipCertVerify,omitempty"`
-	LDAPSoftDeleteUsers                        *string                                                                `json:"ldapSoftDeleteUsers,omitempty"`
-	LDAPURL                                    *string                                                                `json:"ldapUrl,omitempty"`
-	LDAPUserGroupSearchFilter                  *string                                                                `json:"ldapUserGroupSearchFilter,omitempty"`
-	LDAPUserSearchFilter                       *string                                                                `json:"ldapUserSearchFilter,omitempty"`
-	RequireUserEmail                           *string                                                                `json:"requireUserEmail,omitempty"`
-	SessionDuration                            *string                                                                `json:"sessionDuration,omitempty"`
-	SignupDefaultCustomClaims                  *string                                                                `json:"signupDefaultCustomClaims,omitempty"`
-	SignupDefaultUserGroupIDs                  *string                                                                `json:"signupDefaultUserGroupIDs,omitempty"`
-	SMTPEnabled                                *string                                                                `json:"smtpEnabled,omitempty"`
-	SMTPFrom                                   *string                                                                `json:"smtpFrom,omitempty"`
-	SMTPHost                                   *string                                                                `json:"smtpHost,omitempty"`
-	SMTPPassword                               *string                                                                `json:"smtpPassword,omitempty"`
-	SMTPPort                                   *string                                                                `json:"smtpPort,omitempty"`
-	SMTPSkipCertVerify                         *string                                                                `json:"smtpSkipCertVerify,omitempty"`
-	SMTPTLS                                    *PatchApplicationConfigurationsJSONBodySMTPTLS                         `json:"smtpTls,omitempty"`
-	SMTPUser                                   *string                                                                `json:"smtpUser,omitempty"`
-	WebauthnAllowSyncedPasskeys                *string                                                                `json:"webauthnAllowSyncedPasskeys,omitempty"`
-	WebauthnAttestation                        *PatchApplicationConfigurationsJSONBodyWebauthnAttestation             `json:"webauthnAttestation,omitempty"`
-	WebauthnAuthenticatorAttachment            *PatchApplicationConfigurationsJSONBodyWebauthnAuthenticatorAttachment `json:"webauthnAuthenticatorAttachment,omitempty"`
-	WebauthnUserVerification                   *PatchApplicationConfigurationsJSONBodyWebauthnUserVerification        `json:"webauthnUserVerification,omitempty"`
+	AllowOwnAccountEdit                *string                                                                `json:"allowOwnAccountEdit,omitempty"`
+	AllowUserSignups                   *PatchApplicationConfigurationsJSONBodyAllowUserSignups                `json:"allowUserSignups,omitempty"`
+	AppName                            *string                                                                `json:"appName,omitempty"`
+	Appearance                         *string                                                                `json:"appearance,omitempty"`
+	AutoCreateClientSecret             *string                                                                `json:"autoCreateClientSecret,omitempty"`
+	CIMDURLAllowlist                   *string                                                                `json:"cimdUrlAllowlist,omitempty"`
+	DeviceLoginEnabled                 *string                                                                `json:"deviceLoginEnabled,omitempty"`
+	EmailLoginCodes                    *PatchApplicationConfigurationsJSONBodyEmailLoginCodes                 `json:"emailLoginCodes,omitempty"`
+	EmailLoginCodesForAdmins           *string                                                                `json:"emailLoginCodesForAdmins,omitempty"`
+	EmailVerification                  *PatchApplicationConfigurationsJSONBodyEmailVerification               `json:"emailVerification,omitempty"`
+	EmailsVerified                     *string                                                                `json:"emailsVerified,omitempty"`
+	EnabledFeatures                    *string                                                                `json:"enabledFeatures,omitempty"`
+	HomePageURL                        *string                                                                `json:"homePageUrl,omitempty"`
+	LDAPAdminGroupName                 *string                                                                `json:"ldapAdminGroupName,omitempty"`
+	LDAPAllowProfilePictureOverride    *string                                                                `json:"ldapAllowProfilePictureOverride,omitempty"`
+	LDAPAttributeGroupMember           *string                                                                `json:"ldapAttributeGroupMember,omitempty"`
+	LDAPAttributeGroupName             *string                                                                `json:"ldapAttributeGroupName,omitempty"`
+	LDAPAttributeGroupUniqueIdentifier *string                                                                `json:"ldapAttributeGroupUniqueIdentifier,omitempty"`
+	LDAPAttributeUserDisplayName       *string                                                                `json:"ldapAttributeUserDisplayName,omitempty"`
+	LDAPAttributeUserEmail             *string                                                                `json:"ldapAttributeUserEmail,omitempty"`
+	LDAPAttributeUserFirstName         *string                                                                `json:"ldapAttributeUserFirstName,omitempty"`
+	LDAPAttributeUserLanguage          *string                                                                `json:"ldapAttributeUserLanguage,omitempty"`
+	LDAPAttributeUserLastName          *string                                                                `json:"ldapAttributeUserLastName,omitempty"`
+	LDAPAttributeUserProfilePicture    *string                                                                `json:"ldapAttributeUserProfilePicture,omitempty"`
+	LDAPAttributeUserUniqueIdentifier  *string                                                                `json:"ldapAttributeUserUniqueIdentifier,omitempty"`
+	LDAPAttributeUserUsername          *string                                                                `json:"ldapAttributeUserUsername,omitempty"`
+	LDAPBase                           *string                                                                `json:"ldapBase,omitempty"`
+	LDAPBindDn                         *string                                                                `json:"ldapBindDn,omitempty"`
+	LDAPBindPassword                   *string                                                                `json:"ldapBindPassword,omitempty"`
+	LDAPEnabled                        *string                                                                `json:"ldapEnabled,omitempty"`
+	LDAPSkipCertVerify                 *string                                                                `json:"ldapSkipCertVerify,omitempty"`
+	LDAPSoftDeleteUsers                *string                                                                `json:"ldapSoftDeleteUsers,omitempty"`
+	LDAPURL                            *string                                                                `json:"ldapUrl,omitempty"`
+	LDAPUserGroupSearchFilter          *string                                                                `json:"ldapUserGroupSearchFilter,omitempty"`
+	LDAPUserSearchFilter               *string                                                                `json:"ldapUserSearchFilter,omitempty"`
+	RequireUserEmail                   *string                                                                `json:"requireUserEmail,omitempty"`
+	SessionDuration                    *string                                                                `json:"sessionDuration,omitempty"`
+	SignupDefaultCustomClaims          *string                                                                `json:"signupDefaultCustomClaims,omitempty"`
+	SignupDefaultUserGroupIDs          *string                                                                `json:"signupDefaultUserGroupIDs,omitempty"`
+	SMTPEnabled                        *string                                                                `json:"smtpEnabled,omitempty"`
+	SMTPFrom                           *string                                                                `json:"smtpFrom,omitempty"`
+	SMTPHost                           *string                                                                `json:"smtpHost,omitempty"`
+	SMTPPassword                       *string                                                                `json:"smtpPassword,omitempty"`
+	SMTPPort                           *string                                                                `json:"smtpPort,omitempty"`
+	SMTPSkipCertVerify                 *string                                                                `json:"smtpSkipCertVerify,omitempty"`
+	SMTPTLS                            *PatchApplicationConfigurationsJSONBodySMTPTLS                         `json:"smtpTls,omitempty"`
+	SMTPUser                           *string                                                                `json:"smtpUser,omitempty"`
+	WebauthnAllowSyncedPasskeys        *string                                                                `json:"webauthnAllowSyncedPasskeys,omitempty"`
+	WebauthnAttestation                *PatchApplicationConfigurationsJSONBodyWebauthnAttestation             `json:"webauthnAttestation,omitempty"`
+	WebauthnAuthenticatorAttachment    *PatchApplicationConfigurationsJSONBodyWebauthnAuthenticatorAttachment `json:"webauthnAuthenticatorAttachment,omitempty"`
+	WebauthnUserVerification           *PatchApplicationConfigurationsJSONBodyWebauthnUserVerification        `json:"webauthnUserVerification,omitempty"`
 }
 
 // PatchApplicationConfigurationsJSONBodyAllowUserSignups defines model for PatchApplicationConfigurationsJSONBody.AllowUserSignups.
 type PatchApplicationConfigurationsJSONBodyAllowUserSignups string
+
+// PatchApplicationConfigurationsJSONBodyEmailLoginCodes defines model for PatchApplicationConfigurationsJSONBody.EmailLoginCodes.
+type PatchApplicationConfigurationsJSONBodyEmailLoginCodes string
 
 // PatchApplicationConfigurationsJSONBodyEmailVerification defines model for PatchApplicationConfigurationsJSONBody.EmailVerification.
 type PatchApplicationConfigurationsJSONBodyEmailVerification string
@@ -2617,7 +2810,7 @@ type ListAllAuditLogsParams struct {
 	// FiltersUserID Only entries of this user, including the actions they took
 	FiltersUserID *string `form:"filters[userID],omitempty" json:"filters[userID],omitempty"`
 
-	// FiltersClientName Only entries of the OIDC clients with these names
+	// FiltersClientName Only entries of the clients with these names
 	FiltersClientName *[]string `form:"filters[clientName],omitempty" json:"filters[clientName],omitempty"`
 
 	// FiltersLocation Only entries from the internal or external network
@@ -2630,14 +2823,8 @@ type ListAllAuditLogsParamsSortColumn string
 // ListAllAuditLogsParamsSortDirection defines parameters for ListAllAuditLogs.
 type ListAllAuditLogsParamsSortDirection string
 
-// UpdateCustomClaimsForUserGroupJSONBody defines body for UpdateCustomClaimsForUserGroup for application/json ContentType.
-type UpdateCustomClaimsForUserGroupJSONBody = []CustomClaimCreateDto
-
-// UpdateCustomClaimsForUserJSONBody defines body for UpdateCustomClaimsForUser for application/json ContentType.
-type UpdateCustomClaimsForUserJSONBody = []CustomClaimCreateDto
-
-// ListOIDCClaimMappingPoliciesParams defines parameters for ListOIDCClaimMappingPolicies.
-type ListOIDCClaimMappingPoliciesParams struct {
+// ListClaimMappingPoliciesParams defines parameters for ListClaimMappingPolicies.
+type ListClaimMappingPoliciesParams struct {
 	// Search Search term to filter claim mapping policies by name
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
@@ -2648,31 +2835,31 @@ type ListOIDCClaimMappingPoliciesParams struct {
 	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
 
 	// SortColumn Column to sort by
-	SortColumn *ListOIDCClaimMappingPoliciesParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
+	SortColumn *ListClaimMappingPoliciesParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
 
 	// SortDirection Sort direction
-	SortDirection *ListOIDCClaimMappingPoliciesParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
+	SortDirection *ListClaimMappingPoliciesParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
 }
 
-// ListOIDCClaimMappingPoliciesParamsSortColumn defines parameters for ListOIDCClaimMappingPolicies.
-type ListOIDCClaimMappingPoliciesParamsSortColumn string
+// ListClaimMappingPoliciesParamsSortColumn defines parameters for ListClaimMappingPolicies.
+type ListClaimMappingPoliciesParamsSortColumn string
 
-// ListOIDCClaimMappingPoliciesParamsSortDirection defines parameters for ListOIDCClaimMappingPolicies.
-type ListOIDCClaimMappingPoliciesParamsSortDirection string
+// ListClaimMappingPoliciesParamsSortDirection defines parameters for ListClaimMappingPolicies.
+type ListClaimMappingPoliciesParamsSortDirection string
 
-// PatchOIDCClaimMappingPolicyJSONBody defines body for PatchOIDCClaimMappingPolicy for application/json ContentType.
-type PatchOIDCClaimMappingPolicyJSONBody struct {
-	ClaimCount    *int                                          `json:"claimCount,omitempty"`
-	ClaimMappings nullable.Nullable[[]OIDCClaimMappingInputDto] `json:"claimMappings,omitempty"`
-	ClientCount   *int64                                        `json:"clientCount,omitempty"`
-	CreatedAt     *time.Time                                    `json:"createdAt,omitempty"`
-	ID            *string                                       `json:"id,omitempty"`
-	IsDefault     *bool                                         `json:"isDefault,omitempty"`
-	Name          *string                                       `json:"name,omitempty"`
+// PatchClaimMappingPolicyJSONBody defines body for PatchClaimMappingPolicy for application/json ContentType.
+type PatchClaimMappingPolicyJSONBody struct {
+	ClaimCount    *int                                      `json:"claimCount,omitempty"`
+	ClaimMappings nullable.Nullable[[]ClaimMappingInputDto] `json:"claimMappings,omitempty"`
+	ClientCount   *int64                                    `json:"clientCount,omitempty"`
+	CreatedAt     *time.Time                                `json:"createdAt,omitempty"`
+	ID            *string                                   `json:"id,omitempty"`
+	IsDefault     *bool                                     `json:"isDefault,omitempty"`
+	Name          *string                                   `json:"name,omitempty"`
 }
 
-// ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams defines parameters for ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy.
-type ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams struct {
+// ListClientsThatCanStillBeAssignedToClaimMappingPolicyParams defines parameters for ListClientsThatCanStillBeAssignedToClaimMappingPolicy.
+type ListClientsThatCanStillBeAssignedToClaimMappingPolicyParams struct {
 	// Search Search term to filter clients by name
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
@@ -2683,10 +2870,10 @@ type ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams struct {
 	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
 
 	// SortColumn Column to sort by
-	SortColumn *ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
+	SortColumn *ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
 
 	// SortDirection Sort direction
-	SortDirection *ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
+	SortDirection *ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
 
 	// FiltersClientType Only items whose clientType is one of these values
 	FiltersClientType *[]string `form:"filters[clientType],omitempty" json:"filters[clientType],omitempty"`
@@ -2713,14 +2900,14 @@ type ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams struct {
 	FiltersSkipConsent *[]bool `form:"filters[skipConsent],omitempty" json:"filters[skipConsent],omitempty"`
 }
 
-// ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn defines parameters for ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy.
-type ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn string
+// ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn defines parameters for ListClientsThatCanStillBeAssignedToClaimMappingPolicy.
+type ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortColumn string
 
-// ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection defines parameters for ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy.
-type ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection string
+// ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection defines parameters for ListClientsThatCanStillBeAssignedToClaimMappingPolicy.
+type ListClientsThatCanStillBeAssignedToClaimMappingPolicyParamsSortDirection string
 
-// ListOIDCClientsUsingClaimMappingPolicyParams defines parameters for ListOIDCClientsUsingClaimMappingPolicy.
-type ListOIDCClientsUsingClaimMappingPolicyParams struct {
+// ListClientsUsingClaimMappingPolicyParams defines parameters for ListClientsUsingClaimMappingPolicy.
+type ListClientsUsingClaimMappingPolicyParams struct {
 	// Search Search term to filter clients by name
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
@@ -2731,10 +2918,10 @@ type ListOIDCClientsUsingClaimMappingPolicyParams struct {
 	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
 
 	// SortColumn Column to sort by
-	SortColumn *ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
+	SortColumn *ListClientsUsingClaimMappingPolicyParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
 
 	// SortDirection Sort direction
-	SortDirection *ListOIDCClientsUsingClaimMappingPolicyParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
+	SortDirection *ListClientsUsingClaimMappingPolicyParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
 
 	// FiltersClientType Only items whose clientType is one of these values
 	FiltersClientType *[]string `form:"filters[clientType],omitempty" json:"filters[clientType],omitempty"`
@@ -2761,14 +2948,14 @@ type ListOIDCClientsUsingClaimMappingPolicyParams struct {
 	FiltersSkipConsent *[]bool `form:"filters[skipConsent],omitempty" json:"filters[skipConsent],omitempty"`
 }
 
-// ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn defines parameters for ListOIDCClientsUsingClaimMappingPolicy.
-type ListOIDCClientsUsingClaimMappingPolicyParamsSortColumn string
+// ListClientsUsingClaimMappingPolicyParamsSortColumn defines parameters for ListClientsUsingClaimMappingPolicy.
+type ListClientsUsingClaimMappingPolicyParamsSortColumn string
 
-// ListOIDCClientsUsingClaimMappingPolicyParamsSortDirection defines parameters for ListOIDCClientsUsingClaimMappingPolicy.
-type ListOIDCClientsUsingClaimMappingPolicyParamsSortDirection string
+// ListClientsUsingClaimMappingPolicyParamsSortDirection defines parameters for ListClientsUsingClaimMappingPolicy.
+type ListClientsUsingClaimMappingPolicyParamsSortDirection string
 
-// ListOIDCClientsParams defines parameters for ListOIDCClients.
-type ListOIDCClientsParams struct {
+// ListClientsParams defines parameters for ListClients.
+type ListClientsParams struct {
 	// Search Search term to filter clients by name
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
@@ -2779,10 +2966,10 @@ type ListOIDCClientsParams struct {
 	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
 
 	// SortColumn Column to sort by
-	SortColumn *ListOIDCClientsParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
+	SortColumn *ListClientsParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
 
 	// SortDirection Sort direction
-	SortDirection *ListOIDCClientsParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
+	SortDirection *ListClientsParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
 
 	// FiltersClientType Only items whose clientType is one of these values
 	FiltersClientType *[]string `form:"filters[clientType],omitempty" json:"filters[clientType],omitempty"`
@@ -2809,37 +2996,41 @@ type ListOIDCClientsParams struct {
 	FiltersSkipConsent *[]bool `form:"filters[skipConsent],omitempty" json:"filters[skipConsent],omitempty"`
 }
 
-// ListOIDCClientsParamsSortColumn defines parameters for ListOIDCClients.
-type ListOIDCClientsParamsSortColumn string
+// ListClientsParamsSortColumn defines parameters for ListClients.
+type ListClientsParamsSortColumn string
 
-// ListOIDCClientsParamsSortDirection defines parameters for ListOIDCClients.
-type ListOIDCClientsParamsSortDirection string
+// ListClientsParamsSortDirection defines parameters for ListClients.
+type ListClientsParamsSortDirection string
 
-// PatchOIDCClientJSONBody defines body for PatchOIDCClient for application/json ContentType.
-type PatchOIDCClientJSONBody struct {
-	AccessTokenDurationMinutes          *int64                         `json:"accessTokenDurationMinutes,omitempty"`
-	BackchannelLogoutURL                *string                        `json:"backchannelLogoutURL,omitempty"`
-	CallbackURLs                        nullable.Nullable[[]string]    `json:"callbackURLs,omitempty"`
-	ClaimMappingPolicyID                *string                        `json:"claimMappingPolicyId,omitempty"`
-	Credentials                         *OIDCClientCredentialsInputDto `json:"credentials,omitempty"`
-	DarkLogoURL                         nullable.Nullable[string]      `json:"darkLogoUrl,omitempty"`
-	DeviceCodeEnabled                   nullable.Nullable[bool]        `json:"deviceCodeEnabled,omitempty"`
-	Disabled                            *bool                          `json:"disabled,omitempty"`
-	HasDarkLogo                         *bool                          `json:"hasDarkLogo,omitempty"`
-	HasLogo                             *bool                          `json:"hasLogo,omitempty"`
-	IsGroupRestricted                   *bool                          `json:"isGroupRestricted,omitempty"`
-	IsPublic                            *bool                          `json:"isPublic,omitempty"`
-	LaunchURL                           nullable.Nullable[string]      `json:"launchURL,omitempty"`
-	LogoURL                             nullable.Nullable[string]      `json:"logoUrl,omitempty"`
-	LogoutCallbackURLs                  nullable.Nullable[[]string]    `json:"logoutCallbackURLs,omitempty"`
-	Name                                *string                        `json:"name,omitempty"`
-	Notes                               *string                        `json:"notes,omitempty"`
-	PKCEEnabled                         *bool                          `json:"pkceEnabled,omitempty"`
-	RefreshTokenDurationMinutes         *int64                         `json:"refreshTokenDurationMinutes,omitempty"`
-	RequiresPushedAuthorizationRequests *bool                          `json:"requiresPushedAuthorizationRequests,omitempty"`
-	RequiresReauthentication            *bool                          `json:"requiresReauthentication,omitempty"`
-	SkipConsent                         *bool                          `json:"skipConsent,omitempty"`
+// PatchClientJSONBody defines body for PatchClient for application/json ContentType.
+type PatchClientJSONBody struct {
+	AccessTokenDurationMinutes          *int64                              `json:"accessTokenDurationMinutes,omitempty"`
+	BackchannelLogoutURL                *string                             `json:"backchannelLogoutURL,omitempty"`
+	CallbackURLs                        nullable.Nullable[[]string]         `json:"callbackURLs,omitempty"`
+	ClaimMappingPolicyID                *string                             `json:"claimMappingPolicyId,omitempty"`
+	Credentials                         *ClientCredentialsInputDto          `json:"credentials,omitempty"`
+	DarkLogoURL                         nullable.Nullable[string]           `json:"darkLogoUrl,omitempty"`
+	DeviceCodeEnabled                   nullable.Nullable[bool]             `json:"deviceCodeEnabled,omitempty"`
+	Disabled                            *bool                               `json:"disabled,omitempty"`
+	HasDarkLogo                         *bool                               `json:"hasDarkLogo,omitempty"`
+	HasLogo                             *bool                               `json:"hasLogo,omitempty"`
+	IsGroupRestricted                   *bool                               `json:"isGroupRestricted,omitempty"`
+	IsPublic                            *bool                               `json:"isPublic,omitempty"`
+	LaunchURL                           nullable.Nullable[string]           `json:"launchURL,omitempty"`
+	LogoURL                             nullable.Nullable[string]           `json:"logoUrl,omitempty"`
+	LogoutCallbackURLs                  nullable.Nullable[[]string]         `json:"logoutCallbackURLs,omitempty"`
+	Name                                *string                             `json:"name,omitempty"`
+	Notes                               *string                             `json:"notes,omitempty"`
+	PKCEEnabled                         *bool                               `json:"pkceEnabled,omitempty"`
+	RefreshTokenDurationMinutes         *int64                              `json:"refreshTokenDurationMinutes,omitempty"`
+	RequiresPushedAuthorizationRequests *bool                               `json:"requiresPushedAuthorizationRequests,omitempty"`
+	RequiresReauthentication            *bool                               `json:"requiresReauthentication,omitempty"`
+	SkipConsent                         *bool                               `json:"skipConsent,omitempty"`
+	TokenSigningAlg                     *PatchClientJSONBodyTokenSigningAlg `json:"tokenSigningAlg,omitempty"`
 }
+
+// PatchClientJSONBodyTokenSigningAlg defines model for PatchClientJSONBody.TokenSigningAlg.
+type PatchClientJSONBodyTokenSigningAlg string
 
 // DeleteClientLogoParams defines parameters for DeleteClientLogo.
 type DeleteClientLogoParams struct {
@@ -2859,14 +3050,20 @@ type UpdateClientLogoParams struct {
 	Light *bool `form:"light,omitempty" json:"light,omitempty"`
 }
 
-// PreviewOIDCClientDataForUserParams defines parameters for PreviewOIDCClientDataForUser.
-type PreviewOIDCClientDataForUserParams struct {
+// PreviewClientDataForUserParams defines parameters for PreviewClientDataForUser.
+type PreviewClientDataForUserParams struct {
 	// Scopes Scopes to include in the preview (space-separated)
 	Scopes *string `form:"scopes,omitempty" json:"scopes,omitempty"`
 }
 
-// ListCustomOIDCScopesParams defines parameters for ListCustomOIDCScopes.
-type ListCustomOIDCScopesParams struct {
+// UpdateCustomClaimsForUserGroupJSONBody defines body for UpdateCustomClaimsForUserGroup for application/json ContentType.
+type UpdateCustomClaimsForUserGroupJSONBody = []CustomClaimCreateDto
+
+// UpdateCustomClaimsForUserJSONBody defines body for UpdateCustomClaimsForUser for application/json ContentType.
+type UpdateCustomClaimsForUserJSONBody = []CustomClaimCreateDto
+
+// ListCustomScopesParams defines parameters for ListCustomScopes.
+type ListCustomScopesParams struct {
 	// Search Search term to filter scopes by key or name
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
@@ -2877,20 +3074,20 @@ type ListCustomOIDCScopesParams struct {
 	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
 
 	// SortColumn Column to sort by
-	SortColumn *ListCustomOIDCScopesParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
+	SortColumn *ListCustomScopesParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
 
 	// SortDirection Sort direction
-	SortDirection *ListCustomOIDCScopesParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
+	SortDirection *ListCustomScopesParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
 }
 
-// ListCustomOIDCScopesParamsSortColumn defines parameters for ListCustomOIDCScopes.
-type ListCustomOIDCScopesParamsSortColumn string
+// ListCustomScopesParamsSortColumn defines parameters for ListCustomScopes.
+type ListCustomScopesParamsSortColumn string
 
-// ListCustomOIDCScopesParamsSortDirection defines parameters for ListCustomOIDCScopes.
-type ListCustomOIDCScopesParamsSortDirection string
+// ListCustomScopesParamsSortDirection defines parameters for ListCustomScopes.
+type ListCustomScopesParamsSortDirection string
 
-// PatchCustomOIDCScopeJSONBody defines body for PatchCustomOIDCScope for application/json ContentType.
-type PatchCustomOIDCScopeJSONBody struct {
+// PatchCustomScopeJSONBody defines body for PatchCustomScope for application/json ContentType.
+type PatchCustomScopeJSONBody struct {
 	CreatedAt   *time.Time                  `json:"createdAt,omitempty"`
 	Description *string                     `json:"description,omitempty"`
 	Icon        *string                     `json:"icon,omitempty"`
@@ -2906,38 +3103,11 @@ type SearchLogoPresetsParams struct {
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 }
 
-// ListAuthorizedClientsForUserParams defines parameters for ListAuthorizedClientsForUser.
-type ListAuthorizedClientsForUserParams struct {
-	// Search Search term to filter clients by name
-	Search *string `form:"search,omitempty" json:"search,omitempty"`
-
-	// PaginationPage Page number for pagination
-	PaginationPage *int `form:"pagination[page],omitempty" json:"pagination[page],omitempty"`
-
-	// PaginationLimit Number of items per page
-	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
-
-	// SortColumn Column to sort by
-	SortColumn *ListAuthorizedClientsForUserParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
-
-	// SortDirection Sort direction
-	SortDirection *ListAuthorizedClientsForUserParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
-
-	// FiltersHasLaunchURL Filter clients by whether a launch URL is configured
-	FiltersHasLaunchURL *bool `form:"filters[hasLaunchURL],omitempty" json:"filters[hasLaunchURL],omitempty"`
-}
-
-// ListAuthorizedClientsForUserParamsSortColumn defines parameters for ListAuthorizedClientsForUser.
-type ListAuthorizedClientsForUserParamsSortColumn string
-
-// ListAuthorizedClientsForUserParamsSortDirection defines parameters for ListAuthorizedClientsForUser.
-type ListAuthorizedClientsForUserParamsSortDirection string
-
 // PatchSCIMServiceProviderJSONBody defines body for PatchSCIMServiceProvider for application/json ContentType.
 type PatchSCIMServiceProviderJSONBody struct {
+	ClientID       *string                   `json:"clientId,omitempty"`
 	Disabled       *bool                     `json:"disabled,omitempty"`
 	Endpoint       *string                   `json:"endpoint,omitempty"`
-	OIDCClientID   *string                   `json:"oidcClientId,omitempty"`
 	SkipCertVerify *bool                     `json:"skipCertVerify,omitempty"`
 	Token          nullable.Nullable[string] `json:"token,omitempty"`
 }
@@ -3042,6 +3212,33 @@ type PatchUserJSONBody struct {
 	Username      *string                     `json:"username,omitempty"`
 }
 
+// ListAuthorizedClientsForUserParams defines parameters for ListAuthorizedClientsForUser.
+type ListAuthorizedClientsForUserParams struct {
+	// Search Search term to filter clients by name
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// PaginationPage Page number for pagination
+	PaginationPage *int `form:"pagination[page],omitempty" json:"pagination[page],omitempty"`
+
+	// PaginationLimit Number of items per page
+	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
+
+	// SortColumn Column to sort by
+	SortColumn *ListAuthorizedClientsForUserParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
+
+	// SortDirection Sort direction
+	SortDirection *ListAuthorizedClientsForUserParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
+
+	// FiltersHasLaunchURL Filter clients by whether a launch URL is configured
+	FiltersHasLaunchURL *bool `form:"filters[hasLaunchURL],omitempty" json:"filters[hasLaunchURL],omitempty"`
+}
+
+// ListAuthorizedClientsForUserParamsSortColumn defines parameters for ListAuthorizedClientsForUser.
+type ListAuthorizedClientsForUserParamsSortColumn string
+
+// ListAuthorizedClientsForUserParamsSortDirection defines parameters for ListAuthorizedClientsForUser.
+type ListAuthorizedClientsForUserParamsSortDirection string
+
 // UpdateUserProfilePictureMultipartBody defines body for UpdateUserProfilePicture for multipart/form-data ContentType.
 type UpdateUserProfilePictureMultipartBody struct {
 	// File Profile picture image file (PNG, JPG, or JPEG)
@@ -3139,16 +3336,37 @@ type ListAuditLogsParamsSortColumn string
 // ListAuditLogsParamsSortDirection defines parameters for ListAuditLogs.
 type ListAuditLogsParamsSortDirection string
 
+// GetClientLogoParams defines parameters for GetClientLogo.
+type GetClientLogoParams struct {
+	// Light Light mode logo (true) or dark mode logo (false)
+	Light *bool `form:"light,omitempty" json:"light,omitempty"`
+}
+
 // ExchangeDeviceLoginRequestParams defines parameters for ExchangeDeviceLoginRequest.
 type ExchangeDeviceLoginRequestParams struct {
 	// Remember Set to false for a session that ends when the browser closes or after 20 minutes without activity
 	Remember *bool `form:"remember,omitempty" json:"remember,omitempty"`
 }
 
-// GetClientLogoParams defines parameters for GetClientLogo.
-type GetClientLogoParams struct {
-	// Light Light mode logo (true) or dark mode logo (false)
-	Light *bool `form:"light,omitempty" json:"light,omitempty"`
+// ExchangeOneTimeAccessTokenParams defines parameters for ExchangeOneTimeAccessToken.
+type ExchangeOneTimeAccessTokenParams struct {
+	// Remember Set to false for a session that ends when the browser closes or after 20 minutes without activity
+	Remember *bool `form:"remember,omitempty" json:"remember,omitempty"`
+}
+
+// PatchCurrentUserJSONBody defines body for PatchCurrentUser for application/json ContentType.
+type PatchCurrentUserJSONBody struct {
+	Disabled      *bool                       `json:"disabled,omitempty"`
+	DisplayName   *string                     `json:"displayName,omitempty"`
+	Email         nullable.Nullable[string]   `json:"email,omitempty"`
+	EmailVerified *bool                       `json:"emailVerified,omitempty"`
+	FirstName     *string                     `json:"firstName,omitempty"`
+	ID            *string                     `json:"id,omitempty"`
+	IsAdmin       *bool                       `json:"isAdmin,omitempty"`
+	LastName      *string                     `json:"lastName,omitempty"`
+	Locale        nullable.Nullable[string]   `json:"locale,omitempty"`
+	UserGroupIDs  nullable.Nullable[[]string] `json:"userGroupIds,omitempty"`
+	Username      *string                     `json:"username,omitempty"`
 }
 
 // ListAuthorizedClientsForCurrentUserParams defines parameters for ListAuthorizedClientsForCurrentUser.
@@ -3178,8 +3396,8 @@ type ListAuthorizedClientsForCurrentUserParamsSortColumn string
 // ListAuthorizedClientsForCurrentUserParamsSortDirection defines parameters for ListAuthorizedClientsForCurrentUser.
 type ListAuthorizedClientsForCurrentUserParamsSortDirection string
 
-// ListAccessibleOIDCClientsForCurrentUserParams defines parameters for ListAccessibleOIDCClientsForCurrentUser.
-type ListAccessibleOIDCClientsForCurrentUserParams struct {
+// ListAccessibleClientsForCurrentUserParams defines parameters for ListAccessibleClientsForCurrentUser.
+type ListAccessibleClientsForCurrentUserParams struct {
 	// Search Search term to filter clients by name
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
@@ -3190,10 +3408,10 @@ type ListAccessibleOIDCClientsForCurrentUserParams struct {
 	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
 
 	// SortColumn Column to sort by
-	SortColumn *ListAccessibleOIDCClientsForCurrentUserParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
+	SortColumn *ListAccessibleClientsForCurrentUserParamsSortColumn `form:"sort[column],omitempty" json:"sort[column],omitempty"`
 
 	// SortDirection Sort direction
-	SortDirection *ListAccessibleOIDCClientsForCurrentUserParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
+	SortDirection *ListAccessibleClientsForCurrentUserParamsSortDirection `form:"sort[direction],omitempty" json:"sort[direction],omitempty"`
 
 	// FiltersClientType Only items whose clientType is one of these values
 	FiltersClientType *[]string `form:"filters[clientType],omitempty" json:"filters[clientType],omitempty"`
@@ -3223,37 +3441,16 @@ type ListAccessibleOIDCClientsForCurrentUserParams struct {
 	FiltersHasLaunchURL *bool `form:"filters[hasLaunchURL],omitempty" json:"filters[hasLaunchURL],omitempty"`
 }
 
-// ListAccessibleOIDCClientsForCurrentUserParamsSortColumn defines parameters for ListAccessibleOIDCClientsForCurrentUser.
-type ListAccessibleOIDCClientsForCurrentUserParamsSortColumn string
+// ListAccessibleClientsForCurrentUserParamsSortColumn defines parameters for ListAccessibleClientsForCurrentUser.
+type ListAccessibleClientsForCurrentUserParamsSortColumn string
 
-// ListAccessibleOIDCClientsForCurrentUserParamsSortDirection defines parameters for ListAccessibleOIDCClientsForCurrentUser.
-type ListAccessibleOIDCClientsForCurrentUserParamsSortDirection string
-
-// ExchangeOneTimeAccessTokenParams defines parameters for ExchangeOneTimeAccessToken.
-type ExchangeOneTimeAccessTokenParams struct {
-	// Remember Set to false for a session that ends when the browser closes or after 20 minutes without activity
-	Remember *bool `form:"remember,omitempty" json:"remember,omitempty"`
-}
-
-// PatchCurrentUserJSONBody defines body for PatchCurrentUser for application/json ContentType.
-type PatchCurrentUserJSONBody struct {
-	Disabled      *bool                       `json:"disabled,omitempty"`
-	DisplayName   *string                     `json:"displayName,omitempty"`
-	Email         nullable.Nullable[string]   `json:"email,omitempty"`
-	EmailVerified *bool                       `json:"emailVerified,omitempty"`
-	FirstName     *string                     `json:"firstName,omitempty"`
-	ID            *string                     `json:"id,omitempty"`
-	IsAdmin       *bool                       `json:"isAdmin,omitempty"`
-	LastName      *string                     `json:"lastName,omitempty"`
-	Locale        nullable.Nullable[string]   `json:"locale,omitempty"`
-	UserGroupIDs  nullable.Nullable[[]string] `json:"userGroupIds,omitempty"`
-	Username      *string                     `json:"username,omitempty"`
-}
+// ListAccessibleClientsForCurrentUserParamsSortDirection defines parameters for ListAccessibleClientsForCurrentUser.
+type ListAccessibleClientsForCurrentUserParamsSortDirection string
 
 // PatchCurrentUserPreferencesJSONBody defines body for PatchCurrentUserPreferences for application/json ContentType.
 type PatchCurrentUserPreferencesJSONBody struct {
 	APIKeyExpiryEmails  *bool                                                   `json:"apiKeyExpiryEmails,omitempty"`
-	EmailLoginCodes     *bool                                                   `json:"emailLoginCodes,omitempty"`
+	EmailLoginCodes     nullable.Nullable[bool]                                 `json:"emailLoginCodes,omitempty"`
 	PinnedApps          *[]string                                               `json:"pinnedApps,omitempty"`
 	SignInNotifications *PatchCurrentUserPreferencesJSONBodySignInNotifications `json:"signInNotifications,omitempty"`
 }
@@ -3309,50 +3506,50 @@ type PatchApplicationConfigurationsJSONRequestBody PatchApplicationConfiguration
 // UpdateApplicationConfigurationsJSONRequestBody defines body for UpdateApplicationConfigurations for application/json ContentType.
 type UpdateApplicationConfigurationsJSONRequestBody = AppConfigUpdateDto
 
+// CreateClaimMappingPolicyJSONRequestBody defines body for CreateClaimMappingPolicy for application/json ContentType.
+type CreateClaimMappingPolicyJSONRequestBody = ClaimMappingPolicyInputDto
+
+// PreviewClaimMappingsJSONRequestBody defines body for PreviewClaimMappings for application/json ContentType.
+type PreviewClaimMappingsJSONRequestBody = ClaimMappingsPreviewInput
+
+// PatchClaimMappingPolicyJSONRequestBody defines body for PatchClaimMappingPolicy for application/json ContentType.
+type PatchClaimMappingPolicyJSONRequestBody PatchClaimMappingPolicyJSONBody
+
+// UpdateClaimMappingPolicyJSONRequestBody defines body for UpdateClaimMappingPolicy for application/json ContentType.
+type UpdateClaimMappingPolicyJSONRequestBody = ClaimMappingPolicyInputDto
+
+// CreateClientJSONRequestBody defines body for CreateClient for application/json ContentType.
+type CreateClientJSONRequestBody = ClientCreateDto
+
+// PatchClientJSONRequestBody defines body for PatchClient for application/json ContentType.
+type PatchClientJSONRequestBody PatchClientJSONBody
+
+// UpdateClientJSONRequestBody defines body for UpdateClient for application/json ContentType.
+type UpdateClientJSONRequestBody = ClientUpdateDto
+
+// UpdateAllowedUserGroupsJSONRequestBody defines body for UpdateAllowedUserGroups for application/json ContentType.
+type UpdateAllowedUserGroupsJSONRequestBody = ClientUpdateAllowedUserGroupsDto
+
+// UpdateClientLogoMultipartRequestBody defines body for UpdateClientLogo for multipart/form-data ContentType.
+type UpdateClientLogoMultipartRequestBody UpdateClientLogoMultipartBody
+
+// CreateClientSecretJSONRequestBody defines body for CreateClientSecret for application/json ContentType.
+type CreateClientSecretJSONRequestBody = ClientSecretCreateDto
+
 // UpdateCustomClaimsForUserGroupJSONRequestBody defines body for UpdateCustomClaimsForUserGroup for application/json ContentType.
 type UpdateCustomClaimsForUserGroupJSONRequestBody = UpdateCustomClaimsForUserGroupJSONBody
 
 // UpdateCustomClaimsForUserJSONRequestBody defines body for UpdateCustomClaimsForUser for application/json ContentType.
 type UpdateCustomClaimsForUserJSONRequestBody = UpdateCustomClaimsForUserJSONBody
 
-// CreateOIDCClaimMappingPolicyJSONRequestBody defines body for CreateOIDCClaimMappingPolicy for application/json ContentType.
-type CreateOIDCClaimMappingPolicyJSONRequestBody = OIDCClaimMappingPolicyInputDto
+// CreateCustomScopeJSONRequestBody defines body for CreateCustomScope for application/json ContentType.
+type CreateCustomScopeJSONRequestBody = CustomScopeInputDto
 
-// PreviewClaimMappingsJSONRequestBody defines body for PreviewClaimMappings for application/json ContentType.
-type PreviewClaimMappingsJSONRequestBody = ClaimMappingsPreviewInput
+// PatchCustomScopeJSONRequestBody defines body for PatchCustomScope for application/json ContentType.
+type PatchCustomScopeJSONRequestBody PatchCustomScopeJSONBody
 
-// PatchOIDCClaimMappingPolicyJSONRequestBody defines body for PatchOIDCClaimMappingPolicy for application/json ContentType.
-type PatchOIDCClaimMappingPolicyJSONRequestBody PatchOIDCClaimMappingPolicyJSONBody
-
-// UpdateOIDCClaimMappingPolicyJSONRequestBody defines body for UpdateOIDCClaimMappingPolicy for application/json ContentType.
-type UpdateOIDCClaimMappingPolicyJSONRequestBody = OIDCClaimMappingPolicyInputDto
-
-// CreateOIDCClientJSONRequestBody defines body for CreateOIDCClient for application/json ContentType.
-type CreateOIDCClientJSONRequestBody = OIDCClientCreateDto
-
-// PatchOIDCClientJSONRequestBody defines body for PatchOIDCClient for application/json ContentType.
-type PatchOIDCClientJSONRequestBody PatchOIDCClientJSONBody
-
-// UpdateOIDCClientJSONRequestBody defines body for UpdateOIDCClient for application/json ContentType.
-type UpdateOIDCClientJSONRequestBody = OIDCClientUpdateDto
-
-// UpdateAllowedUserGroupsJSONRequestBody defines body for UpdateAllowedUserGroups for application/json ContentType.
-type UpdateAllowedUserGroupsJSONRequestBody = OIDCUpdateAllowedUserGroupsDto
-
-// UpdateClientLogoMultipartRequestBody defines body for UpdateClientLogo for multipart/form-data ContentType.
-type UpdateClientLogoMultipartRequestBody UpdateClientLogoMultipartBody
-
-// CreateClientSecretJSONRequestBody defines body for CreateClientSecret for application/json ContentType.
-type CreateClientSecretJSONRequestBody = OIDCClientSecretCreateDto
-
-// CreateCustomOIDCScopeJSONRequestBody defines body for CreateCustomOIDCScope for application/json ContentType.
-type CreateCustomOIDCScopeJSONRequestBody = CustomScopeInputDto
-
-// PatchCustomOIDCScopeJSONRequestBody defines body for PatchCustomOIDCScope for application/json ContentType.
-type PatchCustomOIDCScopeJSONRequestBody PatchCustomOIDCScopeJSONBody
-
-// UpdateCustomOIDCScopeJSONRequestBody defines body for UpdateCustomOIDCScope for application/json ContentType.
-type UpdateCustomOIDCScopeJSONRequestBody = CustomScopeInputDto
+// UpdateCustomScopeJSONRequestBody defines body for UpdateCustomScope for application/json ContentType.
+type UpdateCustomScopeJSONRequestBody = CustomScopeInputDto
 
 // CreateSCIMServiceProviderJSONRequestBody defines body for CreateSCIMServiceProvider for application/json ContentType.
 type CreateSCIMServiceProviderJSONRequestBody = SCIMServiceProviderCreateDTO
@@ -3375,8 +3572,8 @@ type PatchUserGroupJSONRequestBody PatchUserGroupJSONBody
 // UpdateUserGroupJSONRequestBody defines body for UpdateUserGroup for application/json ContentType.
 type UpdateUserGroupJSONRequestBody = UserGroupCreateDto
 
-// UpdateAllowedOIDCClientsJSONRequestBody defines body for UpdateAllowedOIDCClients for application/json ContentType.
-type UpdateAllowedOIDCClientsJSONRequestBody = UserGroupUpdateAllowedOIDCClientsDto
+// UpdateAllowedClientsJSONRequestBody defines body for UpdateAllowedClients for application/json ContentType.
+type UpdateAllowedClientsJSONRequestBody = UserGroupUpdateAllowedClientsDto
 
 // UpdateUsersInGroupJSONRequestBody defines body for UpdateUsersInGroup for application/json ContentType.
 type UpdateUsersInGroupJSONRequestBody = UserGroupUpdateUsersDto
@@ -3557,21 +3754,21 @@ type ClientInterface interface {
 
 	// ListAPIsClientMayAccess List APIs a client may access
 	//
-	// Get every API the OIDC client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
+	// Get every API the client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 	//
 	// Corresponds with GET /api/admin/api-access/{clientId}/apis (the `ListAPIsClientMayAccess` operationId).
-	ListAPIsClientMayAccess(ctx context.Context, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ListAPIsClientMayAccess(ctx context.Context, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAPIsClientCanStillBeGrantedAccessTo List APIs a client can still be granted access to
 	//
-	// Get a paginated list of APIs the OIDC client cannot already reach.
+	// Get a paginated list of APIs the client cannot already reach.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 	//
 	// Corresponds with GET /api/admin/api-access/{clientId}/assignable-apis (the `ListAPIsClientCanStillBeGrantedAccessTo` operationId).
-	ListAPIsClientCanStillBeGrantedAccessTo(ctx context.Context, clientID OIDCClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ListAPIsClientCanStillBeGrantedAccessTo(ctx context.Context, clientID ClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAPIs List APIs
 	//
@@ -3668,7 +3865,7 @@ type ClientInterface interface {
 
 	// ListClientsThatCanStillBeGrantedAccessToAPI List clients that can still be granted access to an API
 	//
-	// Get a paginated list of OIDC clients that have no grant on the API yet.
+	// Get a paginated list of clients that have no grant on the API yet.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 	//
@@ -3699,7 +3896,7 @@ type ClientInterface interface {
 
 	// ListClientsWithAccessToAPI List clients with access to an API
 	//
-	// Get a paginated list of OIDC clients that may reach the API, with their permissions split into user-delegated and client (machine-to-machine) access.
+	// Get a paginated list of clients that may reach the API, with their permissions split into user-delegated and client (machine-to-machine) access.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 	//
@@ -3708,34 +3905,34 @@ type ClientInterface interface {
 
 	// RevokeClientAccessToAPI Revoke a client's access to an API
 	//
-	// Remove every permission of this API a single OIDC client was allowed to request.
+	// Remove every permission of this API a single client was allowed to request.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
 	// Corresponds with DELETE /api/admin/apis/{id}/clients/{clientId} (the `RevokeClientAccessToAPI` operationId).
-	RevokeClientAccessToAPI(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RevokeClientAccessToAPI(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateClientAccessToAPIWithBody Update a client's access to an API
 	//
-	// Replace the permissions of this API a single OIDC client may request, leaving its grants on other APIs untouched.
+	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/admin/apis/{id}/clients/{clientId} (the `UpdateClientAccessToAPI` operationId).
-	UpdateClientAccessToAPIWithBody(ctx context.Context, id string, clientID OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateClientAccessToAPIWithBody(ctx context.Context, id string, clientID ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateClientAccessToAPI Update a client's access to an API
 	//
-	// Replace the permissions of this API a single OIDC client may request, leaving its grants on other APIs untouched.
+	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/admin/apis/{id}/clients/{clientId} (the `UpdateClientAccessToAPI` operationId).
-	UpdateClientAccessToAPI(ctx context.Context, id string, clientID OIDCClientID, body UpdateClientAccessToAPIJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateClientAccessToAPI(ctx context.Context, id string, clientID ClientID, body UpdateClientAccessToAPIJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateAPIPermissionsWithBody Update API permissions
 	//
@@ -3968,6 +4165,359 @@ type ClientInterface interface {
 	// Corresponds with GET /api/admin/audit-logs/filters/users (the `ListUsersWithIDs` operationId).
 	ListUsersWithIDs(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListClaimMappingPolicies List claim mapping policies
+	//
+	// Get a paginated list of claim mapping policies with optional search and sorting.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Corresponds with GET /api/admin/claim-mapping-policies (the `ListClaimMappingPolicies` operationId).
+	ListClaimMappingPolicies(ctx context.Context, params *ListClaimMappingPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateClaimMappingPolicyWithBody Create claim mapping policy
+	//
+	// Create a new claim mapping policy.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies (the `CreateClaimMappingPolicy` operationId).
+	CreateClaimMappingPolicyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateClaimMappingPolicy Create claim mapping policy
+	//
+	// Create a new claim mapping policy.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies (the `CreateClaimMappingPolicy` operationId).
+	CreateClaimMappingPolicy(ctx context.Context, body CreateClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewClaimMappingsWithBody Preview claim mappings
+	//
+	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
+	PreviewClaimMappingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewClaimMappings Preview claim mappings
+	//
+	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
+	PreviewClaimMappings(ctx context.Context, body PreviewClaimMappingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteClaimMappingPolicy Delete a claim mapping policy
+	//
+	// Delete a claim mapping policy by ID.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Corresponds with DELETE /api/admin/claim-mapping-policies/{id} (the `DeleteClaimMappingPolicy` operationId).
+	DeleteClaimMappingPolicy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetClaimMappingPolicy Get a claim mapping policy
+	//
+	// Retrieve an existing claim mapping policy.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Corresponds with GET /api/admin/claim-mapping-policies/{id} (the `GetClaimMappingPolicy` operationId).
+	GetClaimMappingPolicy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchClaimMappingPolicyWithBody Update a claim mapping policy
+	//
+	// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/admin/claim-mapping-policies/{id} (the `PatchClaimMappingPolicy` operationId).
+	PatchClaimMappingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchClaimMappingPolicy Update a claim mapping policy
+	//
+	// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/admin/claim-mapping-policies/{id} (the `PatchClaimMappingPolicy` operationId).
+	PatchClaimMappingPolicy(ctx context.Context, id string, body PatchClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClaimMappingPolicyWithBody Update a claim mapping policy
+	//
+	// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/admin/claim-mapping-policies/{id} (the `UpdateClaimMappingPolicy` operationId).
+	UpdateClaimMappingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClaimMappingPolicy Update a claim mapping policy
+	//
+	// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/admin/claim-mapping-policies/{id} (the `UpdateClaimMappingPolicy` operationId).
+	UpdateClaimMappingPolicy(ctx context.Context, id string, body UpdateClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListClientsThatCanStillBeAssignedToClaimMappingPolicy List clients that can still be assigned to a claim mapping policy
+	//
+	// Get a paginated list of the clients that are not on this claim mapping policy yet.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Corresponds with GET /api/admin/claim-mapping-policies/{id}/assignable-clients (the `ListClientsThatCanStillBeAssignedToClaimMappingPolicy` operationId).
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicy(ctx context.Context, id string, params *ListClientsThatCanStillBeAssignedToClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListClientsUsingClaimMappingPolicy List clients using a claim mapping policy
+	//
+	// Get a paginated list of the clients assigned to a claim mapping policy.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Corresponds with GET /api/admin/claim-mapping-policies/{id}/clients (the `ListClientsUsingClaimMappingPolicy` operationId).
+	ListClientsUsingClaimMappingPolicy(ctx context.Context, id string, params *ListClientsUsingClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DetachClientFromClaimMappingPolicy Detach a client from a claim mapping policy
+	//
+	// Remove a client from this claim mapping policy, so it falls back to the default one.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Corresponds with DELETE /api/admin/claim-mapping-policies/{id}/clients/{clientId} (the `DetachClientFromClaimMappingPolicy` operationId).
+	DetachClientFromClaimMappingPolicy(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AssignClientToClaimMappingPolicy Assign a client to a claim mapping policy
+	//
+	// Point a client at this claim mapping policy, replacing the policy it was on.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies/{id}/clients/{clientId} (the `AssignClientToClaimMappingPolicy` operationId).
+	AssignClientToClaimMappingPolicy(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListClients List clients
+	//
+	// Get a paginated list of clients with optional search and sorting.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+	//
+	// Corresponds with GET /api/admin/clients (the `ListClients` operationId).
+	ListClients(ctx context.Context, params *ListClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateClientWithBody Create client
+	//
+	// Create a new client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/admin/clients (the `CreateClient` operationId).
+	CreateClientWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateClient Create client
+	//
+	// Create a new client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/admin/clients (the `CreateClient` operationId).
+	CreateClient(ctx context.Context, body CreateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteClient Delete client
+	//
+	// Delete a client by ID.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Corresponds with DELETE /api/admin/clients/{id} (the `DeleteClient` operationId).
+	DeleteClient(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetClient Get client
+	//
+	// Get detailed information about a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+	//
+	// Corresponds with GET /api/admin/clients/{id} (the `GetClient` operationId).
+	GetClient(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchClientWithBody Update client
+	//
+	// Update an existing client, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/admin/clients/{id} (the `PatchClient` operationId).
+	PatchClientWithBody(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchClient Update client
+	//
+	// Update an existing client, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/admin/clients/{id} (the `PatchClient` operationId).
+	PatchClient(ctx context.Context, id ClientID, body PatchClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClientWithBody Update client
+	//
+	// Update an existing client, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/admin/clients/{id} (the `UpdateClient` operationId).
+	UpdateClientWithBody(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClient Update client
+	//
+	// Update an existing client, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/admin/clients/{id} (the `UpdateClient` operationId).
+	UpdateClient(ctx context.Context, id ClientID, body UpdateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAllowedUserGroupsWithBody Update allowed user groups
+	//
+	// Update the user groups allowed to access a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/admin/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
+	UpdateAllowedUserGroupsWithBody(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAllowedUserGroups Update allowed user groups
+	//
+	// Update the user groups allowed to access a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/admin/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
+	UpdateAllowedUserGroups(ctx context.Context, id ClientID, body UpdateAllowedUserGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteClientLogo Delete client logo
+	//
+	// Delete the logo for a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Corresponds with DELETE /api/admin/clients/{id}/logo (the `DeleteClientLogo` operationId).
+	DeleteClientLogo(ctx context.Context, id ClientID, params *DeleteClientLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClientLogoWithBody Update client logo
+	//
+	// Upload or update the logo for a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/admin/clients/{id}/logo (the `UpdateClientLogo` operationId).
+	UpdateClientLogoWithBody(ctx context.Context, id ClientID, params *UpdateClientLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewClientDataForUser Preview client data for user
+	//
+	// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Corresponds with GET /api/admin/clients/{id}/preview/{userId} (the `PreviewClientDataForUser` operationId).
+	PreviewClientDataForUser(ctx context.Context, id ClientID, userID string, params *PreviewClientDataForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RefreshClientMetadataDocument Refresh client metadata document
+	//
+	// Force a re-fetch of the OAuth Client ID Metadata Document for a CIMD client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Corresponds with POST /api/admin/clients/{id}/refresh (the `RefreshClientMetadataDocument` operationId).
+	RefreshClientMetadataDocument(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSCIMServiceProvider Get SCIM service provider
+	//
+	// Get the SCIM service provider configuration for a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+	//
+	// Corresponds with GET /api/admin/clients/{id}/scim-service-provider (the `GetSCIMServiceProvider` operationId).
+	GetSCIMServiceProvider(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListClientSecrets List client secrets
+	//
+	// List the secrets of a client, without disclosing their values.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+	//
+	// Corresponds with GET /api/admin/clients/{id}/secrets (the `ListClientSecrets` operationId).
+	ListClientSecrets(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateClientSecretWithBody Create client secret
+	//
+	// Add a new secret to a client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/admin/clients/{id}/secrets (the `CreateClientSecret` operationId).
+	CreateClientSecretWithBody(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateClientSecret Create client secret
+	//
+	// Add a new secret to a client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/admin/clients/{id}/secrets (the `CreateClientSecret` operationId).
+	CreateClientSecret(ctx context.Context, id ClientID, body CreateClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteClientSecret Delete client secret
+	//
+	// Delete a single secret of a client, making it immediately unusable.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Corresponds with DELETE /api/admin/clients/{id}/secrets/{secretId} (the `DeleteClientSecret` operationId).
+	DeleteClientSecret(ctx context.Context, id ClientID, secretID string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetCustomClaimSuggestions Get custom claim suggestions
 	//
 	// Get a list of suggested custom claim names.
@@ -4021,475 +4571,113 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/admin/custom-claims/user/{userId} (the `UpdateCustomClaimsForUser` operationId).
 	UpdateCustomClaimsForUser(ctx context.Context, userID string, body UpdateCustomClaimsForUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListOIDCClaimMappingPolicies List OIDC claim mapping policies
+	// ListCustomScopes List custom scopes
 	//
-	// Get a paginated list of OIDC claim mapping policies with optional search and sorting.
+	// Get a paginated list of the custom scopes with optional search and sorting.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
 	//
-	// Corresponds with GET /api/admin/oidc/claim-mapping-policies (the `ListOIDCClaimMappingPolicies` operationId).
-	ListOIDCClaimMappingPolicies(ctx context.Context, params *ListOIDCClaimMappingPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /api/admin/custom-scopes (the `ListCustomScopes` operationId).
+	ListCustomScopes(ctx context.Context, params *ListCustomScopesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateOIDCClaimMappingPolicyWithBody Create OIDC claim mapping policy
+	// CreateCustomScopeWithBody Create a custom scope
 	//
-	// Create a new OIDC claim mapping policy.
+	// Create a custom scope, which claim mappings can then be released with.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies (the `CreateOIDCClaimMappingPolicy` operationId).
-	CreateOIDCClaimMappingPolicyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/admin/custom-scopes (the `CreateCustomScope` operationId).
+	CreateCustomScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateOIDCClaimMappingPolicy Create OIDC claim mapping policy
+	// CreateCustomScope Create a custom scope
 	//
-	// Create a new OIDC claim mapping policy.
+	// Create a custom scope, which claim mappings can then be released with.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies (the `CreateOIDCClaimMappingPolicy` operationId).
-	CreateOIDCClaimMappingPolicy(ctx context.Context, body CreateOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/admin/custom-scopes (the `CreateCustomScope` operationId).
+	CreateCustomScope(ctx context.Context, body CreateCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PreviewClaimMappingsWithBody Preview claim mappings
+	// ListKeysOfAllCustomScopes List the keys of all custom scopes
 	//
-	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+	// Get the keys of every custom scope, sorted, for pickers that offer all of them at once.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Corresponds with GET /api/admin/custom-scopes/keys (the `ListKeysOfAllCustomScopes` operationId).
+	ListKeysOfAllCustomScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteCustomScope Delete a custom scope
+	//
+	// Delete a custom scope that no claim mapping is released with.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Corresponds with DELETE /api/admin/custom-scopes/{id} (the `DeleteCustomScope` operationId).
+	DeleteCustomScope(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchCustomScopeWithBody Update a custom scope
+	//
+	// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
-	PreviewClaimMappingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PATCH /api/admin/custom-scopes/{id} (the `PatchCustomScope` operationId).
+	PatchCustomScopeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PreviewClaimMappings Preview claim mappings
+	// PatchCustomScope Update a custom scope
 	//
-	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+	// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
-	PreviewClaimMappings(ctx context.Context, body PreviewClaimMappingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PATCH /api/admin/custom-scopes/{id} (the `PatchCustomScope` operationId).
+	PatchCustomScope(ctx context.Context, id string, body PatchCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteOIDCClaimMappingPolicy Delete an OIDC claim mapping policy
+	// UpdateCustomScopeWithBody Update a custom scope
 	//
-	// Delete an OIDC claim mapping policy by ID.
+	// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Corresponds with DELETE /api/admin/oidc/claim-mapping-policies/{id} (the `DeleteOIDCClaimMappingPolicy` operationId).
-	DeleteOIDCClaimMappingPolicy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetOIDCClaimMappingPolicy Get an OIDC claim mapping policy
-	//
-	// Retrieve an existing OIDC claim mapping policy.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id} (the `GetOIDCClaimMappingPolicy` operationId).
-	GetOIDCClaimMappingPolicy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchOIDCClaimMappingPolicyWithBody Update an OIDC claim mapping policy
-	//
-	// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PATCH /api/admin/oidc/claim-mapping-policies/{id} (the `PatchOIDCClaimMappingPolicy` operationId).
-	PatchOIDCClaimMappingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PUT /api/admin/custom-scopes/{id} (the `UpdateCustomScope` operationId).
+	UpdateCustomScopeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PatchOIDCClaimMappingPolicy Update an OIDC claim mapping policy
+	// UpdateCustomScope Update a custom scope
 	//
-	// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
+	// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PATCH /api/admin/oidc/claim-mapping-policies/{id} (the `PatchOIDCClaimMappingPolicy` operationId).
-	PatchOIDCClaimMappingPolicy(ctx context.Context, id string, body PatchOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateOIDCClaimMappingPolicyWithBody Update an OIDC claim mapping policy
-	//
-	// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /api/admin/oidc/claim-mapping-policies/{id} (the `UpdateOIDCClaimMappingPolicy` operationId).
-	UpdateOIDCClaimMappingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateOIDCClaimMappingPolicy Update an OIDC claim mapping policy
-	//
-	// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /api/admin/oidc/claim-mapping-policies/{id} (the `UpdateOIDCClaimMappingPolicy` operationId).
-	UpdateOIDCClaimMappingPolicy(ctx context.Context, id string, body UpdateOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy List OIDC clients that can still be assigned to a claim mapping policy
-	//
-	// Get a paginated list of the OIDC clients that are not on this claim mapping policy yet.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id}/assignable-clients (the `ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy` operationId).
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy(ctx context.Context, id string, params *ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListOIDCClientsUsingClaimMappingPolicy List OIDC clients using a claim mapping policy
-	//
-	// Get a paginated list of the OIDC clients assigned to a claim mapping policy.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id}/clients (the `ListOIDCClientsUsingClaimMappingPolicy` operationId).
-	ListOIDCClientsUsingClaimMappingPolicy(ctx context.Context, id string, params *ListOIDCClientsUsingClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DetachOIDCClientFromClaimMappingPolicy Detach an OIDC client from a claim mapping policy
-	//
-	// Remove an OIDC client from this claim mapping policy, so it falls back to the default one.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Corresponds with DELETE /api/admin/oidc/claim-mapping-policies/{id}/clients/{clientId} (the `DetachOIDCClientFromClaimMappingPolicy` operationId).
-	DetachOIDCClientFromClaimMappingPolicy(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AssignOIDCClientToClaimMappingPolicy Assign an OIDC client to a claim mapping policy
-	//
-	// Point an OIDC client at this claim mapping policy, replacing the policy it was on.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies/{id}/clients/{clientId} (the `AssignOIDCClientToClaimMappingPolicy` operationId).
-	AssignOIDCClientToClaimMappingPolicy(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListOIDCClients List OIDC clients
-	//
-	// Get a paginated list of OIDC clients with optional search and sorting.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/clients (the `ListOIDCClients` operationId).
-	ListOIDCClients(ctx context.Context, params *ListOIDCClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOIDCClientWithBody Create OIDC client
-	//
-	// Create a new OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/admin/oidc/clients (the `CreateOIDCClient` operationId).
-	CreateOIDCClientWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOIDCClient Create OIDC client
-	//
-	// Create a new OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/admin/oidc/clients (the `CreateOIDCClient` operationId).
-	CreateOIDCClient(ctx context.Context, body CreateOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteOIDCClient Delete OIDC client
-	//
-	// Delete an OIDC client by ID.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Corresponds with DELETE /api/admin/oidc/clients/{id} (the `DeleteOIDCClient` operationId).
-	DeleteOIDCClient(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetOIDCClient Get OIDC client
-	//
-	// Get detailed information about an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/clients/{id} (the `GetOIDCClient` operationId).
-	GetOIDCClient(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchOIDCClientWithBody Update OIDC client
-	//
-	// Update an existing OIDC client, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /api/admin/oidc/clients/{id} (the `PatchOIDCClient` operationId).
-	PatchOIDCClientWithBody(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchOIDCClient Update OIDC client
-	//
-	// Update an existing OIDC client, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /api/admin/oidc/clients/{id} (the `PatchOIDCClient` operationId).
-	PatchOIDCClient(ctx context.Context, id OIDCClientID, body PatchOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateOIDCClientWithBody Update OIDC client
-	//
-	// Update an existing OIDC client, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /api/admin/oidc/clients/{id} (the `UpdateOIDCClient` operationId).
-	UpdateOIDCClientWithBody(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateOIDCClient Update OIDC client
-	//
-	// Update an existing OIDC client, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /api/admin/oidc/clients/{id} (the `UpdateOIDCClient` operationId).
-	UpdateOIDCClient(ctx context.Context, id OIDCClientID, body UpdateOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateAllowedUserGroupsWithBody Update allowed user groups
-	//
-	// Update the user groups allowed to access an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /api/admin/oidc/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
-	UpdateAllowedUserGroupsWithBody(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateAllowedUserGroups Update allowed user groups
-	//
-	// Update the user groups allowed to access an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /api/admin/oidc/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
-	UpdateAllowedUserGroups(ctx context.Context, id OIDCClientID, body UpdateAllowedUserGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteClientLogo Delete client logo
-	//
-	// Delete the logo for an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Corresponds with DELETE /api/admin/oidc/clients/{id}/logo (the `DeleteClientLogo` operationId).
-	DeleteClientLogo(ctx context.Context, id OIDCClientID, params *DeleteClientLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateClientLogoWithBody Update client logo
-	//
-	// Upload or update the logo for an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/admin/oidc/clients/{id}/logo (the `UpdateClientLogo` operationId).
-	UpdateClientLogoWithBody(ctx context.Context, id OIDCClientID, params *UpdateClientLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PreviewOIDCClientDataForUser Preview OIDC client data for user
-	//
-	// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/clients/{id}/preview/{userId} (the `PreviewOIDCClientDataForUser` operationId).
-	PreviewOIDCClientDataForUser(ctx context.Context, id OIDCClientID, userID string, params *PreviewOIDCClientDataForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RefreshClientMetadataDocument Refresh client metadata document
-	//
-	// Force a re-fetch of the OAuth Client ID Metadata Document for a CIMD client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Corresponds with POST /api/admin/oidc/clients/{id}/refresh (the `RefreshClientMetadataDocument` operationId).
-	RefreshClientMetadataDocument(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetSCIMServiceProvider Get SCIM service provider
-	//
-	// Get the SCIM service provider configuration for an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/clients/{id}/scim-service-provider (the `GetSCIMServiceProvider` operationId).
-	GetSCIMServiceProvider(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListClientSecrets List client secrets
-	//
-	// List the secrets of an OIDC client, without disclosing their values.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/clients/{id}/secrets (the `ListClientSecrets` operationId).
-	ListClientSecrets(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateClientSecretWithBody Create client secret
-	//
-	// Add a new secret to an OIDC client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/admin/oidc/clients/{id}/secrets (the `CreateClientSecret` operationId).
-	CreateClientSecretWithBody(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateClientSecret Create client secret
-	//
-	// Add a new secret to an OIDC client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/admin/oidc/clients/{id}/secrets (the `CreateClientSecret` operationId).
-	CreateClientSecret(ctx context.Context, id OIDCClientID, body CreateClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteClientSecret Delete client secret
-	//
-	// Delete a single secret of an OIDC client, making it immediately unusable.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Corresponds with DELETE /api/admin/oidc/clients/{id}/secrets/{secretId} (the `DeleteClientSecret` operationId).
-	DeleteClientSecret(ctx context.Context, id OIDCClientID, secretID string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListCustomOIDCScopes List custom OIDC scopes
-	//
-	// Get a paginated list of the custom OIDC scopes with optional search and sorting.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/custom-scopes (the `ListCustomOIDCScopes` operationId).
-	ListCustomOIDCScopes(ctx context.Context, params *ListCustomOIDCScopesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateCustomOIDCScopeWithBody Create a custom OIDC scope
-	//
-	// Create a custom OIDC scope, which claim mappings can then be released with.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/admin/oidc/custom-scopes (the `CreateCustomOIDCScope` operationId).
-	CreateCustomOIDCScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateCustomOIDCScope Create a custom OIDC scope
-	//
-	// Create a custom OIDC scope, which claim mappings can then be released with.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/admin/oidc/custom-scopes (the `CreateCustomOIDCScope` operationId).
-	CreateCustomOIDCScope(ctx context.Context, body CreateCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListKeysOfAllCustomOIDCScopes List the keys of all custom OIDC scopes
-	//
-	// Get the keys of every custom OIDC scope, sorted, for pickers that offer all of them at once.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/custom-scopes/keys (the `ListKeysOfAllCustomOIDCScopes` operationId).
-	ListKeysOfAllCustomOIDCScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteCustomOIDCScope Delete a custom OIDC scope
-	//
-	// Delete a custom OIDC scope that no claim mapping is released with.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Corresponds with DELETE /api/admin/oidc/custom-scopes/{id} (the `DeleteCustomOIDCScope` operationId).
-	DeleteCustomOIDCScope(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchCustomOIDCScopeWithBody Update a custom OIDC scope
-	//
-	// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /api/admin/oidc/custom-scopes/{id} (the `PatchCustomOIDCScope` operationId).
-	PatchCustomOIDCScopeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchCustomOIDCScope Update a custom OIDC scope
-	//
-	// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /api/admin/oidc/custom-scopes/{id} (the `PatchCustomOIDCScope` operationId).
-	PatchCustomOIDCScope(ctx context.Context, id string, body PatchCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateCustomOIDCScopeWithBody Update a custom OIDC scope
-	//
-	// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /api/admin/oidc/custom-scopes/{id} (the `UpdateCustomOIDCScope` operationId).
-	UpdateCustomOIDCScopeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateCustomOIDCScope Update a custom OIDC scope
-	//
-	// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /api/admin/oidc/custom-scopes/{id} (the `UpdateCustomOIDCScope` operationId).
-	UpdateCustomOIDCScope(ctx context.Context, id string, body UpdateCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PUT /api/admin/custom-scopes/{id} (the `UpdateCustomScope` operationId).
+	UpdateCustomScope(ctx context.Context, id string, body UpdateCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchLogoPresets Search logo presets
 	//
-	// Search the icon library for logos that can be used for OIDC clients.
+	// Search the icon library for logos that can be used for clients.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
 	//
-	// Corresponds with GET /api/admin/oidc/logo-presets (the `SearchLogoPresets` operationId).
+	// Corresponds with GET /api/admin/logo-presets (the `SearchLogoPresets` operationId).
 	SearchLogoPresets(ctx context.Context, params *SearchLogoPresetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListAuthorizedClientsForUser List authorized clients for a user
-	//
-	// Get a paginated list of OIDC clients that a specific user has authorized.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
-	//
-	// Corresponds with GET /api/admin/oidc/users/{id}/authorized-clients (the `ListAuthorizedClientsForUser` operationId).
-	ListAuthorizedClientsForUser(ctx context.Context, id string, params *ListAuthorizedClientsForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateSCIMServiceProviderWithBody Create SCIM service provider
 	//
 	// Create a new SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4500,7 +4688,7 @@ type ClientInterface interface {
 	//
 	// Create a new SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4511,7 +4699,7 @@ type ClientInterface interface {
 	//
 	// Delete a SCIM service provider by ID.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Corresponds with DELETE /api/admin/scim/service-provider/{id} (the `DeleteSCIMServiceProvider` operationId).
 	DeleteSCIMServiceProvider(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -4520,7 +4708,7 @@ type ClientInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4531,7 +4719,7 @@ type ClientInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4542,7 +4730,7 @@ type ClientInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4553,7 +4741,7 @@ type ClientInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4564,7 +4752,7 @@ type ClientInterface interface {
 	//
 	// Trigger synchronization for a SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Corresponds with POST /api/admin/scim/service-provider/{id}/sync (the `SyncSCIMServiceProvider` operationId).
 	SyncSCIMServiceProvider(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -4702,27 +4890,27 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
 	UpdateUserGroup(ctx context.Context, id string, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateAllowedOIDCClientsWithBody Update allowed OIDC clients
+	// UpdateAllowedClientsWithBody Update allowed clients
 	//
-	// Update the OIDC clients allowed for a specific user group.
+	// Update the clients allowed for a specific user group.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-oidc-clients (the `UpdateAllowedOIDCClients` operationId).
-	UpdateAllowedOIDCClientsWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
+	UpdateAllowedClientsWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateAllowedOIDCClients Update allowed OIDC clients
+	// UpdateAllowedClients Update allowed clients
 	//
-	// Update the OIDC clients allowed for a specific user group.
+	// Update the clients allowed for a specific user group.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-oidc-clients (the `UpdateAllowedOIDCClients` operationId).
-	UpdateAllowedOIDCClients(ctx context.Context, id string, body UpdateAllowedOIDCClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
+	UpdateAllowedClients(ctx context.Context, id string, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateUsersInGroupWithBody Update users in a group
 	//
@@ -4838,6 +5026,15 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/admin/users/{id} (the `UpdateUser` operationId).
 	UpdateUser(ctx context.Context, id string, body UpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAuthorizedClientsForUser List authorized clients for a user
+	//
+	// Get a paginated list of clients that a specific user has authorized.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Corresponds with GET /api/admin/users/{id}/authorized-clients (the `ListAuthorizedClientsForUser` operationId).
+	ListAuthorizedClientsForUser(ctx context.Context, id string, params *ListAuthorizedClientsForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUserGroups Get user groups
 	//
@@ -5145,6 +5342,13 @@ type ClientInterface interface {
 	// Corresponds with GET /api/audit-logs (the `ListAuditLogs` operationId).
 	ListAuditLogs(ctx context.Context, params *ListAuditLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetClientLogo Get client logo
+	//
+	// Get the logo image for a client.
+	//
+	// Corresponds with GET /api/clients/{id}/logo (the `GetClientLogo` operationId).
+	GetClientLogo(ctx context.Context, id ClientID, params *GetClientLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateDeviceLoginRequest Create device login request
 	//
 	// Create a short-lived request that can be approved from another authenticated device.
@@ -5212,13 +5416,6 @@ type ClientInterface interface {
 	// Corresponds with GET /api/features (the `ListOptionalFeatures` operationId).
 	ListOptionalFeatures(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetClientLogo Get client logo
-	//
-	// Get the logo image for an OIDC client.
-	//
-	// Corresponds with GET /api/oidc/clients/{id}/logo (the `GetClientLogo` operationId).
-	GetClientLogo(ctx context.Context, id string, params *GetClientLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// IntrospectOIDCTokensWithBody Introspect OIDC tokens
 	//
 	// Pass a token to verify if it is considered valid.
@@ -5243,33 +5440,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/oidc/userinfo (the `GetUserInformation` operationId).
 	GetUserInformation(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListAuthorizedClientsForCurrentUser List authorized clients for current user
-	//
-	// Get a paginated list of OIDC clients that the current user has authorized.
-	//
-	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-	//
-	// Corresponds with GET /api/oidc/users/me/authorized-clients (the `ListAuthorizedClientsForCurrentUser` operationId).
-	ListAuthorizedClientsForCurrentUser(ctx context.Context, params *ListAuthorizedClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RevokeAuthorizationForOIDCClient Revoke authorization for an OIDC client
-	//
-	// Revoke the authorization for a specific OIDC client for the current user.
-	//
-	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-	//
-	// Corresponds with DELETE /api/oidc/users/me/authorized-clients/{clientId} (the `RevokeAuthorizationForOIDCClient` operationId).
-	RevokeAuthorizationForOIDCClient(ctx context.Context, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListAccessibleOIDCClientsForCurrentUser List accessible OIDC clients for current user
-	//
-	// Get a list of OIDC clients that the current user can access.
-	//
-	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-	//
-	// Corresponds with GET /api/oidc/users/me/clients (the `ListAccessibleOIDCClientsForCurrentUser` operationId).
-	ListAccessibleOIDCClientsForCurrentUser(ctx context.Context, params *ListAccessibleOIDCClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RequestOneTimeAccessEmailWithBody Request one-time access email
 	//
@@ -5438,6 +5608,33 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/users/me (the `UpdateCurrentUser` operationId).
 	UpdateCurrentUser(ctx context.Context, body UpdateCurrentUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAuthorizedClientsForCurrentUser List authorized clients for current user
+	//
+	// Get a paginated list of clients that the current user has authorized.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+	//
+	// Corresponds with GET /api/users/me/authorized-clients (the `ListAuthorizedClientsForCurrentUser` operationId).
+	ListAuthorizedClientsForCurrentUser(ctx context.Context, params *ListAuthorizedClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeAuthorizationForClient Revoke authorization for a client
+	//
+	// Revoke the authorization for a specific client for the current user.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+	//
+	// Corresponds with DELETE /api/users/me/authorized-clients/{clientId} (the `RevokeAuthorizationForClient` operationId).
+	RevokeAuthorizationForClient(ctx context.Context, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAccessibleClientsForCurrentUser List accessible clients for current user
+	//
+	// Get a list of clients that the current user can access.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+	//
+	// Corresponds with GET /api/users/me/clients (the `ListAccessibleClientsForCurrentUser` operationId).
+	ListAccessibleClientsForCurrentUser(ctx context.Context, params *ListAccessibleClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CancelPendingEmailChange Cancel pending email change
 	//
@@ -5672,12 +5869,12 @@ func (c *Client) GetOpenIDConnectDiscoveryConfiguration(ctx context.Context, req
 
 // ListAPIsClientMayAccess List APIs a client may access
 //
-// Get every API the OIDC client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
+// Get every API the client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 //
 // Corresponds with GET /api/admin/api-access/{clientId}/apis (the `ListAPIsClientMayAccess` operationId).
-func (c *Client) ListAPIsClientMayAccess(ctx context.Context, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ListAPIsClientMayAccess(ctx context.Context, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAPIsClientMayAccessRequest(c.Server, clientID)
 	if err != nil {
 		return nil, err
@@ -5691,12 +5888,12 @@ func (c *Client) ListAPIsClientMayAccess(ctx context.Context, clientID OIDCClien
 
 // ListAPIsClientCanStillBeGrantedAccessTo List APIs a client can still be granted access to
 //
-// Get a paginated list of APIs the OIDC client cannot already reach.
+// Get a paginated list of APIs the client cannot already reach.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 //
 // Corresponds with GET /api/admin/api-access/{clientId}/assignable-apis (the `ListAPIsClientCanStillBeGrantedAccessTo` operationId).
-func (c *Client) ListAPIsClientCanStillBeGrantedAccessTo(ctx context.Context, clientID OIDCClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ListAPIsClientCanStillBeGrantedAccessTo(ctx context.Context, clientID ClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAPIsClientCanStillBeGrantedAccessToRequest(c.Server, clientID, params)
 	if err != nil {
 		return nil, err
@@ -5893,7 +6090,7 @@ func (c *Client) UpdateAPI(ctx context.Context, id string, body UpdateAPIJSONReq
 
 // ListClientsThatCanStillBeGrantedAccessToAPI List clients that can still be granted access to an API
 //
-// Get a paginated list of OIDC clients that have no grant on the API yet.
+// Get a paginated list of clients that have no grant on the API yet.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 //
@@ -5954,7 +6151,7 @@ func (c *Client) UpdateMetadataDocumentClientAccess(ctx context.Context, id stri
 
 // ListClientsWithAccessToAPI List clients with access to an API
 //
-// Get a paginated list of OIDC clients that may reach the API, with their permissions split into user-delegated and client (machine-to-machine) access.
+// Get a paginated list of clients that may reach the API, with their permissions split into user-delegated and client (machine-to-machine) access.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 //
@@ -5973,12 +6170,12 @@ func (c *Client) ListClientsWithAccessToAPI(ctx context.Context, id string, para
 
 // RevokeClientAccessToAPI Revoke a client's access to an API
 //
-// Remove every permission of this API a single OIDC client was allowed to request.
+// Remove every permission of this API a single client was allowed to request.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
 // Corresponds with DELETE /api/admin/apis/{id}/clients/{clientId} (the `RevokeClientAccessToAPI` operationId).
-func (c *Client) RevokeClientAccessToAPI(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) RevokeClientAccessToAPI(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRevokeClientAccessToAPIRequest(c.Server, id, clientID)
 	if err != nil {
 		return nil, err
@@ -5992,14 +6189,14 @@ func (c *Client) RevokeClientAccessToAPI(ctx context.Context, id string, clientI
 
 // UpdateClientAccessToAPIWithBody Update a client's access to an API
 //
-// Replace the permissions of this API a single OIDC client may request, leaving its grants on other APIs untouched.
+// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/admin/apis/{id}/clients/{clientId} (the `UpdateClientAccessToAPI` operationId).
-func (c *Client) UpdateClientAccessToAPIWithBody(ctx context.Context, id string, clientID OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) UpdateClientAccessToAPIWithBody(ctx context.Context, id string, clientID ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateClientAccessToAPIRequestWithBody(c.Server, id, clientID, contentType, body)
 	if err != nil {
 		return nil, err
@@ -6013,14 +6210,14 @@ func (c *Client) UpdateClientAccessToAPIWithBody(ctx context.Context, id string,
 
 // UpdateClientAccessToAPI Update a client's access to an API
 //
-// Replace the permissions of this API a single OIDC client may request, leaving its grants on other APIs untouched.
+// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/admin/apis/{id}/clients/{clientId} (the `UpdateClientAccessToAPI` operationId).
-func (c *Client) UpdateClientAccessToAPI(ctx context.Context, id string, clientID OIDCClientID, body UpdateClientAccessToAPIJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) UpdateClientAccessToAPI(ctx context.Context, id string, clientID ClientID, body UpdateClientAccessToAPIJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateClientAccessToAPIRequest(c.Server, id, clientID, body)
 	if err != nil {
 		return nil, err
@@ -6493,6 +6690,709 @@ func (c *Client) ListUsersWithIDs(ctx context.Context, reqEditors ...RequestEdit
 	return c.Client.Do(req)
 }
 
+// ListClaimMappingPolicies List claim mapping policies
+//
+// Get a paginated list of claim mapping policies with optional search and sorting.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Corresponds with GET /api/admin/claim-mapping-policies (the `ListClaimMappingPolicies` operationId).
+func (c *Client) ListClaimMappingPolicies(ctx context.Context, params *ListClaimMappingPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListClaimMappingPoliciesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateClaimMappingPolicyWithBody Create claim mapping policy
+//
+// Create a new claim mapping policy.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/admin/claim-mapping-policies (the `CreateClaimMappingPolicy` operationId).
+func (c *Client) CreateClaimMappingPolicyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateClaimMappingPolicyRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateClaimMappingPolicy Create claim mapping policy
+//
+// Create a new claim mapping policy.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/admin/claim-mapping-policies (the `CreateClaimMappingPolicy` operationId).
+func (c *Client) CreateClaimMappingPolicy(ctx context.Context, body CreateClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateClaimMappingPolicyRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewClaimMappingsWithBody Preview claim mappings
+//
+// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/admin/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
+func (c *Client) PreviewClaimMappingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewClaimMappingsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewClaimMappings Preview claim mappings
+//
+// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/admin/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
+func (c *Client) PreviewClaimMappings(ctx context.Context, body PreviewClaimMappingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewClaimMappingsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteClaimMappingPolicy Delete a claim mapping policy
+//
+// Delete a claim mapping policy by ID.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Corresponds with DELETE /api/admin/claim-mapping-policies/{id} (the `DeleteClaimMappingPolicy` operationId).
+func (c *Client) DeleteClaimMappingPolicy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteClaimMappingPolicyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetClaimMappingPolicy Get a claim mapping policy
+//
+// Retrieve an existing claim mapping policy.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Corresponds with GET /api/admin/claim-mapping-policies/{id} (the `GetClaimMappingPolicy` operationId).
+func (c *Client) GetClaimMappingPolicy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetClaimMappingPolicyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchClaimMappingPolicyWithBody Update a claim mapping policy
+//
+// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/admin/claim-mapping-policies/{id} (the `PatchClaimMappingPolicy` operationId).
+func (c *Client) PatchClaimMappingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchClaimMappingPolicyRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchClaimMappingPolicy Update a claim mapping policy
+//
+// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/admin/claim-mapping-policies/{id} (the `PatchClaimMappingPolicy` operationId).
+func (c *Client) PatchClaimMappingPolicy(ctx context.Context, id string, body PatchClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchClaimMappingPolicyRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClaimMappingPolicyWithBody Update a claim mapping policy
+//
+// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/admin/claim-mapping-policies/{id} (the `UpdateClaimMappingPolicy` operationId).
+func (c *Client) UpdateClaimMappingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClaimMappingPolicyRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClaimMappingPolicy Update a claim mapping policy
+//
+// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/admin/claim-mapping-policies/{id} (the `UpdateClaimMappingPolicy` operationId).
+func (c *Client) UpdateClaimMappingPolicy(ctx context.Context, id string, body UpdateClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClaimMappingPolicyRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListClientsThatCanStillBeAssignedToClaimMappingPolicy List clients that can still be assigned to a claim mapping policy
+//
+// Get a paginated list of the clients that are not on this claim mapping policy yet.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Corresponds with GET /api/admin/claim-mapping-policies/{id}/assignable-clients (the `ListClientsThatCanStillBeAssignedToClaimMappingPolicy` operationId).
+func (c *Client) ListClientsThatCanStillBeAssignedToClaimMappingPolicy(ctx context.Context, id string, params *ListClientsThatCanStillBeAssignedToClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListClientsThatCanStillBeAssignedToClaimMappingPolicyRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListClientsUsingClaimMappingPolicy List clients using a claim mapping policy
+//
+// Get a paginated list of the clients assigned to a claim mapping policy.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Corresponds with GET /api/admin/claim-mapping-policies/{id}/clients (the `ListClientsUsingClaimMappingPolicy` operationId).
+func (c *Client) ListClientsUsingClaimMappingPolicy(ctx context.Context, id string, params *ListClientsUsingClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListClientsUsingClaimMappingPolicyRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DetachClientFromClaimMappingPolicy Detach a client from a claim mapping policy
+//
+// Remove a client from this claim mapping policy, so it falls back to the default one.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Corresponds with DELETE /api/admin/claim-mapping-policies/{id}/clients/{clientId} (the `DetachClientFromClaimMappingPolicy` operationId).
+func (c *Client) DetachClientFromClaimMappingPolicy(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDetachClientFromClaimMappingPolicyRequest(c.Server, id, clientID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AssignClientToClaimMappingPolicy Assign a client to a claim mapping policy
+//
+// Point a client at this claim mapping policy, replacing the policy it was on.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Corresponds with POST /api/admin/claim-mapping-policies/{id}/clients/{clientId} (the `AssignClientToClaimMappingPolicy` operationId).
+func (c *Client) AssignClientToClaimMappingPolicy(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssignClientToClaimMappingPolicyRequest(c.Server, id, clientID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListClients List clients
+//
+// Get a paginated list of clients with optional search and sorting.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+//
+// Corresponds with GET /api/admin/clients (the `ListClients` operationId).
+func (c *Client) ListClients(ctx context.Context, params *ListClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListClientsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateClientWithBody Create client
+//
+// Create a new client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/admin/clients (the `CreateClient` operationId).
+func (c *Client) CreateClientWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateClientRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateClient Create client
+//
+// Create a new client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/admin/clients (the `CreateClient` operationId).
+func (c *Client) CreateClient(ctx context.Context, body CreateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateClientRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteClient Delete client
+//
+// Delete a client by ID.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Corresponds with DELETE /api/admin/clients/{id} (the `DeleteClient` operationId).
+func (c *Client) DeleteClient(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteClientRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetClient Get client
+//
+// Get detailed information about a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+//
+// Corresponds with GET /api/admin/clients/{id} (the `GetClient` operationId).
+func (c *Client) GetClient(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetClientRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchClientWithBody Update client
+//
+// Update an existing client, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/admin/clients/{id} (the `PatchClient` operationId).
+func (c *Client) PatchClientWithBody(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchClientRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchClient Update client
+//
+// Update an existing client, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/admin/clients/{id} (the `PatchClient` operationId).
+func (c *Client) PatchClient(ctx context.Context, id ClientID, body PatchClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchClientRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClientWithBody Update client
+//
+// Update an existing client, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/admin/clients/{id} (the `UpdateClient` operationId).
+func (c *Client) UpdateClientWithBody(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClient Update client
+//
+// Update an existing client, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/admin/clients/{id} (the `UpdateClient` operationId).
+func (c *Client) UpdateClient(ctx context.Context, id ClientID, body UpdateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAllowedUserGroupsWithBody Update allowed user groups
+//
+// Update the user groups allowed to access a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/admin/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
+func (c *Client) UpdateAllowedUserGroupsWithBody(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAllowedUserGroupsRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAllowedUserGroups Update allowed user groups
+//
+// Update the user groups allowed to access a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/admin/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
+func (c *Client) UpdateAllowedUserGroups(ctx context.Context, id ClientID, body UpdateAllowedUserGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAllowedUserGroupsRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteClientLogo Delete client logo
+//
+// Delete the logo for a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Corresponds with DELETE /api/admin/clients/{id}/logo (the `DeleteClientLogo` operationId).
+func (c *Client) DeleteClientLogo(ctx context.Context, id ClientID, params *DeleteClientLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteClientLogoRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClientLogoWithBody Update client logo
+//
+// Upload or update the logo for a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/admin/clients/{id}/logo (the `UpdateClientLogo` operationId).
+func (c *Client) UpdateClientLogoWithBody(ctx context.Context, id ClientID, params *UpdateClientLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientLogoRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewClientDataForUser Preview client data for user
+//
+// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Corresponds with GET /api/admin/clients/{id}/preview/{userId} (the `PreviewClientDataForUser` operationId).
+func (c *Client) PreviewClientDataForUser(ctx context.Context, id ClientID, userID string, params *PreviewClientDataForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewClientDataForUserRequest(c.Server, id, userID, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RefreshClientMetadataDocument Refresh client metadata document
+//
+// Force a re-fetch of the OAuth Client ID Metadata Document for a CIMD client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Corresponds with POST /api/admin/clients/{id}/refresh (the `RefreshClientMetadataDocument` operationId).
+func (c *Client) RefreshClientMetadataDocument(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRefreshClientMetadataDocumentRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSCIMServiceProvider Get SCIM service provider
+//
+// Get the SCIM service provider configuration for a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+//
+// Corresponds with GET /api/admin/clients/{id}/scim-service-provider (the `GetSCIMServiceProvider` operationId).
+func (c *Client) GetSCIMServiceProvider(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSCIMServiceProviderRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListClientSecrets List client secrets
+//
+// List the secrets of a client, without disclosing their values.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+//
+// Corresponds with GET /api/admin/clients/{id}/secrets (the `ListClientSecrets` operationId).
+func (c *Client) ListClientSecrets(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListClientSecretsRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateClientSecretWithBody Create client secret
+//
+// Add a new secret to a client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/admin/clients/{id}/secrets (the `CreateClientSecret` operationId).
+func (c *Client) CreateClientSecretWithBody(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateClientSecretRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateClientSecret Create client secret
+//
+// Add a new secret to a client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/admin/clients/{id}/secrets (the `CreateClientSecret` operationId).
+func (c *Client) CreateClientSecret(ctx context.Context, id ClientID, body CreateClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateClientSecretRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteClientSecret Delete client secret
+//
+// Delete a single secret of a client, making it immediately unusable.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Corresponds with DELETE /api/admin/clients/{id}/secrets/{secretId} (the `DeleteClientSecret` operationId).
+func (c *Client) DeleteClientSecret(ctx context.Context, id ClientID, secretID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteClientSecretRequest(c.Server, id, secretID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetCustomClaimSuggestions Get custom claim suggestions
 //
 // Get a list of suggested custom claim names.
@@ -6596,15 +7496,15 @@ func (c *Client) UpdateCustomClaimsForUser(ctx context.Context, userID string, b
 	return c.Client.Do(req)
 }
 
-// ListOIDCClaimMappingPolicies List OIDC claim mapping policies
+// ListCustomScopes List custom scopes
 //
-// Get a paginated list of OIDC claim mapping policies with optional search and sorting.
+// Get a paginated list of the custom scopes with optional search and sorting.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
 //
-// Corresponds with GET /api/admin/oidc/claim-mapping-policies (the `ListOIDCClaimMappingPolicies` operationId).
-func (c *Client) ListOIDCClaimMappingPolicies(ctx context.Context, params *ListOIDCClaimMappingPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOIDCClaimMappingPoliciesRequest(c.Server, params)
+// Corresponds with GET /api/admin/custom-scopes (the `ListCustomScopes` operationId).
+func (c *Client) ListCustomScopes(ctx context.Context, params *ListCustomScopesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListCustomScopesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6615,17 +7515,17 @@ func (c *Client) ListOIDCClaimMappingPolicies(ctx context.Context, params *ListO
 	return c.Client.Do(req)
 }
 
-// CreateOIDCClaimMappingPolicyWithBody Create OIDC claim mapping policy
+// CreateCustomScopeWithBody Create a custom scope
 //
-// Create a new OIDC claim mapping policy.
+// Create a custom scope, which claim mappings can then be released with.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies (the `CreateOIDCClaimMappingPolicy` operationId).
-func (c *Client) CreateOIDCClaimMappingPolicyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOIDCClaimMappingPolicyRequestWithBody(c.Server, contentType, body)
+// Corresponds with POST /api/admin/custom-scopes (the `CreateCustomScope` operationId).
+func (c *Client) CreateCustomScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCustomScopeRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6636,17 +7536,17 @@ func (c *Client) CreateOIDCClaimMappingPolicyWithBody(ctx context.Context, conte
 	return c.Client.Do(req)
 }
 
-// CreateOIDCClaimMappingPolicy Create OIDC claim mapping policy
+// CreateCustomScope Create a custom scope
 //
-// Create a new OIDC claim mapping policy.
+// Create a custom scope, which claim mappings can then be released with.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies (the `CreateOIDCClaimMappingPolicy` operationId).
-func (c *Client) CreateOIDCClaimMappingPolicy(ctx context.Context, body CreateOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOIDCClaimMappingPolicyRequest(c.Server, body)
+// Corresponds with POST /api/admin/custom-scopes (the `CreateCustomScope` operationId).
+func (c *Client) CreateCustomScope(ctx context.Context, body CreateCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCustomScopeRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6657,17 +7557,55 @@ func (c *Client) CreateOIDCClaimMappingPolicy(ctx context.Context, body CreateOI
 	return c.Client.Do(req)
 }
 
-// PreviewClaimMappingsWithBody Preview claim mappings
+// ListKeysOfAllCustomScopes List the keys of all custom scopes
 //
-// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+// Get the keys of every custom scope, sorted, for pickers that offer all of them at once.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Corresponds with GET /api/admin/custom-scopes/keys (the `ListKeysOfAllCustomScopes` operationId).
+func (c *Client) ListKeysOfAllCustomScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListKeysOfAllCustomScopesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteCustomScope Delete a custom scope
+//
+// Delete a custom scope that no claim mapping is released with.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Corresponds with DELETE /api/admin/custom-scopes/{id} (the `DeleteCustomScope` operationId).
+func (c *Client) DeleteCustomScope(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCustomScopeRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchCustomScopeWithBody Update a custom scope
+//
+// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
-func (c *Client) PreviewClaimMappingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPreviewClaimMappingsRequestWithBody(c.Server, contentType, body)
+// Corresponds with PATCH /api/admin/custom-scopes/{id} (the `PatchCustomScope` operationId).
+func (c *Client) PatchCustomScopeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchCustomScopeRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6678,17 +7616,17 @@ func (c *Client) PreviewClaimMappingsWithBody(ctx context.Context, contentType s
 	return c.Client.Do(req)
 }
 
-// PreviewClaimMappings Preview claim mappings
+// PatchCustomScope Update a custom scope
 //
-// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
-func (c *Client) PreviewClaimMappings(ctx context.Context, body PreviewClaimMappingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPreviewClaimMappingsRequest(c.Server, body)
+// Corresponds with PATCH /api/admin/custom-scopes/{id} (the `PatchCustomScope` operationId).
+func (c *Client) PatchCustomScope(ctx context.Context, id string, body PatchCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchCustomScopeRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6699,55 +7637,17 @@ func (c *Client) PreviewClaimMappings(ctx context.Context, body PreviewClaimMapp
 	return c.Client.Do(req)
 }
 
-// DeleteOIDCClaimMappingPolicy Delete an OIDC claim mapping policy
+// UpdateCustomScopeWithBody Update a custom scope
 //
-// Delete an OIDC claim mapping policy by ID.
+// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Corresponds with DELETE /api/admin/oidc/claim-mapping-policies/{id} (the `DeleteOIDCClaimMappingPolicy` operationId).
-func (c *Client) DeleteOIDCClaimMappingPolicy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteOIDCClaimMappingPolicyRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetOIDCClaimMappingPolicy Get an OIDC claim mapping policy
-//
-// Retrieve an existing OIDC claim mapping policy.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id} (the `GetOIDCClaimMappingPolicy` operationId).
-func (c *Client) GetOIDCClaimMappingPolicy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOIDCClaimMappingPolicyRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchOIDCClaimMappingPolicyWithBody Update an OIDC claim mapping policy
-//
-// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PATCH /api/admin/oidc/claim-mapping-policies/{id} (the `PatchOIDCClaimMappingPolicy` operationId).
-func (c *Client) PatchOIDCClaimMappingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchOIDCClaimMappingPolicyRequestWithBody(c.Server, id, contentType, body)
+// Corresponds with PUT /api/admin/custom-scopes/{id} (the `UpdateCustomScope` operationId).
+func (c *Client) UpdateCustomScopeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCustomScopeRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6758,720 +7658,17 @@ func (c *Client) PatchOIDCClaimMappingPolicyWithBody(ctx context.Context, id str
 	return c.Client.Do(req)
 }
 
-// PatchOIDCClaimMappingPolicy Update an OIDC claim mapping policy
+// UpdateCustomScope Update a custom scope
 //
-// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
+// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PATCH /api/admin/oidc/claim-mapping-policies/{id} (the `PatchOIDCClaimMappingPolicy` operationId).
-func (c *Client) PatchOIDCClaimMappingPolicy(ctx context.Context, id string, body PatchOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchOIDCClaimMappingPolicyRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateOIDCClaimMappingPolicyWithBody Update an OIDC claim mapping policy
-//
-// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /api/admin/oidc/claim-mapping-policies/{id} (the `UpdateOIDCClaimMappingPolicy` operationId).
-func (c *Client) UpdateOIDCClaimMappingPolicyWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateOIDCClaimMappingPolicyRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateOIDCClaimMappingPolicy Update an OIDC claim mapping policy
-//
-// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /api/admin/oidc/claim-mapping-policies/{id} (the `UpdateOIDCClaimMappingPolicy` operationId).
-func (c *Client) UpdateOIDCClaimMappingPolicy(ctx context.Context, id string, body UpdateOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateOIDCClaimMappingPolicyRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy List OIDC clients that can still be assigned to a claim mapping policy
-//
-// Get a paginated list of the OIDC clients that are not on this claim mapping policy yet.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id}/assignable-clients (the `ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy` operationId).
-func (c *Client) ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy(ctx context.Context, id string, params *ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListOIDCClientsUsingClaimMappingPolicy List OIDC clients using a claim mapping policy
-//
-// Get a paginated list of the OIDC clients assigned to a claim mapping policy.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id}/clients (the `ListOIDCClientsUsingClaimMappingPolicy` operationId).
-func (c *Client) ListOIDCClientsUsingClaimMappingPolicy(ctx context.Context, id string, params *ListOIDCClientsUsingClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOIDCClientsUsingClaimMappingPolicyRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DetachOIDCClientFromClaimMappingPolicy Detach an OIDC client from a claim mapping policy
-//
-// Remove an OIDC client from this claim mapping policy, so it falls back to the default one.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Corresponds with DELETE /api/admin/oidc/claim-mapping-policies/{id}/clients/{clientId} (the `DetachOIDCClientFromClaimMappingPolicy` operationId).
-func (c *Client) DetachOIDCClientFromClaimMappingPolicy(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDetachOIDCClientFromClaimMappingPolicyRequest(c.Server, id, clientID)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AssignOIDCClientToClaimMappingPolicy Assign an OIDC client to a claim mapping policy
-//
-// Point an OIDC client at this claim mapping policy, replacing the policy it was on.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies/{id}/clients/{clientId} (the `AssignOIDCClientToClaimMappingPolicy` operationId).
-func (c *Client) AssignOIDCClientToClaimMappingPolicy(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssignOIDCClientToClaimMappingPolicyRequest(c.Server, id, clientID)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListOIDCClients List OIDC clients
-//
-// Get a paginated list of OIDC clients with optional search and sorting.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-//
-// Corresponds with GET /api/admin/oidc/clients (the `ListOIDCClients` operationId).
-func (c *Client) ListOIDCClients(ctx context.Context, params *ListOIDCClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOIDCClientsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOIDCClientWithBody Create OIDC client
-//
-// Create a new OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/admin/oidc/clients (the `CreateOIDCClient` operationId).
-func (c *Client) CreateOIDCClientWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOIDCClientRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOIDCClient Create OIDC client
-//
-// Create a new OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/admin/oidc/clients (the `CreateOIDCClient` operationId).
-func (c *Client) CreateOIDCClient(ctx context.Context, body CreateOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOIDCClientRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteOIDCClient Delete OIDC client
-//
-// Delete an OIDC client by ID.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Corresponds with DELETE /api/admin/oidc/clients/{id} (the `DeleteOIDCClient` operationId).
-func (c *Client) DeleteOIDCClient(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteOIDCClientRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetOIDCClient Get OIDC client
-//
-// Get detailed information about an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-//
-// Corresponds with GET /api/admin/oidc/clients/{id} (the `GetOIDCClient` operationId).
-func (c *Client) GetOIDCClient(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOIDCClientRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchOIDCClientWithBody Update OIDC client
-//
-// Update an existing OIDC client, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /api/admin/oidc/clients/{id} (the `PatchOIDCClient` operationId).
-func (c *Client) PatchOIDCClientWithBody(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchOIDCClientRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchOIDCClient Update OIDC client
-//
-// Update an existing OIDC client, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /api/admin/oidc/clients/{id} (the `PatchOIDCClient` operationId).
-func (c *Client) PatchOIDCClient(ctx context.Context, id OIDCClientID, body PatchOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchOIDCClientRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateOIDCClientWithBody Update OIDC client
-//
-// Update an existing OIDC client, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /api/admin/oidc/clients/{id} (the `UpdateOIDCClient` operationId).
-func (c *Client) UpdateOIDCClientWithBody(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateOIDCClientRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateOIDCClient Update OIDC client
-//
-// Update an existing OIDC client, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /api/admin/oidc/clients/{id} (the `UpdateOIDCClient` operationId).
-func (c *Client) UpdateOIDCClient(ctx context.Context, id OIDCClientID, body UpdateOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateOIDCClientRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAllowedUserGroupsWithBody Update allowed user groups
-//
-// Update the user groups allowed to access an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /api/admin/oidc/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
-func (c *Client) UpdateAllowedUserGroupsWithBody(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAllowedUserGroupsRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAllowedUserGroups Update allowed user groups
-//
-// Update the user groups allowed to access an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /api/admin/oidc/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
-func (c *Client) UpdateAllowedUserGroups(ctx context.Context, id OIDCClientID, body UpdateAllowedUserGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAllowedUserGroupsRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteClientLogo Delete client logo
-//
-// Delete the logo for an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Corresponds with DELETE /api/admin/oidc/clients/{id}/logo (the `DeleteClientLogo` operationId).
-func (c *Client) DeleteClientLogo(ctx context.Context, id OIDCClientID, params *DeleteClientLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteClientLogoRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateClientLogoWithBody Update client logo
-//
-// Upload or update the logo for an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/admin/oidc/clients/{id}/logo (the `UpdateClientLogo` operationId).
-func (c *Client) UpdateClientLogoWithBody(ctx context.Context, id OIDCClientID, params *UpdateClientLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateClientLogoRequestWithBody(c.Server, id, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PreviewOIDCClientDataForUser Preview OIDC client data for user
-//
-// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
-//
-// Corresponds with GET /api/admin/oidc/clients/{id}/preview/{userId} (the `PreviewOIDCClientDataForUser` operationId).
-func (c *Client) PreviewOIDCClientDataForUser(ctx context.Context, id OIDCClientID, userID string, params *PreviewOIDCClientDataForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPreviewOIDCClientDataForUserRequest(c.Server, id, userID, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RefreshClientMetadataDocument Refresh client metadata document
-//
-// Force a re-fetch of the OAuth Client ID Metadata Document for a CIMD client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Corresponds with POST /api/admin/oidc/clients/{id}/refresh (the `RefreshClientMetadataDocument` operationId).
-func (c *Client) RefreshClientMetadataDocument(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRefreshClientMetadataDocumentRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetSCIMServiceProvider Get SCIM service provider
-//
-// Get the SCIM service provider configuration for an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-//
-// Corresponds with GET /api/admin/oidc/clients/{id}/scim-service-provider (the `GetSCIMServiceProvider` operationId).
-func (c *Client) GetSCIMServiceProvider(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetSCIMServiceProviderRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListClientSecrets List client secrets
-//
-// List the secrets of an OIDC client, without disclosing their values.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-//
-// Corresponds with GET /api/admin/oidc/clients/{id}/secrets (the `ListClientSecrets` operationId).
-func (c *Client) ListClientSecrets(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListClientSecretsRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateClientSecretWithBody Create client secret
-//
-// Add a new secret to an OIDC client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/admin/oidc/clients/{id}/secrets (the `CreateClientSecret` operationId).
-func (c *Client) CreateClientSecretWithBody(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateClientSecretRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateClientSecret Create client secret
-//
-// Add a new secret to an OIDC client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/admin/oidc/clients/{id}/secrets (the `CreateClientSecret` operationId).
-func (c *Client) CreateClientSecret(ctx context.Context, id OIDCClientID, body CreateClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateClientSecretRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteClientSecret Delete client secret
-//
-// Delete a single secret of an OIDC client, making it immediately unusable.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Corresponds with DELETE /api/admin/oidc/clients/{id}/secrets/{secretId} (the `DeleteClientSecret` operationId).
-func (c *Client) DeleteClientSecret(ctx context.Context, id OIDCClientID, secretID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteClientSecretRequest(c.Server, id, secretID)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListCustomOIDCScopes List custom OIDC scopes
-//
-// Get a paginated list of the custom OIDC scopes with optional search and sorting.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Corresponds with GET /api/admin/oidc/custom-scopes (the `ListCustomOIDCScopes` operationId).
-func (c *Client) ListCustomOIDCScopes(ctx context.Context, params *ListCustomOIDCScopesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListCustomOIDCScopesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateCustomOIDCScopeWithBody Create a custom OIDC scope
-//
-// Create a custom OIDC scope, which claim mappings can then be released with.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/admin/oidc/custom-scopes (the `CreateCustomOIDCScope` operationId).
-func (c *Client) CreateCustomOIDCScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCustomOIDCScopeRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateCustomOIDCScope Create a custom OIDC scope
-//
-// Create a custom OIDC scope, which claim mappings can then be released with.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/admin/oidc/custom-scopes (the `CreateCustomOIDCScope` operationId).
-func (c *Client) CreateCustomOIDCScope(ctx context.Context, body CreateCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCustomOIDCScopeRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListKeysOfAllCustomOIDCScopes List the keys of all custom OIDC scopes
-//
-// Get the keys of every custom OIDC scope, sorted, for pickers that offer all of them at once.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Corresponds with GET /api/admin/oidc/custom-scopes/keys (the `ListKeysOfAllCustomOIDCScopes` operationId).
-func (c *Client) ListKeysOfAllCustomOIDCScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListKeysOfAllCustomOIDCScopesRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteCustomOIDCScope Delete a custom OIDC scope
-//
-// Delete a custom OIDC scope that no claim mapping is released with.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Corresponds with DELETE /api/admin/oidc/custom-scopes/{id} (the `DeleteCustomOIDCScope` operationId).
-func (c *Client) DeleteCustomOIDCScope(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteCustomOIDCScopeRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchCustomOIDCScopeWithBody Update a custom OIDC scope
-//
-// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /api/admin/oidc/custom-scopes/{id} (the `PatchCustomOIDCScope` operationId).
-func (c *Client) PatchCustomOIDCScopeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchCustomOIDCScopeRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchCustomOIDCScope Update a custom OIDC scope
-//
-// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /api/admin/oidc/custom-scopes/{id} (the `PatchCustomOIDCScope` operationId).
-func (c *Client) PatchCustomOIDCScope(ctx context.Context, id string, body PatchCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchCustomOIDCScopeRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateCustomOIDCScopeWithBody Update a custom OIDC scope
-//
-// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /api/admin/oidc/custom-scopes/{id} (the `UpdateCustomOIDCScope` operationId).
-func (c *Client) UpdateCustomOIDCScopeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCustomOIDCScopeRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateCustomOIDCScope Update a custom OIDC scope
-//
-// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /api/admin/oidc/custom-scopes/{id} (the `UpdateCustomOIDCScope` operationId).
-func (c *Client) UpdateCustomOIDCScope(ctx context.Context, id string, body UpdateCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCustomOIDCScopeRequest(c.Server, id, body)
+// Corresponds with PUT /api/admin/custom-scopes/{id} (the `UpdateCustomScope` operationId).
+func (c *Client) UpdateCustomScope(ctx context.Context, id string, body UpdateCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCustomScopeRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7484,32 +7681,13 @@ func (c *Client) UpdateCustomOIDCScope(ctx context.Context, id string, body Upda
 
 // SearchLogoPresets Search logo presets
 //
-// Search the icon library for logos that can be used for OIDC clients.
+// Search the icon library for logos that can be used for clients.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
 //
-// Corresponds with GET /api/admin/oidc/logo-presets (the `SearchLogoPresets` operationId).
+// Corresponds with GET /api/admin/logo-presets (the `SearchLogoPresets` operationId).
 func (c *Client) SearchLogoPresets(ctx context.Context, params *SearchLogoPresetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSearchLogoPresetsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListAuthorizedClientsForUser List authorized clients for a user
-//
-// Get a paginated list of OIDC clients that a specific user has authorized.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
-//
-// Corresponds with GET /api/admin/oidc/users/{id}/authorized-clients (the `ListAuthorizedClientsForUser` operationId).
-func (c *Client) ListAuthorizedClientsForUser(ctx context.Context, id string, params *ListAuthorizedClientsForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListAuthorizedClientsForUserRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -7524,7 +7702,7 @@ func (c *Client) ListAuthorizedClientsForUser(ctx context.Context, id string, pa
 //
 // Create a new SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7545,7 +7723,7 @@ func (c *Client) CreateSCIMServiceProviderWithBody(ctx context.Context, contentT
 //
 // Create a new SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7566,7 +7744,7 @@ func (c *Client) CreateSCIMServiceProvider(ctx context.Context, body CreateSCIMS
 //
 // Delete a SCIM service provider by ID.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Corresponds with DELETE /api/admin/scim/service-provider/{id} (the `DeleteSCIMServiceProvider` operationId).
 func (c *Client) DeleteSCIMServiceProvider(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7585,7 +7763,7 @@ func (c *Client) DeleteSCIMServiceProvider(ctx context.Context, id string, reqEd
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7606,7 +7784,7 @@ func (c *Client) PatchSCIMServiceProviderWithBody(ctx context.Context, id string
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7627,7 +7805,7 @@ func (c *Client) PatchSCIMServiceProvider(ctx context.Context, id string, body P
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7648,7 +7826,7 @@ func (c *Client) UpdateSCIMServiceProviderWithBody(ctx context.Context, id strin
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7669,7 +7847,7 @@ func (c *Client) UpdateSCIMServiceProvider(ctx context.Context, id string, body 
 //
 // Trigger synchronization for a SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Corresponds with POST /api/admin/scim/service-provider/{id}/sync (the `SyncSCIMServiceProvider` operationId).
 func (c *Client) SyncSCIMServiceProvider(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7947,17 +8125,17 @@ func (c *Client) UpdateUserGroup(ctx context.Context, id string, body UpdateUser
 	return c.Client.Do(req)
 }
 
-// UpdateAllowedOIDCClientsWithBody Update allowed OIDC clients
+// UpdateAllowedClientsWithBody Update allowed clients
 //
-// Update the OIDC clients allowed for a specific user group.
+// Update the clients allowed for a specific user group.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /api/admin/user-groups/{id}/allowed-oidc-clients (the `UpdateAllowedOIDCClients` operationId).
-func (c *Client) UpdateAllowedOIDCClientsWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAllowedOIDCClientsRequestWithBody(c.Server, id, contentType, body)
+// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
+func (c *Client) UpdateAllowedClientsWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAllowedClientsRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7968,17 +8146,17 @@ func (c *Client) UpdateAllowedOIDCClientsWithBody(ctx context.Context, id string
 	return c.Client.Do(req)
 }
 
-// UpdateAllowedOIDCClients Update allowed OIDC clients
+// UpdateAllowedClients Update allowed clients
 //
-// Update the OIDC clients allowed for a specific user group.
+// Update the clients allowed for a specific user group.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /api/admin/user-groups/{id}/allowed-oidc-clients (the `UpdateAllowedOIDCClients` operationId).
-func (c *Client) UpdateAllowedOIDCClients(ctx context.Context, id string, body UpdateAllowedOIDCClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAllowedOIDCClientsRequest(c.Server, id, body)
+// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
+func (c *Client) UpdateAllowedClients(ctx context.Context, id string, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAllowedClientsRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8204,6 +8382,25 @@ func (c *Client) UpdateUserWithBody(ctx context.Context, id string, contentType 
 // Corresponds with PUT /api/admin/users/{id} (the `UpdateUser` operationId).
 func (c *Client) UpdateUser(ctx context.Context, id string, body UpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateUserRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAuthorizedClientsForUser List authorized clients for a user
+//
+// Get a paginated list of clients that a specific user has authorized.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Corresponds with GET /api/admin/users/{id}/authorized-clients (the `ListAuthorizedClientsForUser` operationId).
+func (c *Client) ListAuthorizedClientsForUser(ctx context.Context, id string, params *ListAuthorizedClientsForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAuthorizedClientsForUserRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8840,6 +9037,23 @@ func (c *Client) ListAuditLogs(ctx context.Context, params *ListAuditLogsParams,
 	return c.Client.Do(req)
 }
 
+// GetClientLogo Get client logo
+//
+// Get the logo image for a client.
+//
+// Corresponds with GET /api/clients/{id}/logo (the `GetClientLogo` operationId).
+func (c *Client) GetClientLogo(ctx context.Context, id ClientID, params *GetClientLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetClientLogoRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CreateDeviceLoginRequest Create device login request
 //
 // Create a short-lived request that can be approved from another authenticated device.
@@ -8977,23 +9191,6 @@ func (c *Client) ListOptionalFeatures(ctx context.Context, reqEditors ...Request
 	return c.Client.Do(req)
 }
 
-// GetClientLogo Get client logo
-//
-// Get the logo image for an OIDC client.
-//
-// Corresponds with GET /api/oidc/clients/{id}/logo (the `GetClientLogo` operationId).
-func (c *Client) GetClientLogo(ctx context.Context, id string, params *GetClientLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetClientLogoRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // IntrospectOIDCTokensWithBody Introspect OIDC tokens
 //
 // Pass a token to verify if it is considered valid.
@@ -9039,63 +9236,6 @@ func (c *Client) IntrospectOIDCTokensWithFormdataBody(ctx context.Context, body 
 // Corresponds with GET /api/oidc/userinfo (the `GetUserInformation` operationId).
 func (c *Client) GetUserInformation(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetUserInformationRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListAuthorizedClientsForCurrentUser List authorized clients for current user
-//
-// Get a paginated list of OIDC clients that the current user has authorized.
-//
-// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-//
-// Corresponds with GET /api/oidc/users/me/authorized-clients (the `ListAuthorizedClientsForCurrentUser` operationId).
-func (c *Client) ListAuthorizedClientsForCurrentUser(ctx context.Context, params *ListAuthorizedClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListAuthorizedClientsForCurrentUserRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RevokeAuthorizationForOIDCClient Revoke authorization for an OIDC client
-//
-// Revoke the authorization for a specific OIDC client for the current user.
-//
-// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-//
-// Corresponds with DELETE /api/oidc/users/me/authorized-clients/{clientId} (the `RevokeAuthorizationForOIDCClient` operationId).
-func (c *Client) RevokeAuthorizationForOIDCClient(ctx context.Context, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRevokeAuthorizationForOIDCClientRequest(c.Server, clientID)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListAccessibleOIDCClientsForCurrentUser List accessible OIDC clients for current user
-//
-// Get a list of OIDC clients that the current user can access.
-//
-// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-//
-// Corresponds with GET /api/oidc/users/me/clients (the `ListAccessibleOIDCClientsForCurrentUser` operationId).
-func (c *Client) ListAccessibleOIDCClientsForCurrentUser(ctx context.Context, params *ListAccessibleOIDCClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListAccessibleOIDCClientsForCurrentUserRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -9444,6 +9584,63 @@ func (c *Client) UpdateCurrentUserWithBody(ctx context.Context, contentType stri
 // Corresponds with PUT /api/users/me (the `UpdateCurrentUser` operationId).
 func (c *Client) UpdateCurrentUser(ctx context.Context, body UpdateCurrentUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateCurrentUserRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAuthorizedClientsForCurrentUser List authorized clients for current user
+//
+// Get a paginated list of clients that the current user has authorized.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+//
+// Corresponds with GET /api/users/me/authorized-clients (the `ListAuthorizedClientsForCurrentUser` operationId).
+func (c *Client) ListAuthorizedClientsForCurrentUser(ctx context.Context, params *ListAuthorizedClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAuthorizedClientsForCurrentUserRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeAuthorizationForClient Revoke authorization for a client
+//
+// Revoke the authorization for a specific client for the current user.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+//
+// Corresponds with DELETE /api/users/me/authorized-clients/{clientId} (the `RevokeAuthorizationForClient` operationId).
+func (c *Client) RevokeAuthorizationForClient(ctx context.Context, clientID ClientID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeAuthorizationForClientRequest(c.Server, clientID)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAccessibleClientsForCurrentUser List accessible clients for current user
+//
+// Get a list of clients that the current user can access.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+//
+// Corresponds with GET /api/users/me/clients (the `ListAccessibleClientsForCurrentUser` operationId).
+func (c *Client) ListAccessibleClientsForCurrentUser(ctx context.Context, params *ListAccessibleClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAccessibleClientsForCurrentUserRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -9905,7 +10102,7 @@ func NewGetOpenIDConnectDiscoveryConfigurationRequest(server string) (*http.Requ
 }
 
 // NewListAPIsClientMayAccessRequest constructs an http.Request for the ListAPIsClientMayAccess method
-func NewListAPIsClientMayAccessRequest(server string, clientID OIDCClientID) (*http.Request, error) {
+func NewListAPIsClientMayAccessRequest(server string, clientID ClientID) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -9939,7 +10136,7 @@ func NewListAPIsClientMayAccessRequest(server string, clientID OIDCClientID) (*h
 }
 
 // NewListAPIsClientCanStillBeGrantedAccessToRequest constructs an http.Request for the ListAPIsClientCanStillBeGrantedAccessTo method
-func NewListAPIsClientCanStillBeGrantedAccessToRequest(server string, clientID OIDCClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams) (*http.Request, error) {
+func NewListAPIsClientCanStillBeGrantedAccessToRequest(server string, clientID ClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10809,7 +11006,7 @@ func NewListClientsWithAccessToAPIRequest(server string, id string, params *List
 }
 
 // NewRevokeClientAccessToAPIRequest constructs an http.Request for the RevokeClientAccessToAPI method
-func NewRevokeClientAccessToAPIRequest(server string, id string, clientID OIDCClientID) (*http.Request, error) {
+func NewRevokeClientAccessToAPIRequest(server string, id string, clientID ClientID) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10850,7 +11047,7 @@ func NewRevokeClientAccessToAPIRequest(server string, id string, clientID OIDCCl
 }
 
 // NewUpdateClientAccessToAPIRequest calls the generic UpdateClientAccessToAPI builder with application/json body
-func NewUpdateClientAccessToAPIRequest(server string, id string, clientID OIDCClientID, body UpdateClientAccessToAPIJSONRequestBody) (*http.Request, error) {
+func NewUpdateClientAccessToAPIRequest(server string, id string, clientID ClientID, body UpdateClientAccessToAPIJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -10861,7 +11058,7 @@ func NewUpdateClientAccessToAPIRequest(server string, id string, clientID OIDCCl
 }
 
 // NewUpdateClientAccessToAPIRequestWithBody constructs an http.Request for the UpdateClientAccessToAPI method, with any body, and a specified content type
-func NewUpdateClientAccessToAPIRequestWithBody(server string, id string, clientID OIDCClientID, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateClientAccessToAPIRequestWithBody(server string, id string, clientID ClientID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -11717,6 +11914,1671 @@ func NewListUsersWithIDsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListClaimMappingPoliciesRequest constructs an http.Request for the ListClaimMappingPolicies method
+func NewListClaimMappingPoliciesRequest(server string, params *ListClaimMappingPoliciesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortColumn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateClaimMappingPolicyRequest calls the generic CreateClaimMappingPolicy builder with application/json body
+func NewCreateClaimMappingPolicyRequest(server string, body CreateClaimMappingPolicyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateClaimMappingPolicyRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateClaimMappingPolicyRequestWithBody constructs an http.Request for the CreateClaimMappingPolicy method, with any body, and a specified content type
+func NewCreateClaimMappingPolicyRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPreviewClaimMappingsRequest calls the generic PreviewClaimMappings builder with application/json body
+func NewPreviewClaimMappingsRequest(server string, body PreviewClaimMappingsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewClaimMappingsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPreviewClaimMappingsRequestWithBody constructs an http.Request for the PreviewClaimMappings method, with any body, and a specified content type
+func NewPreviewClaimMappingsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteClaimMappingPolicyRequest constructs an http.Request for the DeleteClaimMappingPolicy method
+func NewDeleteClaimMappingPolicyRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetClaimMappingPolicyRequest constructs an http.Request for the GetClaimMappingPolicy method
+func NewGetClaimMappingPolicyRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchClaimMappingPolicyRequest calls the generic PatchClaimMappingPolicy builder with application/json body
+func NewPatchClaimMappingPolicyRequest(server string, id string, body PatchClaimMappingPolicyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchClaimMappingPolicyRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPatchClaimMappingPolicyRequestWithBody constructs an http.Request for the PatchClaimMappingPolicy method, with any body, and a specified content type
+func NewPatchClaimMappingPolicyRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateClaimMappingPolicyRequest calls the generic UpdateClaimMappingPolicy builder with application/json body
+func NewUpdateClaimMappingPolicyRequest(server string, id string, body UpdateClaimMappingPolicyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateClaimMappingPolicyRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateClaimMappingPolicyRequestWithBody constructs an http.Request for the UpdateClaimMappingPolicy method, with any body, and a specified content type
+func NewUpdateClaimMappingPolicyRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListClientsThatCanStillBeAssignedToClaimMappingPolicyRequest constructs an http.Request for the ListClientsThatCanStillBeAssignedToClaimMappingPolicy method
+func NewListClientsThatCanStillBeAssignedToClaimMappingPolicyRequest(server string, id string, params *ListClientsThatCanStillBeAssignedToClaimMappingPolicyParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/" + pathParam0 + "/assignable-clients"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortColumn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersClientType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[clientType]", *params.FiltersClientType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersDisabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[disabled]", *params.FiltersDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersIsGroupRestricted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersPKCEEnabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersPKCESupported != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceSupported]", *params.FiltersPKCESupported, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersRequiresPushedAuthorizationRequests != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresPushedAuthorizationRequests]", *params.FiltersRequiresPushedAuthorizationRequests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersRequiresReauthentication != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresReauthentication]", *params.FiltersRequiresReauthentication, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersSkipConsent != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[skipConsent]", *params.FiltersSkipConsent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListClientsUsingClaimMappingPolicyRequest constructs an http.Request for the ListClientsUsingClaimMappingPolicy method
+func NewListClientsUsingClaimMappingPolicyRequest(server string, id string, params *ListClientsUsingClaimMappingPolicyParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/" + pathParam0 + "/clients"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortColumn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersClientType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[clientType]", *params.FiltersClientType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersDisabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[disabled]", *params.FiltersDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersIsGroupRestricted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersPKCEEnabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersPKCESupported != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceSupported]", *params.FiltersPKCESupported, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersRequiresPushedAuthorizationRequests != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresPushedAuthorizationRequests]", *params.FiltersRequiresPushedAuthorizationRequests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersRequiresReauthentication != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresReauthentication]", *params.FiltersRequiresReauthentication, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersSkipConsent != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[skipConsent]", *params.FiltersSkipConsent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDetachClientFromClaimMappingPolicyRequest constructs an http.Request for the DetachClientFromClaimMappingPolicy method
+func NewDetachClientFromClaimMappingPolicyRequest(server string, id string, clientID ClientID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "clientId", clientID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/" + pathParam0 + "/clients/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAssignClientToClaimMappingPolicyRequest constructs an http.Request for the AssignClientToClaimMappingPolicy method
+func NewAssignClientToClaimMappingPolicyRequest(server string, id string, clientID ClientID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "clientId", clientID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/claim-mapping-policies/" + pathParam0 + "/clients/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListClientsRequest constructs an http.Request for the ListClients method
+func NewListClientsRequest(server string, params *ListClientsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortColumn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersClientType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[clientType]", *params.FiltersClientType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersDisabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[disabled]", *params.FiltersDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersIsGroupRestricted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersPKCEEnabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersPKCESupported != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceSupported]", *params.FiltersPKCESupported, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersRequiresPushedAuthorizationRequests != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresPushedAuthorizationRequests]", *params.FiltersRequiresPushedAuthorizationRequests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersRequiresReauthentication != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresReauthentication]", *params.FiltersRequiresReauthentication, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersSkipConsent != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[skipConsent]", *params.FiltersSkipConsent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateClientRequest calls the generic CreateClient builder with application/json body
+func NewCreateClientRequest(server string, body CreateClientJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateClientRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateClientRequestWithBody constructs an http.Request for the CreateClient method, with any body, and a specified content type
+func NewCreateClientRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteClientRequest constructs an http.Request for the DeleteClient method
+func NewDeleteClientRequest(server string, id ClientID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetClientRequest constructs an http.Request for the GetClient method
+func NewGetClientRequest(server string, id ClientID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchClientRequest calls the generic PatchClient builder with application/json body
+func NewPatchClientRequest(server string, id ClientID, body PatchClientJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchClientRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPatchClientRequestWithBody constructs an http.Request for the PatchClient method, with any body, and a specified content type
+func NewPatchClientRequestWithBody(server string, id ClientID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateClientRequest calls the generic UpdateClient builder with application/json body
+func NewUpdateClientRequest(server string, id ClientID, body UpdateClientJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateClientRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateClientRequestWithBody constructs an http.Request for the UpdateClient method, with any body, and a specified content type
+func NewUpdateClientRequestWithBody(server string, id ClientID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateAllowedUserGroupsRequest calls the generic UpdateAllowedUserGroups builder with application/json body
+func NewUpdateAllowedUserGroupsRequest(server string, id ClientID, body UpdateAllowedUserGroupsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAllowedUserGroupsRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateAllowedUserGroupsRequestWithBody constructs an http.Request for the UpdateAllowedUserGroups method, with any body, and a specified content type
+func NewUpdateAllowedUserGroupsRequestWithBody(server string, id ClientID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/allowed-user-groups"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteClientLogoRequest constructs an http.Request for the DeleteClientLogo method
+func NewDeleteClientLogoRequest(server string, id ClientID, params *DeleteClientLogoParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/logo"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Light != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "light", *params.Light, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateClientLogoRequestWithBody constructs an http.Request for the UpdateClientLogo method, with any body, and a specified content type
+func NewUpdateClientLogoRequestWithBody(server string, id ClientID, params *UpdateClientLogoParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/logo"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Light != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "light", *params.Light, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPreviewClientDataForUserRequest constructs an http.Request for the PreviewClientDataForUser method
+func NewPreviewClientDataForUserRequest(server string, id ClientID, userID string, params *PreviewClientDataForUserParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "userId", userID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/preview/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Scopes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scopes", *params.Scopes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRefreshClientMetadataDocumentRequest constructs an http.Request for the RefreshClientMetadataDocument method
+func NewRefreshClientMetadataDocumentRequest(server string, id ClientID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/refresh"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetSCIMServiceProviderRequest constructs an http.Request for the GetSCIMServiceProvider method
+func NewGetSCIMServiceProviderRequest(server string, id ClientID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/scim-service-provider"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListClientSecretsRequest constructs an http.Request for the ListClientSecrets method
+func NewListClientSecretsRequest(server string, id ClientID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/secrets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateClientSecretRequest calls the generic CreateClientSecret builder with application/json body
+func NewCreateClientSecretRequest(server string, id ClientID, body CreateClientSecretJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateClientSecretRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewCreateClientSecretRequestWithBody constructs an http.Request for the CreateClientSecret method, with any body, and a specified content type
+func NewCreateClientSecretRequestWithBody(server string, id ClientID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/secrets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteClientSecretRequest constructs an http.Request for the DeleteClientSecret method
+func NewDeleteClientSecretRequest(server string, id ClientID, secretID string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "secretId", secretID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/clients/" + pathParam0 + "/secrets/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetCustomClaimSuggestionsRequest constructs an http.Request for the GetCustomClaimSuggestions method
 func NewGetCustomClaimSuggestionsRequest(server string) (*http.Request, error) {
 	var err error
@@ -11838,8 +13700,8 @@ func NewUpdateCustomClaimsForUserRequestWithBody(server string, userID string, c
 	return req, nil
 }
 
-// NewListOIDCClaimMappingPoliciesRequest constructs an http.Request for the ListOIDCClaimMappingPolicies method
-func NewListOIDCClaimMappingPoliciesRequest(server string, params *ListOIDCClaimMappingPoliciesParams) (*http.Request, error) {
+// NewListCustomScopesRequest constructs an http.Request for the ListCustomScopes method
+func NewListCustomScopesRequest(server string, params *ListCustomScopesParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -11847,7 +13709,7 @@ func NewListOIDCClaimMappingPoliciesRequest(server string, params *ListOIDCClaim
 		return nil, err
 	}
 
-	operationPath := "/api/admin/oidc/claim-mapping-policies"
+	operationPath := "/api/admin/custom-scopes"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -11940,19 +13802,19 @@ func NewListOIDCClaimMappingPoliciesRequest(server string, params *ListOIDCClaim
 	return req, nil
 }
 
-// NewCreateOIDCClaimMappingPolicyRequest calls the generic CreateOIDCClaimMappingPolicy builder with application/json body
-func NewCreateOIDCClaimMappingPolicyRequest(server string, body CreateOIDCClaimMappingPolicyJSONRequestBody) (*http.Request, error) {
+// NewCreateCustomScopeRequest calls the generic CreateCustomScope builder with application/json body
+func NewCreateCustomScopeRequest(server string, body CreateCustomScopeJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateOIDCClaimMappingPolicyRequestWithBody(server, "application/json", bodyReader)
+	return NewCreateCustomScopeRequestWithBody(server, "application/json", bodyReader)
 }
 
-// NewCreateOIDCClaimMappingPolicyRequestWithBody constructs an http.Request for the CreateOIDCClaimMappingPolicy method, with any body, and a specified content type
-func NewCreateOIDCClaimMappingPolicyRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+// NewCreateCustomScopeRequestWithBody constructs an http.Request for the CreateCustomScope method, with any body, and a specified content type
+func NewCreateCustomScopeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -11960,7 +13822,7 @@ func NewCreateOIDCClaimMappingPolicyRequestWithBody(server string, contentType s
 		return nil, err
 	}
 
-	operationPath := "/api/admin/oidc/claim-mapping-policies"
+	operationPath := "/api/admin/custom-scopes"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -11980,19 +13842,8 @@ func NewCreateOIDCClaimMappingPolicyRequestWithBody(server string, contentType s
 	return req, nil
 }
 
-// NewPreviewClaimMappingsRequest calls the generic PreviewClaimMappings builder with application/json body
-func NewPreviewClaimMappingsRequest(server string, body PreviewClaimMappingsJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPreviewClaimMappingsRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewPreviewClaimMappingsRequestWithBody constructs an http.Request for the PreviewClaimMappings method, with any body, and a specified content type
-func NewPreviewClaimMappingsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+// NewListKeysOfAllCustomScopesRequest constructs an http.Request for the ListKeysOfAllCustomScopes method
+func NewListKeysOfAllCustomScopesRequest(server string) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -12000,77 +13851,7 @@ func NewPreviewClaimMappingsRequestWithBody(server string, contentType string, b
 		return nil, err
 	}
 
-	operationPath := "/api/admin/oidc/claim-mapping-policies/preview"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteOIDCClaimMappingPolicyRequest constructs an http.Request for the DeleteOIDCClaimMappingPolicy method
-func NewDeleteOIDCClaimMappingPolicyRequest(server string, id string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/claim-mapping-policies/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetOIDCClaimMappingPolicyRequest constructs an http.Request for the GetOIDCClaimMappingPolicy method
-func NewGetOIDCClaimMappingPolicyRequest(server string, id string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/claim-mapping-policies/" + pathParam0
+	operationPath := "/api/admin/custom-scopes/keys"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -12088,19 +13869,8 @@ func NewGetOIDCClaimMappingPolicyRequest(server string, id string) (*http.Reques
 	return req, nil
 }
 
-// NewPatchOIDCClaimMappingPolicyRequest calls the generic PatchOIDCClaimMappingPolicy builder with application/json body
-func NewPatchOIDCClaimMappingPolicyRequest(server string, id string, body PatchOIDCClaimMappingPolicyJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPatchOIDCClaimMappingPolicyRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewPatchOIDCClaimMappingPolicyRequestWithBody constructs an http.Request for the PatchOIDCClaimMappingPolicy method, with any body, and a specified content type
-func NewPatchOIDCClaimMappingPolicyRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+// NewDeleteCustomScopeRequest constructs an http.Request for the DeleteCustomScope method
+func NewDeleteCustomScopeRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -12115,7 +13885,52 @@ func NewPatchOIDCClaimMappingPolicyRequestWithBody(server string, id string, con
 		return nil, err
 	}
 
-	operationPath := "/api/admin/oidc/claim-mapping-policies/" + pathParam0
+	operationPath := "/api/admin/custom-scopes/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchCustomScopeRequest calls the generic PatchCustomScope builder with application/json body
+func NewPatchCustomScopeRequest(server string, id string, body PatchCustomScopeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchCustomScopeRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPatchCustomScopeRequestWithBody constructs an http.Request for the PatchCustomScope method, with any body, and a specified content type
+func NewPatchCustomScopeRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/custom-scopes/" + pathParam0
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -12135,19 +13950,19 @@ func NewPatchOIDCClaimMappingPolicyRequestWithBody(server string, id string, con
 	return req, nil
 }
 
-// NewUpdateOIDCClaimMappingPolicyRequest calls the generic UpdateOIDCClaimMappingPolicy builder with application/json body
-func NewUpdateOIDCClaimMappingPolicyRequest(server string, id string, body UpdateOIDCClaimMappingPolicyJSONRequestBody) (*http.Request, error) {
+// NewUpdateCustomScopeRequest calls the generic UpdateCustomScope builder with application/json body
+func NewUpdateCustomScopeRequest(server string, id string, body UpdateCustomScopeJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateOIDCClaimMappingPolicyRequestWithBody(server, id, "application/json", bodyReader)
+	return NewUpdateCustomScopeRequestWithBody(server, id, "application/json", bodyReader)
 }
 
-// NewUpdateOIDCClaimMappingPolicyRequestWithBody constructs an http.Request for the UpdateOIDCClaimMappingPolicy method, with any body, and a specified content type
-func NewUpdateOIDCClaimMappingPolicyRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+// NewUpdateCustomScopeRequestWithBody constructs an http.Request for the UpdateCustomScope method, with any body, and a specified content type
+func NewUpdateCustomScopeRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -12162,1625 +13977,7 @@ func NewUpdateOIDCClaimMappingPolicyRequestWithBody(server string, id string, co
 		return nil, err
 	}
 
-	operationPath := "/api/admin/oidc/claim-mapping-policies/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyRequest constructs an http.Request for the ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy method
-func NewListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyRequest(server string, id string, params *ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/claim-mapping-policies/" + pathParam0 + "/assignable-clients"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Search != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationLimit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortColumn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortDirection != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersClientType != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[clientType]", *params.FiltersClientType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersDisabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[disabled]", *params.FiltersDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersIsGroupRestricted != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersPKCEEnabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersPKCESupported != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceSupported]", *params.FiltersPKCESupported, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersRequiresPushedAuthorizationRequests != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresPushedAuthorizationRequests]", *params.FiltersRequiresPushedAuthorizationRequests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersRequiresReauthentication != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresReauthentication]", *params.FiltersRequiresReauthentication, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersSkipConsent != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[skipConsent]", *params.FiltersSkipConsent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListOIDCClientsUsingClaimMappingPolicyRequest constructs an http.Request for the ListOIDCClientsUsingClaimMappingPolicy method
-func NewListOIDCClientsUsingClaimMappingPolicyRequest(server string, id string, params *ListOIDCClientsUsingClaimMappingPolicyParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/claim-mapping-policies/" + pathParam0 + "/clients"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Search != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationLimit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortColumn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortDirection != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersClientType != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[clientType]", *params.FiltersClientType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersDisabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[disabled]", *params.FiltersDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersIsGroupRestricted != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersPKCEEnabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersPKCESupported != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceSupported]", *params.FiltersPKCESupported, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersRequiresPushedAuthorizationRequests != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresPushedAuthorizationRequests]", *params.FiltersRequiresPushedAuthorizationRequests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersRequiresReauthentication != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresReauthentication]", *params.FiltersRequiresReauthentication, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersSkipConsent != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[skipConsent]", *params.FiltersSkipConsent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewDetachOIDCClientFromClaimMappingPolicyRequest constructs an http.Request for the DetachOIDCClientFromClaimMappingPolicy method
-func NewDetachOIDCClientFromClaimMappingPolicyRequest(server string, id string, clientID OIDCClientID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "clientId", clientID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/claim-mapping-policies/" + pathParam0 + "/clients/" + pathParam1
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewAssignOIDCClientToClaimMappingPolicyRequest constructs an http.Request for the AssignOIDCClientToClaimMappingPolicy method
-func NewAssignOIDCClientToClaimMappingPolicyRequest(server string, id string, clientID OIDCClientID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "clientId", clientID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/claim-mapping-policies/" + pathParam0 + "/clients/" + pathParam1
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListOIDCClientsRequest constructs an http.Request for the ListOIDCClients method
-func NewListOIDCClientsRequest(server string, params *ListOIDCClientsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Search != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationLimit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortColumn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortDirection != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersClientType != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[clientType]", *params.FiltersClientType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersDisabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[disabled]", *params.FiltersDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersIsGroupRestricted != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersPKCEEnabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersPKCESupported != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceSupported]", *params.FiltersPKCESupported, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersRequiresPushedAuthorizationRequests != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresPushedAuthorizationRequests]", *params.FiltersRequiresPushedAuthorizationRequests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersRequiresReauthentication != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresReauthentication]", *params.FiltersRequiresReauthentication, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersSkipConsent != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[skipConsent]", *params.FiltersSkipConsent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateOIDCClientRequest calls the generic CreateOIDCClient builder with application/json body
-func NewCreateOIDCClientRequest(server string, body CreateOIDCClientJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateOIDCClientRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateOIDCClientRequestWithBody constructs an http.Request for the CreateOIDCClient method, with any body, and a specified content type
-func NewCreateOIDCClientRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteOIDCClientRequest constructs an http.Request for the DeleteOIDCClient method
-func NewDeleteOIDCClientRequest(server string, id OIDCClientID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetOIDCClientRequest constructs an http.Request for the GetOIDCClient method
-func NewGetOIDCClientRequest(server string, id OIDCClientID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPatchOIDCClientRequest calls the generic PatchOIDCClient builder with application/json body
-func NewPatchOIDCClientRequest(server string, id OIDCClientID, body PatchOIDCClientJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPatchOIDCClientRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewPatchOIDCClientRequestWithBody constructs an http.Request for the PatchOIDCClient method, with any body, and a specified content type
-func NewPatchOIDCClientRequestWithBody(server string, id OIDCClientID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUpdateOIDCClientRequest calls the generic UpdateOIDCClient builder with application/json body
-func NewUpdateOIDCClientRequest(server string, id OIDCClientID, body UpdateOIDCClientJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateOIDCClientRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewUpdateOIDCClientRequestWithBody constructs an http.Request for the UpdateOIDCClient method, with any body, and a specified content type
-func NewUpdateOIDCClientRequestWithBody(server string, id OIDCClientID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUpdateAllowedUserGroupsRequest calls the generic UpdateAllowedUserGroups builder with application/json body
-func NewUpdateAllowedUserGroupsRequest(server string, id OIDCClientID, body UpdateAllowedUserGroupsJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAllowedUserGroupsRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewUpdateAllowedUserGroupsRequestWithBody constructs an http.Request for the UpdateAllowedUserGroups method, with any body, and a specified content type
-func NewUpdateAllowedUserGroupsRequestWithBody(server string, id OIDCClientID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/allowed-user-groups"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteClientLogoRequest constructs an http.Request for the DeleteClientLogo method
-func NewDeleteClientLogoRequest(server string, id OIDCClientID, params *DeleteClientLogoParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/logo"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Light != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "light", *params.Light, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateClientLogoRequestWithBody constructs an http.Request for the UpdateClientLogo method, with any body, and a specified content type
-func NewUpdateClientLogoRequestWithBody(server string, id OIDCClientID, params *UpdateClientLogoParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/logo"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Light != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "light", *params.Light, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewPreviewOIDCClientDataForUserRequest constructs an http.Request for the PreviewOIDCClientDataForUser method
-func NewPreviewOIDCClientDataForUserRequest(server string, id OIDCClientID, userID string, params *PreviewOIDCClientDataForUserParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "userId", userID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/preview/" + pathParam1
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Scopes != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scopes", *params.Scopes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRefreshClientMetadataDocumentRequest constructs an http.Request for the RefreshClientMetadataDocument method
-func NewRefreshClientMetadataDocumentRequest(server string, id OIDCClientID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/refresh"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetSCIMServiceProviderRequest constructs an http.Request for the GetSCIMServiceProvider method
-func NewGetSCIMServiceProviderRequest(server string, id OIDCClientID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/scim-service-provider"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListClientSecretsRequest constructs an http.Request for the ListClientSecrets method
-func NewListClientSecretsRequest(server string, id OIDCClientID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/secrets"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateClientSecretRequest calls the generic CreateClientSecret builder with application/json body
-func NewCreateClientSecretRequest(server string, id OIDCClientID, body CreateClientSecretJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateClientSecretRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewCreateClientSecretRequestWithBody constructs an http.Request for the CreateClientSecret method, with any body, and a specified content type
-func NewCreateClientSecretRequestWithBody(server string, id OIDCClientID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/secrets"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteClientSecretRequest constructs an http.Request for the DeleteClientSecret method
-func NewDeleteClientSecretRequest(server string, id OIDCClientID, secretID string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "secretId", secretID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/clients/" + pathParam0 + "/secrets/" + pathParam1
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListCustomOIDCScopesRequest constructs an http.Request for the ListCustomOIDCScopes method
-func NewListCustomOIDCScopesRequest(server string, params *ListCustomOIDCScopesParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/custom-scopes"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Search != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationLimit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortColumn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortDirection != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateCustomOIDCScopeRequest calls the generic CreateCustomOIDCScope builder with application/json body
-func NewCreateCustomOIDCScopeRequest(server string, body CreateCustomOIDCScopeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateCustomOIDCScopeRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateCustomOIDCScopeRequestWithBody constructs an http.Request for the CreateCustomOIDCScope method, with any body, and a specified content type
-func NewCreateCustomOIDCScopeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/custom-scopes"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListKeysOfAllCustomOIDCScopesRequest constructs an http.Request for the ListKeysOfAllCustomOIDCScopes method
-func NewListKeysOfAllCustomOIDCScopesRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/custom-scopes/keys"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewDeleteCustomOIDCScopeRequest constructs an http.Request for the DeleteCustomOIDCScope method
-func NewDeleteCustomOIDCScopeRequest(server string, id string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/custom-scopes/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPatchCustomOIDCScopeRequest calls the generic PatchCustomOIDCScope builder with application/json body
-func NewPatchCustomOIDCScopeRequest(server string, id string, body PatchCustomOIDCScopeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPatchCustomOIDCScopeRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewPatchCustomOIDCScopeRequestWithBody constructs an http.Request for the PatchCustomOIDCScope method, with any body, and a specified content type
-func NewPatchCustomOIDCScopeRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/custom-scopes/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUpdateCustomOIDCScopeRequest calls the generic UpdateCustomOIDCScope builder with application/json body
-func NewUpdateCustomOIDCScopeRequest(server string, id string, body UpdateCustomOIDCScopeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateCustomOIDCScopeRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewUpdateCustomOIDCScopeRequestWithBody constructs an http.Request for the UpdateCustomOIDCScope method, with any body, and a specified content type
-func NewUpdateCustomOIDCScopeRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/custom-scopes/" + pathParam0
+	operationPath := "/api/admin/custom-scopes/" + pathParam0
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -13809,7 +14006,7 @@ func NewSearchLogoPresetsRequest(server string, params *SearchLogoPresetsParams)
 		return nil, err
 	}
 
-	operationPath := "/api/admin/oidc/logo-presets"
+	operationPath := "/api/admin/logo-presets"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -13831,127 +14028,6 @@ func NewSearchLogoPresetsRequest(server string, params *SearchLogoPresetsParams)
 		if params.Search != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAuthorizedClientsForUserRequest constructs an http.Request for the ListAuthorizedClientsForUser method
-func NewListAuthorizedClientsForUserRequest(server string, id string, params *ListAuthorizedClientsForUserParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/admin/oidc/users/" + pathParam0 + "/authorized-clients"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Search != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationLimit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortColumn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortDirection != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersHasLaunchURL != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[hasLaunchURL]", *params.FiltersHasLaunchURL, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -14645,19 +14721,19 @@ func NewUpdateUserGroupRequestWithBody(server string, id string, contentType str
 	return req, nil
 }
 
-// NewUpdateAllowedOIDCClientsRequest calls the generic UpdateAllowedOIDCClients builder with application/json body
-func NewUpdateAllowedOIDCClientsRequest(server string, id string, body UpdateAllowedOIDCClientsJSONRequestBody) (*http.Request, error) {
+// NewUpdateAllowedClientsRequest calls the generic UpdateAllowedClients builder with application/json body
+func NewUpdateAllowedClientsRequest(server string, id string, body UpdateAllowedClientsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAllowedOIDCClientsRequestWithBody(server, id, "application/json", bodyReader)
+	return NewUpdateAllowedClientsRequestWithBody(server, id, "application/json", bodyReader)
 }
 
-// NewUpdateAllowedOIDCClientsRequestWithBody constructs an http.Request for the UpdateAllowedOIDCClients method, with any body, and a specified content type
-func NewUpdateAllowedOIDCClientsRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+// NewUpdateAllowedClientsRequestWithBody constructs an http.Request for the UpdateAllowedClients method, with any body, and a specified content type
+func NewUpdateAllowedClientsRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -14672,7 +14748,7 @@ func NewUpdateAllowedOIDCClientsRequestWithBody(server string, id string, conten
 		return nil, err
 	}
 
-	operationPath := "/api/admin/user-groups/" + pathParam0 + "/allowed-oidc-clients"
+	operationPath := "/api/admin/user-groups/" + pathParam0 + "/allowed-clients"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -15075,6 +15151,127 @@ func NewUpdateUserRequestWithBody(server string, id string, contentType string, 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListAuthorizedClientsForUserRequest constructs an http.Request for the ListAuthorizedClientsForUser method
+func NewListAuthorizedClientsForUserRequest(server string, id string, params *ListAuthorizedClientsForUserParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/users/" + pathParam0 + "/authorized-clients"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortColumn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersHasLaunchURL != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[hasLaunchURL]", *params.FiltersHasLaunchURL, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -16275,6 +16472,67 @@ func NewListAuditLogsRequest(server string, params *ListAuditLogsParams) (*http.
 	return req, nil
 }
 
+// NewGetClientLogoRequest constructs an http.Request for the GetClientLogo method
+func NewGetClientLogoRequest(server string, id ClientID, params *GetClientLogoParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/clients/" + pathParam0 + "/logo"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Light != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "light", *params.Light, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCreateDeviceLoginRequestRequest constructs an http.Request for the CreateDeviceLoginRequest method
 func NewCreateDeviceLoginRequestRequest(server string) (*http.Request, error) {
 	var err error
@@ -16470,67 +16728,6 @@ func NewListOptionalFeaturesRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewGetClientLogoRequest constructs an http.Request for the GetClientLogo method
-func NewGetClientLogoRequest(server string, id string, params *GetClientLogoParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/oidc/clients/" + pathParam0 + "/logo"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Light != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "light", *params.Light, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewIntrospectOIDCTokensRequestWithFormdataBody calls the generic IntrospectOIDCTokens builder with application/x-www-form-urlencoded body
 func NewIntrospectOIDCTokensRequestWithFormdataBody(server string, body IntrospectOIDCTokensFormdataRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -16588,364 +16785,6 @@ func NewGetUserInformationRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAuthorizedClientsForCurrentUserRequest constructs an http.Request for the ListAuthorizedClientsForCurrentUser method
-func NewListAuthorizedClientsForCurrentUserRequest(server string, params *ListAuthorizedClientsForCurrentUserParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/oidc/users/me/authorized-clients"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Search != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationLimit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortColumn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortDirection != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersHasLaunchURL != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[hasLaunchURL]", *params.FiltersHasLaunchURL, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRevokeAuthorizationForOIDCClientRequest constructs an http.Request for the RevokeAuthorizationForOIDCClient method
-func NewRevokeAuthorizationForOIDCClientRequest(server string, clientID OIDCClientID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "clientId", clientID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/oidc/users/me/authorized-clients/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAccessibleOIDCClientsForCurrentUserRequest constructs an http.Request for the ListAccessibleOIDCClientsForCurrentUser method
-func NewListAccessibleOIDCClientsForCurrentUserRequest(server string, params *ListAccessibleOIDCClientsForCurrentUserParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/oidc/users/me/clients"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Search != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PaginationLimit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortColumn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortDirection != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersClientType != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[clientType]", *params.FiltersClientType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersDisabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[disabled]", *params.FiltersDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersIsGroupRestricted != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersPKCEEnabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersPKCESupported != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceSupported]", *params.FiltersPKCESupported, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersRequiresPushedAuthorizationRequests != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresPushedAuthorizationRequests]", *params.FiltersRequiresPushedAuthorizationRequests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersRequiresReauthentication != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresReauthentication]", *params.FiltersRequiresReauthentication, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersSkipConsent != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[skipConsent]", *params.FiltersSkipConsent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FiltersHasLaunchURL != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[hasLaunchURL]", *params.FiltersHasLaunchURL, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -17388,6 +17227,364 @@ func NewUpdateCurrentUserRequestWithBody(server string, contentType string, body
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListAuthorizedClientsForCurrentUserRequest constructs an http.Request for the ListAuthorizedClientsForCurrentUser method
+func NewListAuthorizedClientsForCurrentUserRequest(server string, params *ListAuthorizedClientsForCurrentUserParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/users/me/authorized-clients"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortColumn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersHasLaunchURL != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[hasLaunchURL]", *params.FiltersHasLaunchURL, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRevokeAuthorizationForClientRequest constructs an http.Request for the RevokeAuthorizationForClient method
+func NewRevokeAuthorizationForClientRequest(server string, clientID ClientID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "clientId", clientID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/users/me/authorized-clients/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListAccessibleClientsForCurrentUserRequest constructs an http.Request for the ListAccessibleClientsForCurrentUser method
+func NewListAccessibleClientsForCurrentUserRequest(server string, params *ListAccessibleClientsForCurrentUserParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/users/me/clients"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortColumn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[column]", *params.SortColumn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort[direction]", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersClientType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[clientType]", *params.FiltersClientType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersDisabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[disabled]", *params.FiltersDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersIsGroupRestricted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersPKCEEnabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersPKCESupported != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceSupported]", *params.FiltersPKCESupported, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersRequiresPushedAuthorizationRequests != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresPushedAuthorizationRequests]", *params.FiltersRequiresPushedAuthorizationRequests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersRequiresReauthentication != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[requiresReauthentication]", *params.FiltersRequiresReauthentication, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersSkipConsent != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[skipConsent]", *params.FiltersSkipConsent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersHasLaunchURL != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[hasLaunchURL]", *params.FiltersHasLaunchURL, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -17927,25 +18124,25 @@ type ClientWithResponsesInterface interface {
 
 	// ListAPIsClientMayAccessWithResponse List APIs a client may access
 	//
-	// Get every API the OIDC client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
+	// Get every API the client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/admin/api-access/{clientId}/apis (the `ListAPIsClientMayAccess` operationId).
-	ListAPIsClientMayAccessWithResponse(ctx context.Context, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*ListAPIsClientMayAccessResponse, error)
+	ListAPIsClientMayAccessWithResponse(ctx context.Context, clientID ClientID, reqEditors ...RequestEditorFn) (*ListAPIsClientMayAccessResponse, error)
 
 	// ListAPIsClientCanStillBeGrantedAccessToWithResponse List APIs a client can still be granted access to
 	//
-	// Get a paginated list of APIs the OIDC client cannot already reach.
+	// Get a paginated list of APIs the client cannot already reach.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/admin/api-access/{clientId}/assignable-apis (the `ListAPIsClientCanStillBeGrantedAccessTo` operationId).
-	ListAPIsClientCanStillBeGrantedAccessToWithResponse(ctx context.Context, clientID OIDCClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams, reqEditors ...RequestEditorFn) (*ListAPIsClientCanStillBeGrantedAccessToResponse, error)
+	ListAPIsClientCanStillBeGrantedAccessToWithResponse(ctx context.Context, clientID ClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams, reqEditors ...RequestEditorFn) (*ListAPIsClientCanStillBeGrantedAccessToResponse, error)
 
 	// ListAPIsWithResponse List APIs
 	//
@@ -18048,7 +18245,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListClientsThatCanStillBeGrantedAccessToAPIWithResponse List clients that can still be granted access to an API
 	//
-	// Get a paginated list of OIDC clients that have no grant on the API yet.
+	// Get a paginated list of clients that have no grant on the API yet.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 	//
@@ -18081,7 +18278,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListClientsWithAccessToAPIWithResponse List clients with access to an API
 	//
-	// Get a paginated list of OIDC clients that may reach the API, with their permissions split into user-delegated and client (machine-to-machine) access.
+	// Get a paginated list of clients that may reach the API, with their permissions split into user-delegated and client (machine-to-machine) access.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 	//
@@ -18092,36 +18289,36 @@ type ClientWithResponsesInterface interface {
 
 	// RevokeClientAccessToAPIWithResponse Revoke a client's access to an API
 	//
-	// Remove every permission of this API a single OIDC client was allowed to request.
+	// Remove every permission of this API a single client was allowed to request.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/admin/apis/{id}/clients/{clientId} (the `RevokeClientAccessToAPI` operationId).
-	RevokeClientAccessToAPIWithResponse(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*RevokeClientAccessToAPIResponse, error)
+	RevokeClientAccessToAPIWithResponse(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*RevokeClientAccessToAPIResponse, error)
 
 	// UpdateClientAccessToAPIWithBodyWithResponse Update a client's access to an API
 	//
-	// Replace the permissions of this API a single OIDC client may request, leaving its grants on other APIs untouched.
+	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/admin/apis/{id}/clients/{clientId} (the `UpdateClientAccessToAPI` operationId).
-	UpdateClientAccessToAPIWithBodyWithResponse(ctx context.Context, id string, clientID OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientAccessToAPIResponse, error)
+	UpdateClientAccessToAPIWithBodyWithResponse(ctx context.Context, id string, clientID ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientAccessToAPIResponse, error)
 
 	// UpdateClientAccessToAPIWithResponse Update a client's access to an API
 	//
-	// Replace the permissions of this API a single OIDC client may request, leaving its grants on other APIs untouched.
+	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/admin/apis/{id}/clients/{clientId} (the `UpdateClientAccessToAPI` operationId).
-	UpdateClientAccessToAPIWithResponse(ctx context.Context, id string, clientID OIDCClientID, body UpdateClientAccessToAPIJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientAccessToAPIResponse, error)
+	UpdateClientAccessToAPIWithResponse(ctx context.Context, id string, clientID ClientID, body UpdateClientAccessToAPIJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientAccessToAPIResponse, error)
 
 	// UpdateAPIPermissionsWithBodyWithResponse Update API permissions
 	//
@@ -18376,6 +18573,391 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/admin/audit-logs/filters/users (the `ListUsersWithIDs` operationId).
 	ListUsersWithIDsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListUsersWithIDsResponse, error)
 
+	// ListClaimMappingPoliciesWithResponse List claim mapping policies
+	//
+	// Get a paginated list of claim mapping policies with optional search and sorting.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/claim-mapping-policies (the `ListClaimMappingPolicies` operationId).
+	ListClaimMappingPoliciesWithResponse(ctx context.Context, params *ListClaimMappingPoliciesParams, reqEditors ...RequestEditorFn) (*ListClaimMappingPoliciesResponse, error)
+
+	// CreateClaimMappingPolicyWithBodyWithResponse Create claim mapping policy
+	//
+	// Create a new claim mapping policy.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies (the `CreateClaimMappingPolicy` operationId).
+	CreateClaimMappingPolicyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClaimMappingPolicyResponse, error)
+
+	// CreateClaimMappingPolicyWithResponse Create claim mapping policy
+	//
+	// Create a new claim mapping policy.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies (the `CreateClaimMappingPolicy` operationId).
+	CreateClaimMappingPolicyWithResponse(ctx context.Context, body CreateClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClaimMappingPolicyResponse, error)
+
+	// PreviewClaimMappingsWithBodyWithResponse Preview claim mappings
+	//
+	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
+	PreviewClaimMappingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewClaimMappingsResponse, error)
+
+	// PreviewClaimMappingsWithResponse Preview claim mappings
+	//
+	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
+	PreviewClaimMappingsWithResponse(ctx context.Context, body PreviewClaimMappingsJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewClaimMappingsResponse, error)
+
+	// DeleteClaimMappingPolicyWithResponse Delete a claim mapping policy
+	//
+	// Delete a claim mapping policy by ID.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/admin/claim-mapping-policies/{id} (the `DeleteClaimMappingPolicy` operationId).
+	DeleteClaimMappingPolicyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteClaimMappingPolicyResponse, error)
+
+	// GetClaimMappingPolicyWithResponse Get a claim mapping policy
+	//
+	// Retrieve an existing claim mapping policy.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/claim-mapping-policies/{id} (the `GetClaimMappingPolicy` operationId).
+	GetClaimMappingPolicyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetClaimMappingPolicyResponse, error)
+
+	// PatchClaimMappingPolicyWithBodyWithResponse Update a claim mapping policy
+	//
+	// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/admin/claim-mapping-policies/{id} (the `PatchClaimMappingPolicy` operationId).
+	PatchClaimMappingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchClaimMappingPolicyResponse, error)
+
+	// PatchClaimMappingPolicyWithResponse Update a claim mapping policy
+	//
+	// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/admin/claim-mapping-policies/{id} (the `PatchClaimMappingPolicy` operationId).
+	PatchClaimMappingPolicyWithResponse(ctx context.Context, id string, body PatchClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchClaimMappingPolicyResponse, error)
+
+	// UpdateClaimMappingPolicyWithBodyWithResponse Update a claim mapping policy
+	//
+	// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/admin/claim-mapping-policies/{id} (the `UpdateClaimMappingPolicy` operationId).
+	UpdateClaimMappingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClaimMappingPolicyResponse, error)
+
+	// UpdateClaimMappingPolicyWithResponse Update a claim mapping policy
+	//
+	// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/admin/claim-mapping-policies/{id} (the `UpdateClaimMappingPolicy` operationId).
+	UpdateClaimMappingPolicyWithResponse(ctx context.Context, id string, body UpdateClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClaimMappingPolicyResponse, error)
+
+	// ListClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse List clients that can still be assigned to a claim mapping policy
+	//
+	// Get a paginated list of the clients that are not on this claim mapping policy yet.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/claim-mapping-policies/{id}/assignable-clients (the `ListClientsThatCanStillBeAssignedToClaimMappingPolicy` operationId).
+	ListClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse(ctx context.Context, id string, params *ListClientsThatCanStillBeAssignedToClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse, error)
+
+	// ListClientsUsingClaimMappingPolicyWithResponse List clients using a claim mapping policy
+	//
+	// Get a paginated list of the clients assigned to a claim mapping policy.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/claim-mapping-policies/{id}/clients (the `ListClientsUsingClaimMappingPolicy` operationId).
+	ListClientsUsingClaimMappingPolicyWithResponse(ctx context.Context, id string, params *ListClientsUsingClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*ListClientsUsingClaimMappingPolicyResponse, error)
+
+	// DetachClientFromClaimMappingPolicyWithResponse Detach a client from a claim mapping policy
+	//
+	// Remove a client from this claim mapping policy, so it falls back to the default one.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/admin/claim-mapping-policies/{id}/clients/{clientId} (the `DetachClientFromClaimMappingPolicy` operationId).
+	DetachClientFromClaimMappingPolicyWithResponse(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*DetachClientFromClaimMappingPolicyResponse, error)
+
+	// AssignClientToClaimMappingPolicyWithResponse Assign a client to a claim mapping policy
+	//
+	// Point a client at this claim mapping policy, replacing the policy it was on.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/claim-mapping-policies/{id}/clients/{clientId} (the `AssignClientToClaimMappingPolicy` operationId).
+	AssignClientToClaimMappingPolicyWithResponse(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*AssignClientToClaimMappingPolicyResponse, error)
+
+	// ListClientsWithResponse List clients
+	//
+	// Get a paginated list of clients with optional search and sorting.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/clients (the `ListClients` operationId).
+	ListClientsWithResponse(ctx context.Context, params *ListClientsParams, reqEditors ...RequestEditorFn) (*ListClientsResponse, error)
+
+	// CreateClientWithBodyWithResponse Create client
+	//
+	// Create a new client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/clients (the `CreateClient` operationId).
+	CreateClientWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClientResponse, error)
+
+	// CreateClientWithResponse Create client
+	//
+	// Create a new client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/clients (the `CreateClient` operationId).
+	CreateClientWithResponse(ctx context.Context, body CreateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClientResponse, error)
+
+	// DeleteClientWithResponse Delete client
+	//
+	// Delete a client by ID.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/admin/clients/{id} (the `DeleteClient` operationId).
+	DeleteClientWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*DeleteClientResponse, error)
+
+	// GetClientWithResponse Get client
+	//
+	// Get detailed information about a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/clients/{id} (the `GetClient` operationId).
+	GetClientWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*GetClientResponse, error)
+
+	// PatchClientWithBodyWithResponse Update client
+	//
+	// Update an existing client, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/admin/clients/{id} (the `PatchClient` operationId).
+	PatchClientWithBodyWithResponse(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchClientResponse, error)
+
+	// PatchClientWithResponse Update client
+	//
+	// Update an existing client, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/admin/clients/{id} (the `PatchClient` operationId).
+	PatchClientWithResponse(ctx context.Context, id ClientID, body PatchClientJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchClientResponse, error)
+
+	// UpdateClientWithBodyWithResponse Update client
+	//
+	// Update an existing client, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/admin/clients/{id} (the `UpdateClient` operationId).
+	UpdateClientWithBodyWithResponse(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientResponse, error)
+
+	// UpdateClientWithResponse Update client
+	//
+	// Update an existing client, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/admin/clients/{id} (the `UpdateClient` operationId).
+	UpdateClientWithResponse(ctx context.Context, id ClientID, body UpdateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientResponse, error)
+
+	// UpdateAllowedUserGroupsWithBodyWithResponse Update allowed user groups
+	//
+	// Update the user groups allowed to access a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/admin/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
+	UpdateAllowedUserGroupsWithBodyWithResponse(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedUserGroupsResponse, error)
+
+	// UpdateAllowedUserGroupsWithResponse Update allowed user groups
+	//
+	// Update the user groups allowed to access a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/admin/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
+	UpdateAllowedUserGroupsWithResponse(ctx context.Context, id ClientID, body UpdateAllowedUserGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedUserGroupsResponse, error)
+
+	// DeleteClientLogoWithResponse Delete client logo
+	//
+	// Delete the logo for a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/admin/clients/{id}/logo (the `DeleteClientLogo` operationId).
+	DeleteClientLogoWithResponse(ctx context.Context, id ClientID, params *DeleteClientLogoParams, reqEditors ...RequestEditorFn) (*DeleteClientLogoResponse, error)
+
+	// UpdateClientLogoWithBodyWithResponse Update client logo
+	//
+	// Upload or update the logo for a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/clients/{id}/logo (the `UpdateClientLogo` operationId).
+	UpdateClientLogoWithBodyWithResponse(ctx context.Context, id ClientID, params *UpdateClientLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientLogoResponse, error)
+
+	// PreviewClientDataForUserWithResponse Preview client data for user
+	//
+	// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/clients/{id}/preview/{userId} (the `PreviewClientDataForUser` operationId).
+	PreviewClientDataForUserWithResponse(ctx context.Context, id ClientID, userID string, params *PreviewClientDataForUserParams, reqEditors ...RequestEditorFn) (*PreviewClientDataForUserResponse, error)
+
+	// RefreshClientMetadataDocumentWithResponse Refresh client metadata document
+	//
+	// Force a re-fetch of the OAuth Client ID Metadata Document for a CIMD client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/clients/{id}/refresh (the `RefreshClientMetadataDocument` operationId).
+	RefreshClientMetadataDocumentWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*RefreshClientMetadataDocumentResponse, error)
+
+	// GetSCIMServiceProviderWithResponse Get SCIM service provider
+	//
+	// Get the SCIM service provider configuration for a client.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/clients/{id}/scim-service-provider (the `GetSCIMServiceProvider` operationId).
+	GetSCIMServiceProviderWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*GetSCIMServiceProviderResponse, error)
+
+	// ListClientSecretsWithResponse List client secrets
+	//
+	// List the secrets of a client, without disclosing their values.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/clients/{id}/secrets (the `ListClientSecrets` operationId).
+	ListClientSecretsWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*ListClientSecretsResponse, error)
+
+	// CreateClientSecretWithBodyWithResponse Create client secret
+	//
+	// Add a new secret to a client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/clients/{id}/secrets (the `CreateClientSecret` operationId).
+	CreateClientSecretWithBodyWithResponse(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClientSecretResponse, error)
+
+	// CreateClientSecretWithResponse Create client secret
+	//
+	// Add a new secret to a client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/clients/{id}/secrets (the `CreateClientSecret` operationId).
+	CreateClientSecretWithResponse(ctx context.Context, id ClientID, body CreateClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClientSecretResponse, error)
+
+	// DeleteClientSecretWithResponse Delete client secret
+	//
+	// Delete a single secret of a client, making it immediately unusable.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/admin/clients/{id}/secrets/{secretId} (the `DeleteClientSecret` operationId).
+	DeleteClientSecretWithResponse(ctx context.Context, id ClientID, secretID string, reqEditors ...RequestEditorFn) (*DeleteClientSecretResponse, error)
+
 	// GetCustomClaimSuggestionsWithResponse Get custom claim suggestions
 	//
 	// Get a list of suggested custom claim names.
@@ -18431,517 +19013,121 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/admin/custom-claims/user/{userId} (the `UpdateCustomClaimsForUser` operationId).
 	UpdateCustomClaimsForUserWithResponse(ctx context.Context, userID string, body UpdateCustomClaimsForUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomClaimsForUserResponse, error)
 
-	// ListOIDCClaimMappingPoliciesWithResponse List OIDC claim mapping policies
+	// ListCustomScopesWithResponse List custom scopes
 	//
-	// Get a paginated list of OIDC claim mapping policies with optional search and sorting.
+	// Get a paginated list of the custom scopes with optional search and sorting.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/admin/oidc/claim-mapping-policies (the `ListOIDCClaimMappingPolicies` operationId).
-	ListOIDCClaimMappingPoliciesWithResponse(ctx context.Context, params *ListOIDCClaimMappingPoliciesParams, reqEditors ...RequestEditorFn) (*ListOIDCClaimMappingPoliciesResponse, error)
+	// Corresponds with GET /api/admin/custom-scopes (the `ListCustomScopes` operationId).
+	ListCustomScopesWithResponse(ctx context.Context, params *ListCustomScopesParams, reqEditors ...RequestEditorFn) (*ListCustomScopesResponse, error)
 
-	// CreateOIDCClaimMappingPolicyWithBodyWithResponse Create OIDC claim mapping policy
+	// CreateCustomScopeWithBodyWithResponse Create a custom scope
 	//
-	// Create a new OIDC claim mapping policy.
+	// Create a custom scope, which claim mappings can then be released with.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies (the `CreateOIDCClaimMappingPolicy` operationId).
-	CreateOIDCClaimMappingPolicyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOIDCClaimMappingPolicyResponse, error)
+	// Corresponds with POST /api/admin/custom-scopes (the `CreateCustomScope` operationId).
+	CreateCustomScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomScopeResponse, error)
 
-	// CreateOIDCClaimMappingPolicyWithResponse Create OIDC claim mapping policy
+	// CreateCustomScopeWithResponse Create a custom scope
 	//
-	// Create a new OIDC claim mapping policy.
+	// Create a custom scope, which claim mappings can then be released with.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies (the `CreateOIDCClaimMappingPolicy` operationId).
-	CreateOIDCClaimMappingPolicyWithResponse(ctx context.Context, body CreateOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOIDCClaimMappingPolicyResponse, error)
+	// Corresponds with POST /api/admin/custom-scopes (the `CreateCustomScope` operationId).
+	CreateCustomScopeWithResponse(ctx context.Context, body CreateCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomScopeResponse, error)
 
-	// PreviewClaimMappingsWithBodyWithResponse Preview claim mappings
+	// ListKeysOfAllCustomScopesWithResponse List the keys of all custom scopes
 	//
-	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+	// Get the keys of every custom scope, sorted, for pickers that offer all of them at once.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/custom-scopes/keys (the `ListKeysOfAllCustomScopes` operationId).
+	ListKeysOfAllCustomScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListKeysOfAllCustomScopesResponse, error)
+
+	// DeleteCustomScopeWithResponse Delete a custom scope
+	//
+	// Delete a custom scope that no claim mapping is released with.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/admin/custom-scopes/{id} (the `DeleteCustomScope` operationId).
+	DeleteCustomScopeWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteCustomScopeResponse, error)
+
+	// PatchCustomScopeWithBodyWithResponse Update a custom scope
+	//
+	// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
-	PreviewClaimMappingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewClaimMappingsResponse, error)
+	// Corresponds with PATCH /api/admin/custom-scopes/{id} (the `PatchCustomScope` operationId).
+	PatchCustomScopeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchCustomScopeResponse, error)
 
-	// PreviewClaimMappingsWithResponse Preview claim mappings
+	// PatchCustomScopeWithResponse Update a custom scope
 	//
-	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+	// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
-	PreviewClaimMappingsWithResponse(ctx context.Context, body PreviewClaimMappingsJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewClaimMappingsResponse, error)
+	// Corresponds with PATCH /api/admin/custom-scopes/{id} (the `PatchCustomScope` operationId).
+	PatchCustomScopeWithResponse(ctx context.Context, id string, body PatchCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchCustomScopeResponse, error)
 
-	// DeleteOIDCClaimMappingPolicyWithResponse Delete an OIDC claim mapping policy
+	// UpdateCustomScopeWithBodyWithResponse Update a custom scope
 	//
-	// Delete an OIDC claim mapping policy by ID.
+	// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/admin/oidc/claim-mapping-policies/{id} (the `DeleteOIDCClaimMappingPolicy` operationId).
-	DeleteOIDCClaimMappingPolicyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteOIDCClaimMappingPolicyResponse, error)
-
-	// GetOIDCClaimMappingPolicyWithResponse Get an OIDC claim mapping policy
-	//
-	// Retrieve an existing OIDC claim mapping policy.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id} (the `GetOIDCClaimMappingPolicy` operationId).
-	GetOIDCClaimMappingPolicyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetOIDCClaimMappingPolicyResponse, error)
-
-	// PatchOIDCClaimMappingPolicyWithBodyWithResponse Update an OIDC claim mapping policy
-	//
-	// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PATCH /api/admin/oidc/claim-mapping-policies/{id} (the `PatchOIDCClaimMappingPolicy` operationId).
-	PatchOIDCClaimMappingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchOIDCClaimMappingPolicyResponse, error)
+	// Corresponds with PUT /api/admin/custom-scopes/{id} (the `UpdateCustomScope` operationId).
+	UpdateCustomScopeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomScopeResponse, error)
 
-	// PatchOIDCClaimMappingPolicyWithResponse Update an OIDC claim mapping policy
+	// UpdateCustomScopeWithResponse Update a custom scope
 	//
-	// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
+	// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PATCH /api/admin/oidc/claim-mapping-policies/{id} (the `PatchOIDCClaimMappingPolicy` operationId).
-	PatchOIDCClaimMappingPolicyWithResponse(ctx context.Context, id string, body PatchOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOIDCClaimMappingPolicyResponse, error)
-
-	// UpdateOIDCClaimMappingPolicyWithBodyWithResponse Update an OIDC claim mapping policy
-	//
-	// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/admin/oidc/claim-mapping-policies/{id} (the `UpdateOIDCClaimMappingPolicy` operationId).
-	UpdateOIDCClaimMappingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOIDCClaimMappingPolicyResponse, error)
-
-	// UpdateOIDCClaimMappingPolicyWithResponse Update an OIDC claim mapping policy
-	//
-	// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/admin/oidc/claim-mapping-policies/{id} (the `UpdateOIDCClaimMappingPolicy` operationId).
-	UpdateOIDCClaimMappingPolicyWithResponse(ctx context.Context, id string, body UpdateOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOIDCClaimMappingPolicyResponse, error)
-
-	// ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse List OIDC clients that can still be assigned to a claim mapping policy
-	//
-	// Get a paginated list of the OIDC clients that are not on this claim mapping policy yet.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id}/assignable-clients (the `ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy` operationId).
-	ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse(ctx context.Context, id string, params *ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse, error)
-
-	// ListOIDCClientsUsingClaimMappingPolicyWithResponse List OIDC clients using a claim mapping policy
-	//
-	// Get a paginated list of the OIDC clients assigned to a claim mapping policy.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id}/clients (the `ListOIDCClientsUsingClaimMappingPolicy` operationId).
-	ListOIDCClientsUsingClaimMappingPolicyWithResponse(ctx context.Context, id string, params *ListOIDCClientsUsingClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*ListOIDCClientsUsingClaimMappingPolicyResponse, error)
-
-	// DetachOIDCClientFromClaimMappingPolicyWithResponse Detach an OIDC client from a claim mapping policy
-	//
-	// Remove an OIDC client from this claim mapping policy, so it falls back to the default one.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/admin/oidc/claim-mapping-policies/{id}/clients/{clientId} (the `DetachOIDCClientFromClaimMappingPolicy` operationId).
-	DetachOIDCClientFromClaimMappingPolicyWithResponse(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*DetachOIDCClientFromClaimMappingPolicyResponse, error)
-
-	// AssignOIDCClientToClaimMappingPolicyWithResponse Assign an OIDC client to a claim mapping policy
-	//
-	// Point an OIDC client at this claim mapping policy, replacing the policy it was on.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/claim-mapping-policies/{id}/clients/{clientId} (the `AssignOIDCClientToClaimMappingPolicy` operationId).
-	AssignOIDCClientToClaimMappingPolicyWithResponse(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*AssignOIDCClientToClaimMappingPolicyResponse, error)
-
-	// ListOIDCClientsWithResponse List OIDC clients
-	//
-	// Get a paginated list of OIDC clients with optional search and sorting.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/clients (the `ListOIDCClients` operationId).
-	ListOIDCClientsWithResponse(ctx context.Context, params *ListOIDCClientsParams, reqEditors ...RequestEditorFn) (*ListOIDCClientsResponse, error)
-
-	// CreateOIDCClientWithBodyWithResponse Create OIDC client
-	//
-	// Create a new OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/clients (the `CreateOIDCClient` operationId).
-	CreateOIDCClientWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOIDCClientResponse, error)
-
-	// CreateOIDCClientWithResponse Create OIDC client
-	//
-	// Create a new OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/clients (the `CreateOIDCClient` operationId).
-	CreateOIDCClientWithResponse(ctx context.Context, body CreateOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOIDCClientResponse, error)
-
-	// DeleteOIDCClientWithResponse Delete OIDC client
-	//
-	// Delete an OIDC client by ID.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/admin/oidc/clients/{id} (the `DeleteOIDCClient` operationId).
-	DeleteOIDCClientWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*DeleteOIDCClientResponse, error)
-
-	// GetOIDCClientWithResponse Get OIDC client
-	//
-	// Get detailed information about an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/clients/{id} (the `GetOIDCClient` operationId).
-	GetOIDCClientWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*GetOIDCClientResponse, error)
-
-	// PatchOIDCClientWithBodyWithResponse Update OIDC client
-	//
-	// Update an existing OIDC client, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /api/admin/oidc/clients/{id} (the `PatchOIDCClient` operationId).
-	PatchOIDCClientWithBodyWithResponse(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchOIDCClientResponse, error)
-
-	// PatchOIDCClientWithResponse Update OIDC client
-	//
-	// Update an existing OIDC client, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /api/admin/oidc/clients/{id} (the `PatchOIDCClient` operationId).
-	PatchOIDCClientWithResponse(ctx context.Context, id OIDCClientID, body PatchOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOIDCClientResponse, error)
-
-	// UpdateOIDCClientWithBodyWithResponse Update OIDC client
-	//
-	// Update an existing OIDC client, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/admin/oidc/clients/{id} (the `UpdateOIDCClient` operationId).
-	UpdateOIDCClientWithBodyWithResponse(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOIDCClientResponse, error)
-
-	// UpdateOIDCClientWithResponse Update OIDC client
-	//
-	// Update an existing OIDC client, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/admin/oidc/clients/{id} (the `UpdateOIDCClient` operationId).
-	UpdateOIDCClientWithResponse(ctx context.Context, id OIDCClientID, body UpdateOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOIDCClientResponse, error)
-
-	// UpdateAllowedUserGroupsWithBodyWithResponse Update allowed user groups
-	//
-	// Update the user groups allowed to access an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/admin/oidc/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
-	UpdateAllowedUserGroupsWithBodyWithResponse(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedUserGroupsResponse, error)
-
-	// UpdateAllowedUserGroupsWithResponse Update allowed user groups
-	//
-	// Update the user groups allowed to access an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/admin/oidc/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
-	UpdateAllowedUserGroupsWithResponse(ctx context.Context, id OIDCClientID, body UpdateAllowedUserGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedUserGroupsResponse, error)
-
-	// DeleteClientLogoWithResponse Delete client logo
-	//
-	// Delete the logo for an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/admin/oidc/clients/{id}/logo (the `DeleteClientLogo` operationId).
-	DeleteClientLogoWithResponse(ctx context.Context, id OIDCClientID, params *DeleteClientLogoParams, reqEditors ...RequestEditorFn) (*DeleteClientLogoResponse, error)
-
-	// UpdateClientLogoWithBodyWithResponse Update client logo
-	//
-	// Upload or update the logo for an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/clients/{id}/logo (the `UpdateClientLogo` operationId).
-	UpdateClientLogoWithBodyWithResponse(ctx context.Context, id OIDCClientID, params *UpdateClientLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientLogoResponse, error)
-
-	// PreviewOIDCClientDataForUserWithResponse Preview OIDC client data for user
-	//
-	// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/clients/{id}/preview/{userId} (the `PreviewOIDCClientDataForUser` operationId).
-	PreviewOIDCClientDataForUserWithResponse(ctx context.Context, id OIDCClientID, userID string, params *PreviewOIDCClientDataForUserParams, reqEditors ...RequestEditorFn) (*PreviewOIDCClientDataForUserResponse, error)
-
-	// RefreshClientMetadataDocumentWithResponse Refresh client metadata document
-	//
-	// Force a re-fetch of the OAuth Client ID Metadata Document for a CIMD client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/clients/{id}/refresh (the `RefreshClientMetadataDocument` operationId).
-	RefreshClientMetadataDocumentWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*RefreshClientMetadataDocumentResponse, error)
-
-	// GetSCIMServiceProviderWithResponse Get SCIM service provider
-	//
-	// Get the SCIM service provider configuration for an OIDC client.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/clients/{id}/scim-service-provider (the `GetSCIMServiceProvider` operationId).
-	GetSCIMServiceProviderWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*GetSCIMServiceProviderResponse, error)
-
-	// ListClientSecretsWithResponse List client secrets
-	//
-	// List the secrets of an OIDC client, without disclosing their values.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/clients/{id}/secrets (the `ListClientSecrets` operationId).
-	ListClientSecretsWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*ListClientSecretsResponse, error)
-
-	// CreateClientSecretWithBodyWithResponse Create client secret
-	//
-	// Add a new secret to an OIDC client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/clients/{id}/secrets (the `CreateClientSecret` operationId).
-	CreateClientSecretWithBodyWithResponse(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClientSecretResponse, error)
-
-	// CreateClientSecretWithResponse Create client secret
-	//
-	// Add a new secret to an OIDC client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/clients/{id}/secrets (the `CreateClientSecret` operationId).
-	CreateClientSecretWithResponse(ctx context.Context, id OIDCClientID, body CreateClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClientSecretResponse, error)
-
-	// DeleteClientSecretWithResponse Delete client secret
-	//
-	// Delete a single secret of an OIDC client, making it immediately unusable.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/admin/oidc/clients/{id}/secrets/{secretId} (the `DeleteClientSecret` operationId).
-	DeleteClientSecretWithResponse(ctx context.Context, id OIDCClientID, secretID string, reqEditors ...RequestEditorFn) (*DeleteClientSecretResponse, error)
-
-	// ListCustomOIDCScopesWithResponse List custom OIDC scopes
-	//
-	// Get a paginated list of the custom OIDC scopes with optional search and sorting.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/custom-scopes (the `ListCustomOIDCScopes` operationId).
-	ListCustomOIDCScopesWithResponse(ctx context.Context, params *ListCustomOIDCScopesParams, reqEditors ...RequestEditorFn) (*ListCustomOIDCScopesResponse, error)
-
-	// CreateCustomOIDCScopeWithBodyWithResponse Create a custom OIDC scope
-	//
-	// Create a custom OIDC scope, which claim mappings can then be released with.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/custom-scopes (the `CreateCustomOIDCScope` operationId).
-	CreateCustomOIDCScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomOIDCScopeResponse, error)
-
-	// CreateCustomOIDCScopeWithResponse Create a custom OIDC scope
-	//
-	// Create a custom OIDC scope, which claim mappings can then be released with.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/admin/oidc/custom-scopes (the `CreateCustomOIDCScope` operationId).
-	CreateCustomOIDCScopeWithResponse(ctx context.Context, body CreateCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomOIDCScopeResponse, error)
-
-	// ListKeysOfAllCustomOIDCScopesWithResponse List the keys of all custom OIDC scopes
-	//
-	// Get the keys of every custom OIDC scope, sorted, for pickers that offer all of them at once.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/custom-scopes/keys (the `ListKeysOfAllCustomOIDCScopes` operationId).
-	ListKeysOfAllCustomOIDCScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListKeysOfAllCustomOIDCScopesResponse, error)
-
-	// DeleteCustomOIDCScopeWithResponse Delete a custom OIDC scope
-	//
-	// Delete a custom OIDC scope that no claim mapping is released with.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/admin/oidc/custom-scopes/{id} (the `DeleteCustomOIDCScope` operationId).
-	DeleteCustomOIDCScopeWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteCustomOIDCScopeResponse, error)
-
-	// PatchCustomOIDCScopeWithBodyWithResponse Update a custom OIDC scope
-	//
-	// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /api/admin/oidc/custom-scopes/{id} (the `PatchCustomOIDCScope` operationId).
-	PatchCustomOIDCScopeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchCustomOIDCScopeResponse, error)
-
-	// PatchCustomOIDCScopeWithResponse Update a custom OIDC scope
-	//
-	// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /api/admin/oidc/custom-scopes/{id} (the `PatchCustomOIDCScope` operationId).
-	PatchCustomOIDCScopeWithResponse(ctx context.Context, id string, body PatchCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchCustomOIDCScopeResponse, error)
-
-	// UpdateCustomOIDCScopeWithBodyWithResponse Update a custom OIDC scope
-	//
-	// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/admin/oidc/custom-scopes/{id} (the `UpdateCustomOIDCScope` operationId).
-	UpdateCustomOIDCScopeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomOIDCScopeResponse, error)
-
-	// UpdateCustomOIDCScopeWithResponse Update a custom OIDC scope
-	//
-	// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/admin/oidc/custom-scopes/{id} (the `UpdateCustomOIDCScope` operationId).
-	UpdateCustomOIDCScopeWithResponse(ctx context.Context, id string, body UpdateCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomOIDCScopeResponse, error)
+	// Corresponds with PUT /api/admin/custom-scopes/{id} (the `UpdateCustomScope` operationId).
+	UpdateCustomScopeWithResponse(ctx context.Context, id string, body UpdateCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomScopeResponse, error)
 
 	// SearchLogoPresetsWithResponse Search logo presets
 	//
-	// Search the icon library for logos that can be used for OIDC clients.
+	// Search the icon library for logos that can be used for clients.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/admin/oidc/logo-presets (the `SearchLogoPresets` operationId).
+	// Corresponds with GET /api/admin/logo-presets (the `SearchLogoPresets` operationId).
 	SearchLogoPresetsWithResponse(ctx context.Context, params *SearchLogoPresetsParams, reqEditors ...RequestEditorFn) (*SearchLogoPresetsResponse, error)
-
-	// ListAuthorizedClientsForUserWithResponse List authorized clients for a user
-	//
-	// Get a paginated list of OIDC clients that a specific user has authorized.
-	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/admin/oidc/users/{id}/authorized-clients (the `ListAuthorizedClientsForUser` operationId).
-	ListAuthorizedClientsForUserWithResponse(ctx context.Context, id string, params *ListAuthorizedClientsForUserParams, reqEditors ...RequestEditorFn) (*ListAuthorizedClientsForUserResponse, error)
 
 	// CreateSCIMServiceProviderWithBodyWithResponse Create SCIM service provider
 	//
 	// Create a new SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18952,7 +19138,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a new SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18963,7 +19149,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Delete a SCIM service provider by ID.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18974,7 +19160,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18985,7 +19171,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18996,7 +19182,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19007,7 +19193,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19018,7 +19204,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Trigger synchronization for a SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -19168,27 +19354,27 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
 	UpdateUserGroupWithResponse(ctx context.Context, id string, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error)
 
-	// UpdateAllowedOIDCClientsWithBodyWithResponse Update allowed OIDC clients
+	// UpdateAllowedClientsWithBodyWithResponse Update allowed clients
 	//
-	// Update the OIDC clients allowed for a specific user group.
+	// Update the clients allowed for a specific user group.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-oidc-clients (the `UpdateAllowedOIDCClients` operationId).
-	UpdateAllowedOIDCClientsWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedOIDCClientsResponse, error)
+	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
+	UpdateAllowedClientsWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error)
 
-	// UpdateAllowedOIDCClientsWithResponse Update allowed OIDC clients
+	// UpdateAllowedClientsWithResponse Update allowed clients
 	//
-	// Update the OIDC clients allowed for a specific user group.
+	// Update the clients allowed for a specific user group.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-oidc-clients (the `UpdateAllowedOIDCClients` operationId).
-	UpdateAllowedOIDCClientsWithResponse(ctx context.Context, id string, body UpdateAllowedOIDCClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedOIDCClientsResponse, error)
+	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
+	UpdateAllowedClientsWithResponse(ctx context.Context, id string, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error)
 
 	// UpdateUsersInGroupWithBodyWithResponse Update users in a group
 	//
@@ -19310,6 +19496,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/admin/users/{id} (the `UpdateUser` operationId).
 	UpdateUserWithResponse(ctx context.Context, id string, body UpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserResponse, error)
+
+	// ListAuthorizedClientsForUserWithResponse List authorized clients for a user
+	//
+	// Get a paginated list of clients that a specific user has authorized.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/users/{id}/authorized-clients (the `ListAuthorizedClientsForUser` operationId).
+	ListAuthorizedClientsForUserWithResponse(ctx context.Context, id string, params *ListAuthorizedClientsForUserParams, reqEditors ...RequestEditorFn) (*ListAuthorizedClientsForUserResponse, error)
 
 	// GetUserGroupsWithResponse Get user groups
 	//
@@ -19651,6 +19848,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/audit-logs (the `ListAuditLogs` operationId).
 	ListAuditLogsWithResponse(ctx context.Context, params *ListAuditLogsParams, reqEditors ...RequestEditorFn) (*ListAuditLogsResponse, error)
 
+	// GetClientLogoWithResponse Get client logo
+	//
+	// Get the logo image for a client.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/clients/{id}/logo (the `GetClientLogo` operationId).
+	GetClientLogoWithResponse(ctx context.Context, id ClientID, params *GetClientLogoParams, reqEditors ...RequestEditorFn) (*GetClientLogoResponse, error)
+
 	// CreateDeviceLoginRequestWithResponse Create device login request
 	//
 	// Create a short-lived request that can be approved from another authenticated device.
@@ -19724,15 +19930,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/features (the `ListOptionalFeatures` operationId).
 	ListOptionalFeaturesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListOptionalFeaturesResponse, error)
 
-	// GetClientLogoWithResponse Get client logo
-	//
-	// Get the logo image for an OIDC client.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/oidc/clients/{id}/logo (the `GetClientLogo` operationId).
-	GetClientLogoWithResponse(ctx context.Context, id string, params *GetClientLogoParams, reqEditors ...RequestEditorFn) (*GetClientLogoResponse, error)
-
 	// IntrospectOIDCTokensWithBodyWithResponse Introspect OIDC tokens
 	//
 	// Pass a token to verify if it is considered valid.
@@ -19759,39 +19956,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/oidc/userinfo (the `GetUserInformation` operationId).
 	GetUserInformationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetUserInformationResponse, error)
-
-	// ListAuthorizedClientsForCurrentUserWithResponse List authorized clients for current user
-	//
-	// Get a paginated list of OIDC clients that the current user has authorized.
-	//
-	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/oidc/users/me/authorized-clients (the `ListAuthorizedClientsForCurrentUser` operationId).
-	ListAuthorizedClientsForCurrentUserWithResponse(ctx context.Context, params *ListAuthorizedClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*ListAuthorizedClientsForCurrentUserResponse, error)
-
-	// RevokeAuthorizationForOIDCClientWithResponse Revoke authorization for an OIDC client
-	//
-	// Revoke the authorization for a specific OIDC client for the current user.
-	//
-	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/oidc/users/me/authorized-clients/{clientId} (the `RevokeAuthorizationForOIDCClient` operationId).
-	RevokeAuthorizationForOIDCClientWithResponse(ctx context.Context, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*RevokeAuthorizationForOIDCClientResponse, error)
-
-	// ListAccessibleOIDCClientsForCurrentUserWithResponse List accessible OIDC clients for current user
-	//
-	// Get a list of OIDC clients that the current user can access.
-	//
-	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/oidc/users/me/clients (the `ListAccessibleOIDCClientsForCurrentUser` operationId).
-	ListAccessibleOIDCClientsForCurrentUserWithResponse(ctx context.Context, params *ListAccessibleOIDCClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*ListAccessibleOIDCClientsForCurrentUserResponse, error)
 
 	// RequestOneTimeAccessEmailWithBodyWithResponse Request one-time access email
 	//
@@ -19972,6 +20136,39 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/users/me (the `UpdateCurrentUser` operationId).
 	UpdateCurrentUserWithResponse(ctx context.Context, body UpdateCurrentUserJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCurrentUserResponse, error)
+
+	// ListAuthorizedClientsForCurrentUserWithResponse List authorized clients for current user
+	//
+	// Get a paginated list of clients that the current user has authorized.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/users/me/authorized-clients (the `ListAuthorizedClientsForCurrentUser` operationId).
+	ListAuthorizedClientsForCurrentUserWithResponse(ctx context.Context, params *ListAuthorizedClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*ListAuthorizedClientsForCurrentUserResponse, error)
+
+	// RevokeAuthorizationForClientWithResponse Revoke authorization for a client
+	//
+	// Revoke the authorization for a specific client for the current user.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/users/me/authorized-clients/{clientId} (the `RevokeAuthorizationForClient` operationId).
+	RevokeAuthorizationForClientWithResponse(ctx context.Context, clientID ClientID, reqEditors ...RequestEditorFn) (*RevokeAuthorizationForClientResponse, error)
+
+	// ListAccessibleClientsForCurrentUserWithResponse List accessible clients for current user
+	//
+	// Get a list of clients that the current user can access.
+	//
+	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/users/me/clients (the `ListAccessibleClientsForCurrentUser` operationId).
+	ListAccessibleClientsForCurrentUserWithResponse(ctx context.Context, params *ListAccessibleClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*ListAccessibleClientsForCurrentUserResponse, error)
 
 	// CancelPendingEmailChangeWithResponse Cancel pending email change
 	//
@@ -21829,6 +22026,1205 @@ func (r ListUsersWithIDsResponse) ContentType() string {
 	return ""
 }
 
+type ListClaimMappingPoliciesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedClaimmappingpolicyClaimMappingPolicyMetadataDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListClaimMappingPoliciesResponse) GetJSON200() *PaginatedClaimmappingpolicyClaimMappingPolicyMetadataDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClaimMappingPoliciesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListClaimMappingPoliciesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListClaimMappingPoliciesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListClaimMappingPoliciesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListClaimMappingPoliciesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ClaimMappingPolicyDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateClaimMappingPolicyResponse) GetJSON201() *ClaimMappingPolicyDto {
+	return r.JSON201
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewClaimMappingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClaimMappingsPreview
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewClaimMappingsResponse) GetJSON200() *ClaimMappingsPreview {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PreviewClaimMappingsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewClaimMappingsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewClaimMappingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewClaimMappingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewClaimMappingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClaimMappingPolicyDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetClaimMappingPolicyResponse) GetJSON200() *ClaimMappingPolicyDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClaimMappingPolicyDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchClaimMappingPolicyResponse) GetJSON200() *ClaimMappingPolicyDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClaimMappingPolicyDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateClaimMappingPolicyResponse) GetJSON200() *ClaimMappingPolicyDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedDtoClientMetaDataDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetJSON200() *PaginatedDtoClientMetaDataDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListClientsUsingClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedDtoClientMetaDataDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListClientsUsingClaimMappingPolicyResponse) GetJSON200() *PaginatedDtoClientMetaDataDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClientsUsingClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListClientsUsingClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListClientsUsingClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListClientsUsingClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListClientsUsingClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DetachClientFromClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DetachClientFromClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DetachClientFromClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DetachClientFromClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DetachClientFromClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DetachClientFromClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AssignClientToClaimMappingPolicyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r AssignClientToClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r AssignClientToClaimMappingPolicyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AssignClientToClaimMappingPolicyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AssignClientToClaimMappingPolicyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AssignClientToClaimMappingPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListClientsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedDtoClientWithAllowedGroupsDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListClientsResponse) GetJSON200() *PaginatedDtoClientWithAllowedGroupsDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClientsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListClientsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListClientsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListClientsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListClientsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateClientResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ClientCreatedDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateClientResponse) GetJSON201() *ClientCreatedDto {
+	return r.JSON201
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateClientResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateClientResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateClientResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteClientResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteClientResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteClientResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteClientResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetClientResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientWithAllowedUserGroupsDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetClientResponse) GetJSON200() *ClientWithAllowedUserGroupsDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetClientResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetClientResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetClientResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchClientResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientWithAllowedUserGroupsDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchClientResponse) GetJSON200() *ClientWithAllowedUserGroupsDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchClientResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchClientResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchClientResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateClientResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientWithAllowedUserGroupsDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateClientResponse) GetJSON200() *ClientWithAllowedUserGroupsDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateClientResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateClientResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateClientResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAllowedUserGroupsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientWithAllowedUserGroupsDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAllowedUserGroupsResponse) GetJSON200() *ClientWithAllowedUserGroupsDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateAllowedUserGroupsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAllowedUserGroupsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAllowedUserGroupsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAllowedUserGroupsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAllowedUserGroupsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteClientLogoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteClientLogoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteClientLogoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteClientLogoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteClientLogoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateClientLogoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateClientLogoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateClientLogoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateClientLogoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateClientLogoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewClientDataForUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientPreviewDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewClientDataForUserResponse) GetJSON200() *ClientPreviewDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PreviewClientDataForUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewClientDataForUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewClientDataForUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewClientDataForUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewClientDataForUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RefreshClientMetadataDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientWithAllowedUserGroupsDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RefreshClientMetadataDocumentResponse) GetJSON200() *ClientWithAllowedUserGroupsDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RefreshClientMetadataDocumentResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RefreshClientMetadataDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RefreshClientMetadataDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RefreshClientMetadataDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RefreshClientMetadataDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetSCIMServiceProviderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SCIMServiceProviderDTO
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetSCIMServiceProviderResponse) GetJSON200() *SCIMServiceProviderDTO {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetSCIMServiceProviderResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSCIMServiceProviderResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSCIMServiceProviderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSCIMServiceProviderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSCIMServiceProviderResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListClientSecretsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ClientSecretDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListClientSecretsResponse) GetJSON200() *[]ClientSecretDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListClientSecretsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListClientSecretsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListClientSecretsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListClientSecretsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListClientSecretsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateClientSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ClientSecretCreatedDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateClientSecretResponse) GetJSON201() *ClientSecretCreatedDto {
+	return r.JSON201
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r CreateClientSecretResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateClientSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateClientSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateClientSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateClientSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteClientSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteClientSecretResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteClientSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteClientSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteClientSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteClientSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetCustomClaimSuggestionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -21973,1206 +23369,7 @@ func (r UpdateCustomClaimsForUserResponse) ContentType() string {
 	return ""
 }
 
-type ListOIDCClaimMappingPoliciesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *PaginatedClaimmappingpolicyOIDCClaimMappingPolicyMetadataDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOIDCClaimMappingPoliciesResponse) GetJSON200() *PaginatedClaimmappingpolicyOIDCClaimMappingPolicyMetadataDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListOIDCClaimMappingPoliciesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListOIDCClaimMappingPoliciesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListOIDCClaimMappingPoliciesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListOIDCClaimMappingPoliciesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOIDCClaimMappingPoliciesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateOIDCClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *OIDCClaimMappingPolicyDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateOIDCClaimMappingPolicyResponse) GetJSON201() *OIDCClaimMappingPolicyDto {
-	return r.JSON201
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r CreateOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateOIDCClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateOIDCClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateOIDCClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateOIDCClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PreviewClaimMappingsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ClaimMappingsPreview
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PreviewClaimMappingsResponse) GetJSON200() *ClaimMappingsPreview {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r PreviewClaimMappingsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r PreviewClaimMappingsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PreviewClaimMappingsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PreviewClaimMappingsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PreviewClaimMappingsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteOIDCClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteOIDCClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteOIDCClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteOIDCClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteOIDCClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetOIDCClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClaimMappingPolicyDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetOIDCClaimMappingPolicyResponse) GetJSON200() *OIDCClaimMappingPolicyDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r GetOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetOIDCClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetOIDCClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetOIDCClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetOIDCClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PatchOIDCClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClaimMappingPolicyDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PatchOIDCClaimMappingPolicyResponse) GetJSON200() *OIDCClaimMappingPolicyDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r PatchOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r PatchOIDCClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PatchOIDCClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PatchOIDCClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PatchOIDCClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateOIDCClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClaimMappingPolicyDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateOIDCClaimMappingPolicyResponse) GetJSON200() *OIDCClaimMappingPolicyDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r UpdateOIDCClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateOIDCClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateOIDCClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateOIDCClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateOIDCClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *PaginatedDtoOIDCClientMetaDataDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetJSON200() *PaginatedDtoOIDCClientMetaDataDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListOIDCClientsUsingClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *PaginatedDtoOIDCClientMetaDataDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOIDCClientsUsingClaimMappingPolicyResponse) GetJSON200() *PaginatedDtoOIDCClientMetaDataDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListOIDCClientsUsingClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListOIDCClientsUsingClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListOIDCClientsUsingClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListOIDCClientsUsingClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOIDCClientsUsingClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DetachOIDCClientFromClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DetachOIDCClientFromClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DetachOIDCClientFromClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DetachOIDCClientFromClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DetachOIDCClientFromClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DetachOIDCClientFromClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AssignOIDCClientToClaimMappingPolicyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r AssignOIDCClientToClaimMappingPolicyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r AssignOIDCClientToClaimMappingPolicyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AssignOIDCClientToClaimMappingPolicyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AssignOIDCClientToClaimMappingPolicyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AssignOIDCClientToClaimMappingPolicyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListOIDCClientsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *PaginatedDtoOIDCClientWithAllowedGroupsDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOIDCClientsResponse) GetJSON200() *PaginatedDtoOIDCClientWithAllowedGroupsDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListOIDCClientsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListOIDCClientsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListOIDCClientsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListOIDCClientsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOIDCClientsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateOIDCClientResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *OIDCClientCreatedDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateOIDCClientResponse) GetJSON201() *OIDCClientCreatedDto {
-	return r.JSON201
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r CreateOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateOIDCClientResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateOIDCClientResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateOIDCClientResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateOIDCClientResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteOIDCClientResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteOIDCClientResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteOIDCClientResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteOIDCClientResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteOIDCClientResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetOIDCClientResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClientWithAllowedUserGroupsDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetOIDCClientResponse) GetJSON200() *OIDCClientWithAllowedUserGroupsDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r GetOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetOIDCClientResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetOIDCClientResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetOIDCClientResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetOIDCClientResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PatchOIDCClientResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClientWithAllowedUserGroupsDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PatchOIDCClientResponse) GetJSON200() *OIDCClientWithAllowedUserGroupsDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r PatchOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r PatchOIDCClientResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PatchOIDCClientResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PatchOIDCClientResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PatchOIDCClientResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateOIDCClientResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClientWithAllowedUserGroupsDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateOIDCClientResponse) GetJSON200() *OIDCClientWithAllowedUserGroupsDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r UpdateOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateOIDCClientResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateOIDCClientResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateOIDCClientResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateOIDCClientResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateAllowedUserGroupsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClientDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateAllowedUserGroupsResponse) GetJSON200() *OIDCClientDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r UpdateAllowedUserGroupsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateAllowedUserGroupsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateAllowedUserGroupsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateAllowedUserGroupsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateAllowedUserGroupsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteClientLogoResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteClientLogoResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteClientLogoResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteClientLogoResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteClientLogoResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateClientLogoResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r UpdateClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateClientLogoResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateClientLogoResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateClientLogoResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateClientLogoResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PreviewOIDCClientDataForUserResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClientPreviewDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PreviewOIDCClientDataForUserResponse) GetJSON200() *OIDCClientPreviewDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r PreviewOIDCClientDataForUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r PreviewOIDCClientDataForUserResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PreviewOIDCClientDataForUserResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PreviewOIDCClientDataForUserResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PreviewOIDCClientDataForUserResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RefreshClientMetadataDocumentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *OIDCClientWithAllowedUserGroupsDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RefreshClientMetadataDocumentResponse) GetJSON200() *OIDCClientWithAllowedUserGroupsDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r RefreshClientMetadataDocumentResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r RefreshClientMetadataDocumentResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RefreshClientMetadataDocumentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RefreshClientMetadataDocumentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RefreshClientMetadataDocumentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetSCIMServiceProviderResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *SCIMServiceProviderDTO
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetSCIMServiceProviderResponse) GetJSON200() *SCIMServiceProviderDTO {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r GetSCIMServiceProviderResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetSCIMServiceProviderResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetSCIMServiceProviderResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetSCIMServiceProviderResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetSCIMServiceProviderResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListClientSecretsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]OIDCClientSecretDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListClientSecretsResponse) GetJSON200() *[]OIDCClientSecretDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListClientSecretsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListClientSecretsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListClientSecretsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListClientSecretsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListClientSecretsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateClientSecretResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *OIDCClientSecretCreatedDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateClientSecretResponse) GetJSON201() *OIDCClientSecretCreatedDto {
-	return r.JSON201
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r CreateClientSecretResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateClientSecretResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateClientSecretResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateClientSecretResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateClientSecretResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteClientSecretResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteClientSecretResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteClientSecretResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteClientSecretResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteClientSecretResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteClientSecretResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListCustomOIDCScopesResponse struct {
+type ListCustomScopesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -23182,22 +23379,22 @@ type ListCustomOIDCScopesResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListCustomOIDCScopesResponse) GetJSON200() *PaginatedClaimmappingpolicyCustomScopeDto {
+func (r ListCustomScopesResponse) GetJSON200() *PaginatedClaimmappingpolicyCustomScopeDto {
 	return r.JSON200
 }
 
 // GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListCustomOIDCScopesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+func (r ListCustomScopesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
 	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
-func (r ListCustomOIDCScopesResponse) GetBody() []byte {
+func (r ListCustomScopesResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ListCustomOIDCScopesResponse) Status() string {
+func (r ListCustomScopesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -23205,7 +23402,7 @@ func (r ListCustomOIDCScopesResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ListCustomOIDCScopesResponse) StatusCode() int {
+func (r ListCustomScopesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -23213,14 +23410,14 @@ func (r ListCustomOIDCScopesResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListCustomOIDCScopesResponse) ContentType() string {
+func (r ListCustomScopesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type CreateCustomOIDCScopeResponse struct {
+type CreateCustomScopeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
@@ -23230,22 +23427,22 @@ type CreateCustomOIDCScopeResponse struct {
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateCustomOIDCScopeResponse) GetJSON201() *CustomScopeDto {
+func (r CreateCustomScopeResponse) GetJSON201() *CustomScopeDto {
 	return r.JSON201
 }
 
 // GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r CreateCustomOIDCScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+func (r CreateCustomScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
 	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
-func (r CreateCustomOIDCScopeResponse) GetBody() []byte {
+func (r CreateCustomScopeResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r CreateCustomOIDCScopeResponse) Status() string {
+func (r CreateCustomScopeResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -23253,7 +23450,7 @@ func (r CreateCustomOIDCScopeResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r CreateCustomOIDCScopeResponse) StatusCode() int {
+func (r CreateCustomScopeResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -23261,14 +23458,14 @@ func (r CreateCustomOIDCScopeResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateCustomOIDCScopeResponse) ContentType() string {
+func (r CreateCustomScopeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type ListKeysOfAllCustomOIDCScopesResponse struct {
+type ListKeysOfAllCustomScopesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -23278,22 +23475,22 @@ type ListKeysOfAllCustomOIDCScopesResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListKeysOfAllCustomOIDCScopesResponse) GetJSON200() *[]string {
+func (r ListKeysOfAllCustomScopesResponse) GetJSON200() *[]string {
 	return r.JSON200
 }
 
 // GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListKeysOfAllCustomOIDCScopesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+func (r ListKeysOfAllCustomScopesResponse) GetApplicationProblemJSONDefault() *ProblemDto {
 	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
-func (r ListKeysOfAllCustomOIDCScopesResponse) GetBody() []byte {
+func (r ListKeysOfAllCustomScopesResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ListKeysOfAllCustomOIDCScopesResponse) Status() string {
+func (r ListKeysOfAllCustomScopesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -23301,7 +23498,7 @@ func (r ListKeysOfAllCustomOIDCScopesResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ListKeysOfAllCustomOIDCScopesResponse) StatusCode() int {
+func (r ListKeysOfAllCustomScopesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -23309,14 +23506,14 @@ func (r ListKeysOfAllCustomOIDCScopesResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListKeysOfAllCustomOIDCScopesResponse) ContentType() string {
+func (r ListKeysOfAllCustomScopesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type DeleteCustomOIDCScopeResponse struct {
+type DeleteCustomScopeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
@@ -23324,17 +23521,17 @@ type DeleteCustomOIDCScopeResponse struct {
 }
 
 // GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r DeleteCustomOIDCScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+func (r DeleteCustomScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
 	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
-func (r DeleteCustomOIDCScopeResponse) GetBody() []byte {
+func (r DeleteCustomScopeResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r DeleteCustomOIDCScopeResponse) Status() string {
+func (r DeleteCustomScopeResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -23342,7 +23539,7 @@ func (r DeleteCustomOIDCScopeResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r DeleteCustomOIDCScopeResponse) StatusCode() int {
+func (r DeleteCustomScopeResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -23350,62 +23547,14 @@ func (r DeleteCustomOIDCScopeResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteCustomOIDCScopeResponse) ContentType() string {
+func (r DeleteCustomScopeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type PatchCustomOIDCScopeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *CustomScopeDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PatchCustomOIDCScopeResponse) GetJSON200() *CustomScopeDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r PatchCustomOIDCScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r PatchCustomOIDCScopeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PatchCustomOIDCScopeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PatchCustomOIDCScopeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PatchCustomOIDCScopeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateCustomOIDCScopeResponse struct {
+type PatchCustomScopeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -23415,22 +23564,22 @@ type UpdateCustomOIDCScopeResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateCustomOIDCScopeResponse) GetJSON200() *CustomScopeDto {
+func (r PatchCustomScopeResponse) GetJSON200() *CustomScopeDto {
 	return r.JSON200
 }
 
 // GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r UpdateCustomOIDCScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+func (r PatchCustomScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
 	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
-func (r UpdateCustomOIDCScopeResponse) GetBody() []byte {
+func (r PatchCustomScopeResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r UpdateCustomOIDCScopeResponse) Status() string {
+func (r PatchCustomScopeResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -23438,7 +23587,7 @@ func (r UpdateCustomOIDCScopeResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r UpdateCustomOIDCScopeResponse) StatusCode() int {
+func (r PatchCustomScopeResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -23446,7 +23595,55 @@ func (r UpdateCustomOIDCScopeResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateCustomOIDCScopeResponse) ContentType() string {
+func (r PatchCustomScopeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateCustomScopeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CustomScopeDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateCustomScopeResponse) GetJSON200() *CustomScopeDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateCustomScopeResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateCustomScopeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateCustomScopeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateCustomScopeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateCustomScopeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -23495,54 +23692,6 @@ func (r SearchLogoPresetsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SearchLogoPresetsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListAuthorizedClientsForUserResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *PaginatedDtoAuthorizedOIDCClientDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListAuthorizedClientsForUserResponse) GetJSON200() *PaginatedDtoAuthorizedOIDCClientDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListAuthorizedClientsForUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListAuthorizedClientsForUserResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListAuthorizedClientsForUserResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListAuthorizedClientsForUserResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListAuthorizedClientsForUserResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -24193,7 +24342,7 @@ func (r UpdateUserGroupResponse) ContentType() string {
 	return ""
 }
 
-type UpdateAllowedOIDCClientsResponse struct {
+type UpdateAllowedClientsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -24203,22 +24352,22 @@ type UpdateAllowedOIDCClientsResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateAllowedOIDCClientsResponse) GetJSON200() *UserGroupDto {
+func (r UpdateAllowedClientsResponse) GetJSON200() *UserGroupDto {
 	return r.JSON200
 }
 
 // GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r UpdateAllowedOIDCClientsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+func (r UpdateAllowedClientsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
 	return r.ApplicationProblemJSONDefault
 }
 
 // GetBody returns the raw response body bytes
-func (r UpdateAllowedOIDCClientsResponse) GetBody() []byte {
+func (r UpdateAllowedClientsResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r UpdateAllowedOIDCClientsResponse) Status() string {
+func (r UpdateAllowedClientsResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -24226,7 +24375,7 @@ func (r UpdateAllowedOIDCClientsResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r UpdateAllowedOIDCClientsResponse) StatusCode() int {
+func (r UpdateAllowedClientsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -24234,7 +24383,7 @@ func (r UpdateAllowedOIDCClientsResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateAllowedOIDCClientsResponse) ContentType() string {
+func (r UpdateAllowedClientsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -24564,6 +24713,54 @@ func (r UpdateUserResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAuthorizedClientsForUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedDtoAuthorizedClientDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAuthorizedClientsForUserResponse) GetJSON200() *PaginatedDtoAuthorizedClientDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAuthorizedClientsForUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAuthorizedClientsForUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAuthorizedClientsForUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAuthorizedClientsForUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAuthorizedClientsForUserResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -25686,6 +25883,47 @@ func (r ListAuditLogsResponse) ContentType() string {
 	return ""
 }
 
+type GetClientLogoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetClientLogoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetClientLogoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetClientLogoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetClientLogoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateDeviceLoginRequestResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -25919,47 +26157,6 @@ func (r ListOptionalFeaturesResponse) ContentType() string {
 	return ""
 }
 
-type GetClientLogoResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r GetClientLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetClientLogoResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetClientLogoResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetClientLogoResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetClientLogoResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type IntrospectOIDCTokensResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -26050,143 +26247,6 @@ func (r GetUserInformationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetUserInformationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListAuthorizedClientsForCurrentUserResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *PaginatedDtoAuthorizedOIDCClientDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListAuthorizedClientsForCurrentUserResponse) GetJSON200() *PaginatedDtoAuthorizedOIDCClientDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListAuthorizedClientsForCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListAuthorizedClientsForCurrentUserResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListAuthorizedClientsForCurrentUserResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListAuthorizedClientsForCurrentUserResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListAuthorizedClientsForCurrentUserResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RevokeAuthorizationForOIDCClientResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r RevokeAuthorizationForOIDCClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r RevokeAuthorizationForOIDCClientResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RevokeAuthorizationForOIDCClientResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RevokeAuthorizationForOIDCClientResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RevokeAuthorizationForOIDCClientResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListAccessibleOIDCClientsForCurrentUserResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *PaginatedDtoAccessibleOIDCClientDto
-	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
-	ApplicationProblemJSONDefault *ProblemDto
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListAccessibleOIDCClientsForCurrentUserResponse) GetJSON200() *PaginatedDtoAccessibleOIDCClientDto {
-	return r.JSON200
-}
-
-// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
-func (r ListAccessibleOIDCClientsForCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
-	return r.ApplicationProblemJSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r ListAccessibleOIDCClientsForCurrentUserResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListAccessibleOIDCClientsForCurrentUserResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListAccessibleOIDCClientsForCurrentUserResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListAccessibleOIDCClientsForCurrentUserResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -26728,6 +26788,143 @@ func (r UpdateCurrentUserResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateCurrentUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAuthorizedClientsForCurrentUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedDtoAuthorizedClientDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAuthorizedClientsForCurrentUserResponse) GetJSON200() *PaginatedDtoAuthorizedClientDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAuthorizedClientsForCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAuthorizedClientsForCurrentUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAuthorizedClientsForCurrentUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAuthorizedClientsForCurrentUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAuthorizedClientsForCurrentUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeAuthorizationForClientResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeAuthorizationForClientResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeAuthorizationForClientResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeAuthorizationForClientResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeAuthorizationForClientResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeAuthorizationForClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAccessibleClientsForCurrentUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedDtoAccessibleClientDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAccessibleClientsForCurrentUserResponse) GetJSON200() *PaginatedDtoAccessibleClientDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListAccessibleClientsForCurrentUserResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAccessibleClientsForCurrentUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAccessibleClientsForCurrentUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAccessibleClientsForCurrentUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAccessibleClientsForCurrentUserResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -27453,14 +27650,14 @@ func (c *ClientWithResponses) GetOpenIDConnectDiscoveryConfigurationWithResponse
 
 // ListAPIsClientMayAccessWithResponse List APIs a client may access
 //
-// Get every API the OIDC client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
+// Get every API the client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/admin/api-access/{clientId}/apis (the `ListAPIsClientMayAccess` operationId).
-func (c *ClientWithResponses) ListAPIsClientMayAccessWithResponse(ctx context.Context, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*ListAPIsClientMayAccessResponse, error) {
+func (c *ClientWithResponses) ListAPIsClientMayAccessWithResponse(ctx context.Context, clientID ClientID, reqEditors ...RequestEditorFn) (*ListAPIsClientMayAccessResponse, error) {
 	rsp, err := c.ListAPIsClientMayAccess(ctx, clientID, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -27470,14 +27667,14 @@ func (c *ClientWithResponses) ListAPIsClientMayAccessWithResponse(ctx context.Co
 
 // ListAPIsClientCanStillBeGrantedAccessToWithResponse List APIs a client can still be granted access to
 //
-// Get a paginated list of APIs the OIDC client cannot already reach.
+// Get a paginated list of APIs the client cannot already reach.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/admin/api-access/{clientId}/assignable-apis (the `ListAPIsClientCanStillBeGrantedAccessTo` operationId).
-func (c *ClientWithResponses) ListAPIsClientCanStillBeGrantedAccessToWithResponse(ctx context.Context, clientID OIDCClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams, reqEditors ...RequestEditorFn) (*ListAPIsClientCanStillBeGrantedAccessToResponse, error) {
+func (c *ClientWithResponses) ListAPIsClientCanStillBeGrantedAccessToWithResponse(ctx context.Context, clientID ClientID, params *ListAPIsClientCanStillBeGrantedAccessToParams, reqEditors ...RequestEditorFn) (*ListAPIsClientCanStillBeGrantedAccessToResponse, error) {
 	rsp, err := c.ListAPIsClientCanStillBeGrantedAccessTo(ctx, clientID, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -27640,7 +27837,7 @@ func (c *ClientWithResponses) UpdateAPIWithResponse(ctx context.Context, id stri
 
 // ListClientsThatCanStillBeGrantedAccessToAPIWithResponse List clients that can still be granted access to an API
 //
-// Get a paginated list of OIDC clients that have no grant on the API yet.
+// Get a paginated list of clients that have no grant on the API yet.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 //
@@ -27691,7 +27888,7 @@ func (c *ClientWithResponses) UpdateMetadataDocumentClientAccessWithResponse(ctx
 
 // ListClientsWithAccessToAPIWithResponse List clients with access to an API
 //
-// Get a paginated list of OIDC clients that may reach the API, with their permissions split into user-delegated and client (machine-to-machine) access.
+// Get a paginated list of clients that may reach the API, with their permissions split into user-delegated and client (machine-to-machine) access.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:read`.
 //
@@ -27708,14 +27905,14 @@ func (c *ClientWithResponses) ListClientsWithAccessToAPIWithResponse(ctx context
 
 // RevokeClientAccessToAPIWithResponse Revoke a client's access to an API
 //
-// Remove every permission of this API a single OIDC client was allowed to request.
+// Remove every permission of this API a single client was allowed to request.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/admin/apis/{id}/clients/{clientId} (the `RevokeClientAccessToAPI` operationId).
-func (c *ClientWithResponses) RevokeClientAccessToAPIWithResponse(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*RevokeClientAccessToAPIResponse, error) {
+func (c *ClientWithResponses) RevokeClientAccessToAPIWithResponse(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*RevokeClientAccessToAPIResponse, error) {
 	rsp, err := c.RevokeClientAccessToAPI(ctx, id, clientID, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -27725,14 +27922,14 @@ func (c *ClientWithResponses) RevokeClientAccessToAPIWithResponse(ctx context.Co
 
 // UpdateClientAccessToAPIWithBodyWithResponse Update a client's access to an API
 //
-// Replace the permissions of this API a single OIDC client may request, leaving its grants on other APIs untouched.
+// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/admin/apis/{id}/clients/{clientId} (the `UpdateClientAccessToAPI` operationId).
-func (c *ClientWithResponses) UpdateClientAccessToAPIWithBodyWithResponse(ctx context.Context, id string, clientID OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientAccessToAPIResponse, error) {
+func (c *ClientWithResponses) UpdateClientAccessToAPIWithBodyWithResponse(ctx context.Context, id string, clientID ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientAccessToAPIResponse, error) {
 	rsp, err := c.UpdateClientAccessToAPIWithBody(ctx, id, clientID, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -27742,14 +27939,14 @@ func (c *ClientWithResponses) UpdateClientAccessToAPIWithBodyWithResponse(ctx co
 
 // UpdateClientAccessToAPIWithResponse Update a client's access to an API
 //
-// Replace the permissions of this API a single OIDC client may request, leaving its grants on other APIs untouched.
+// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/admin/apis/{id}/clients/{clientId} (the `UpdateClientAccessToAPI` operationId).
-func (c *ClientWithResponses) UpdateClientAccessToAPIWithResponse(ctx context.Context, id string, clientID OIDCClientID, body UpdateClientAccessToAPIJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientAccessToAPIResponse, error) {
+func (c *ClientWithResponses) UpdateClientAccessToAPIWithResponse(ctx context.Context, id string, clientID ClientID, body UpdateClientAccessToAPIJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientAccessToAPIResponse, error) {
 	rsp, err := c.UpdateClientAccessToAPI(ctx, id, clientID, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28148,6 +28345,601 @@ func (c *ClientWithResponses) ListUsersWithIDsWithResponse(ctx context.Context, 
 	return ParseListUsersWithIDsResponse(rsp)
 }
 
+// ListClaimMappingPoliciesWithResponse List claim mapping policies
+//
+// Get a paginated list of claim mapping policies with optional search and sorting.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/claim-mapping-policies (the `ListClaimMappingPolicies` operationId).
+func (c *ClientWithResponses) ListClaimMappingPoliciesWithResponse(ctx context.Context, params *ListClaimMappingPoliciesParams, reqEditors ...RequestEditorFn) (*ListClaimMappingPoliciesResponse, error) {
+	rsp, err := c.ListClaimMappingPolicies(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListClaimMappingPoliciesResponse(rsp)
+}
+
+// CreateClaimMappingPolicyWithBodyWithResponse Create claim mapping policy
+//
+// Create a new claim mapping policy.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/claim-mapping-policies (the `CreateClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) CreateClaimMappingPolicyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClaimMappingPolicyResponse, error) {
+	rsp, err := c.CreateClaimMappingPolicyWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateClaimMappingPolicyResponse(rsp)
+}
+
+// CreateClaimMappingPolicyWithResponse Create claim mapping policy
+//
+// Create a new claim mapping policy.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/claim-mapping-policies (the `CreateClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) CreateClaimMappingPolicyWithResponse(ctx context.Context, body CreateClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClaimMappingPolicyResponse, error) {
+	rsp, err := c.CreateClaimMappingPolicy(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateClaimMappingPolicyResponse(rsp)
+}
+
+// PreviewClaimMappingsWithBodyWithResponse Preview claim mappings
+//
+// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
+func (c *ClientWithResponses) PreviewClaimMappingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewClaimMappingsResponse, error) {
+	rsp, err := c.PreviewClaimMappingsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewClaimMappingsResponse(rsp)
+}
+
+// PreviewClaimMappingsWithResponse Preview claim mappings
+//
+// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
+func (c *ClientWithResponses) PreviewClaimMappingsWithResponse(ctx context.Context, body PreviewClaimMappingsJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewClaimMappingsResponse, error) {
+	rsp, err := c.PreviewClaimMappings(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewClaimMappingsResponse(rsp)
+}
+
+// DeleteClaimMappingPolicyWithResponse Delete a claim mapping policy
+//
+// Delete a claim mapping policy by ID.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/admin/claim-mapping-policies/{id} (the `DeleteClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) DeleteClaimMappingPolicyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteClaimMappingPolicyResponse, error) {
+	rsp, err := c.DeleteClaimMappingPolicy(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteClaimMappingPolicyResponse(rsp)
+}
+
+// GetClaimMappingPolicyWithResponse Get a claim mapping policy
+//
+// Retrieve an existing claim mapping policy.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/claim-mapping-policies/{id} (the `GetClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) GetClaimMappingPolicyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetClaimMappingPolicyResponse, error) {
+	rsp, err := c.GetClaimMappingPolicy(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetClaimMappingPolicyResponse(rsp)
+}
+
+// PatchClaimMappingPolicyWithBodyWithResponse Update a claim mapping policy
+//
+// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/admin/claim-mapping-policies/{id} (the `PatchClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) PatchClaimMappingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchClaimMappingPolicyResponse, error) {
+	rsp, err := c.PatchClaimMappingPolicyWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchClaimMappingPolicyResponse(rsp)
+}
+
+// PatchClaimMappingPolicyWithResponse Update a claim mapping policy
+//
+// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/admin/claim-mapping-policies/{id} (the `PatchClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) PatchClaimMappingPolicyWithResponse(ctx context.Context, id string, body PatchClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchClaimMappingPolicyResponse, error) {
+	rsp, err := c.PatchClaimMappingPolicy(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchClaimMappingPolicyResponse(rsp)
+}
+
+// UpdateClaimMappingPolicyWithBodyWithResponse Update a claim mapping policy
+//
+// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/admin/claim-mapping-policies/{id} (the `UpdateClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) UpdateClaimMappingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClaimMappingPolicyResponse, error) {
+	rsp, err := c.UpdateClaimMappingPolicyWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClaimMappingPolicyResponse(rsp)
+}
+
+// UpdateClaimMappingPolicyWithResponse Update a claim mapping policy
+//
+// Update an existing claim mapping policy, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/admin/claim-mapping-policies/{id} (the `UpdateClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) UpdateClaimMappingPolicyWithResponse(ctx context.Context, id string, body UpdateClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClaimMappingPolicyResponse, error) {
+	rsp, err := c.UpdateClaimMappingPolicy(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClaimMappingPolicyResponse(rsp)
+}
+
+// ListClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse List clients that can still be assigned to a claim mapping policy
+//
+// Get a paginated list of the clients that are not on this claim mapping policy yet.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/claim-mapping-policies/{id}/assignable-clients (the `ListClientsThatCanStillBeAssignedToClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) ListClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse(ctx context.Context, id string, params *ListClientsThatCanStillBeAssignedToClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse, error) {
+	rsp, err := c.ListClientsThatCanStillBeAssignedToClaimMappingPolicy(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse(rsp)
+}
+
+// ListClientsUsingClaimMappingPolicyWithResponse List clients using a claim mapping policy
+//
+// Get a paginated list of the clients assigned to a claim mapping policy.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/claim-mapping-policies/{id}/clients (the `ListClientsUsingClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) ListClientsUsingClaimMappingPolicyWithResponse(ctx context.Context, id string, params *ListClientsUsingClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*ListClientsUsingClaimMappingPolicyResponse, error) {
+	rsp, err := c.ListClientsUsingClaimMappingPolicy(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListClientsUsingClaimMappingPolicyResponse(rsp)
+}
+
+// DetachClientFromClaimMappingPolicyWithResponse Detach a client from a claim mapping policy
+//
+// Remove a client from this claim mapping policy, so it falls back to the default one.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/admin/claim-mapping-policies/{id}/clients/{clientId} (the `DetachClientFromClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) DetachClientFromClaimMappingPolicyWithResponse(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*DetachClientFromClaimMappingPolicyResponse, error) {
+	rsp, err := c.DetachClientFromClaimMappingPolicy(ctx, id, clientID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachClientFromClaimMappingPolicyResponse(rsp)
+}
+
+// AssignClientToClaimMappingPolicyWithResponse Assign a client to a claim mapping policy
+//
+// Point a client at this claim mapping policy, replacing the policy it was on.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/claim-mapping-policies/{id}/clients/{clientId} (the `AssignClientToClaimMappingPolicy` operationId).
+func (c *ClientWithResponses) AssignClientToClaimMappingPolicyWithResponse(ctx context.Context, id string, clientID ClientID, reqEditors ...RequestEditorFn) (*AssignClientToClaimMappingPolicyResponse, error) {
+	rsp, err := c.AssignClientToClaimMappingPolicy(ctx, id, clientID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssignClientToClaimMappingPolicyResponse(rsp)
+}
+
+// ListClientsWithResponse List clients
+//
+// Get a paginated list of clients with optional search and sorting.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/clients (the `ListClients` operationId).
+func (c *ClientWithResponses) ListClientsWithResponse(ctx context.Context, params *ListClientsParams, reqEditors ...RequestEditorFn) (*ListClientsResponse, error) {
+	rsp, err := c.ListClients(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListClientsResponse(rsp)
+}
+
+// CreateClientWithBodyWithResponse Create client
+//
+// Create a new client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/clients (the `CreateClient` operationId).
+func (c *ClientWithResponses) CreateClientWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClientResponse, error) {
+	rsp, err := c.CreateClientWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateClientResponse(rsp)
+}
+
+// CreateClientWithResponse Create client
+//
+// Create a new client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/clients (the `CreateClient` operationId).
+func (c *ClientWithResponses) CreateClientWithResponse(ctx context.Context, body CreateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClientResponse, error) {
+	rsp, err := c.CreateClient(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateClientResponse(rsp)
+}
+
+// DeleteClientWithResponse Delete client
+//
+// Delete a client by ID.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/admin/clients/{id} (the `DeleteClient` operationId).
+func (c *ClientWithResponses) DeleteClientWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*DeleteClientResponse, error) {
+	rsp, err := c.DeleteClient(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteClientResponse(rsp)
+}
+
+// GetClientWithResponse Get client
+//
+// Get detailed information about a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/clients/{id} (the `GetClient` operationId).
+func (c *ClientWithResponses) GetClientWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*GetClientResponse, error) {
+	rsp, err := c.GetClient(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetClientResponse(rsp)
+}
+
+// PatchClientWithBodyWithResponse Update client
+//
+// Update an existing client, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/admin/clients/{id} (the `PatchClient` operationId).
+func (c *ClientWithResponses) PatchClientWithBodyWithResponse(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchClientResponse, error) {
+	rsp, err := c.PatchClientWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchClientResponse(rsp)
+}
+
+// PatchClientWithResponse Update client
+//
+// Update an existing client, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/admin/clients/{id} (the `PatchClient` operationId).
+func (c *ClientWithResponses) PatchClientWithResponse(ctx context.Context, id ClientID, body PatchClientJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchClientResponse, error) {
+	rsp, err := c.PatchClient(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchClientResponse(rsp)
+}
+
+// UpdateClientWithBodyWithResponse Update client
+//
+// Update an existing client, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/admin/clients/{id} (the `UpdateClient` operationId).
+func (c *ClientWithResponses) UpdateClientWithBodyWithResponse(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientResponse, error) {
+	rsp, err := c.UpdateClientWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientResponse(rsp)
+}
+
+// UpdateClientWithResponse Update client
+//
+// Update an existing client, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/admin/clients/{id} (the `UpdateClient` operationId).
+func (c *ClientWithResponses) UpdateClientWithResponse(ctx context.Context, id ClientID, body UpdateClientJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientResponse, error) {
+	rsp, err := c.UpdateClient(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientResponse(rsp)
+}
+
+// UpdateAllowedUserGroupsWithBodyWithResponse Update allowed user groups
+//
+// Update the user groups allowed to access a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/admin/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
+func (c *ClientWithResponses) UpdateAllowedUserGroupsWithBodyWithResponse(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedUserGroupsResponse, error) {
+	rsp, err := c.UpdateAllowedUserGroupsWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAllowedUserGroupsResponse(rsp)
+}
+
+// UpdateAllowedUserGroupsWithResponse Update allowed user groups
+//
+// Update the user groups allowed to access a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/admin/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
+func (c *ClientWithResponses) UpdateAllowedUserGroupsWithResponse(ctx context.Context, id ClientID, body UpdateAllowedUserGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedUserGroupsResponse, error) {
+	rsp, err := c.UpdateAllowedUserGroups(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAllowedUserGroupsResponse(rsp)
+}
+
+// DeleteClientLogoWithResponse Delete client logo
+//
+// Delete the logo for a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/admin/clients/{id}/logo (the `DeleteClientLogo` operationId).
+func (c *ClientWithResponses) DeleteClientLogoWithResponse(ctx context.Context, id ClientID, params *DeleteClientLogoParams, reqEditors ...RequestEditorFn) (*DeleteClientLogoResponse, error) {
+	rsp, err := c.DeleteClientLogo(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteClientLogoResponse(rsp)
+}
+
+// UpdateClientLogoWithBodyWithResponse Update client logo
+//
+// Upload or update the logo for a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/clients/{id}/logo (the `UpdateClientLogo` operationId).
+func (c *ClientWithResponses) UpdateClientLogoWithBodyWithResponse(ctx context.Context, id ClientID, params *UpdateClientLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientLogoResponse, error) {
+	rsp, err := c.UpdateClientLogoWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientLogoResponse(rsp)
+}
+
+// PreviewClientDataForUserWithResponse Preview client data for user
+//
+// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/clients/{id}/preview/{userId} (the `PreviewClientDataForUser` operationId).
+func (c *ClientWithResponses) PreviewClientDataForUserWithResponse(ctx context.Context, id ClientID, userID string, params *PreviewClientDataForUserParams, reqEditors ...RequestEditorFn) (*PreviewClientDataForUserResponse, error) {
+	rsp, err := c.PreviewClientDataForUser(ctx, id, userID, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewClientDataForUserResponse(rsp)
+}
+
+// RefreshClientMetadataDocumentWithResponse Refresh client metadata document
+//
+// Force a re-fetch of the OAuth Client ID Metadata Document for a CIMD client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/clients/{id}/refresh (the `RefreshClientMetadataDocument` operationId).
+func (c *ClientWithResponses) RefreshClientMetadataDocumentWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*RefreshClientMetadataDocumentResponse, error) {
+	rsp, err := c.RefreshClientMetadataDocument(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRefreshClientMetadataDocumentResponse(rsp)
+}
+
+// GetSCIMServiceProviderWithResponse Get SCIM service provider
+//
+// Get the SCIM service provider configuration for a client.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/clients/{id}/scim-service-provider (the `GetSCIMServiceProvider` operationId).
+func (c *ClientWithResponses) GetSCIMServiceProviderWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*GetSCIMServiceProviderResponse, error) {
+	rsp, err := c.GetSCIMServiceProvider(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSCIMServiceProviderResponse(rsp)
+}
+
+// ListClientSecretsWithResponse List client secrets
+//
+// List the secrets of a client, without disclosing their values.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/clients/{id}/secrets (the `ListClientSecrets` operationId).
+func (c *ClientWithResponses) ListClientSecretsWithResponse(ctx context.Context, id ClientID, reqEditors ...RequestEditorFn) (*ListClientSecretsResponse, error) {
+	rsp, err := c.ListClientSecrets(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListClientSecretsResponse(rsp)
+}
+
+// CreateClientSecretWithBodyWithResponse Create client secret
+//
+// Add a new secret to a client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/clients/{id}/secrets (the `CreateClientSecret` operationId).
+func (c *ClientWithResponses) CreateClientSecretWithBodyWithResponse(ctx context.Context, id ClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClientSecretResponse, error) {
+	rsp, err := c.CreateClientSecretWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateClientSecretResponse(rsp)
+}
+
+// CreateClientSecretWithResponse Create client secret
+//
+// Add a new secret to a client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/clients/{id}/secrets (the `CreateClientSecret` operationId).
+func (c *ClientWithResponses) CreateClientSecretWithResponse(ctx context.Context, id ClientID, body CreateClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClientSecretResponse, error) {
+	rsp, err := c.CreateClientSecret(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateClientSecretResponse(rsp)
+}
+
+// DeleteClientSecretWithResponse Delete client secret
+//
+// Delete a single secret of a client, making it immediately unusable.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/admin/clients/{id}/secrets/{secretId} (the `DeleteClientSecret` operationId).
+func (c *ClientWithResponses) DeleteClientSecretWithResponse(ctx context.Context, id ClientID, secretID string, reqEditors ...RequestEditorFn) (*DeleteClientSecretResponse, error) {
+	rsp, err := c.DeleteClientSecret(ctx, id, secretID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteClientSecretResponse(rsp)
+}
+
 // GetCustomClaimSuggestionsWithResponse Get custom claim suggestions
 //
 // Get a list of suggested custom claim names.
@@ -28233,763 +29025,168 @@ func (c *ClientWithResponses) UpdateCustomClaimsForUserWithResponse(ctx context.
 	return ParseUpdateCustomClaimsForUserResponse(rsp)
 }
 
-// ListOIDCClaimMappingPoliciesWithResponse List OIDC claim mapping policies
+// ListCustomScopesWithResponse List custom scopes
 //
-// Get a paginated list of OIDC claim mapping policies with optional search and sorting.
+// Get a paginated list of the custom scopes with optional search and sorting.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/admin/oidc/claim-mapping-policies (the `ListOIDCClaimMappingPolicies` operationId).
-func (c *ClientWithResponses) ListOIDCClaimMappingPoliciesWithResponse(ctx context.Context, params *ListOIDCClaimMappingPoliciesParams, reqEditors ...RequestEditorFn) (*ListOIDCClaimMappingPoliciesResponse, error) {
-	rsp, err := c.ListOIDCClaimMappingPolicies(ctx, params, reqEditors...)
+// Corresponds with GET /api/admin/custom-scopes (the `ListCustomScopes` operationId).
+func (c *ClientWithResponses) ListCustomScopesWithResponse(ctx context.Context, params *ListCustomScopesParams, reqEditors ...RequestEditorFn) (*ListCustomScopesResponse, error) {
+	rsp, err := c.ListCustomScopes(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseListOIDCClaimMappingPoliciesResponse(rsp)
+	return ParseListCustomScopesResponse(rsp)
 }
 
-// CreateOIDCClaimMappingPolicyWithBodyWithResponse Create OIDC claim mapping policy
+// CreateCustomScopeWithBodyWithResponse Create a custom scope
 //
-// Create a new OIDC claim mapping policy.
+// Create a custom scope, which claim mappings can then be released with.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies (the `CreateOIDCClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) CreateOIDCClaimMappingPolicyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOIDCClaimMappingPolicyResponse, error) {
-	rsp, err := c.CreateOIDCClaimMappingPolicyWithBody(ctx, contentType, body, reqEditors...)
+// Corresponds with POST /api/admin/custom-scopes (the `CreateCustomScope` operationId).
+func (c *ClientWithResponses) CreateCustomScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomScopeResponse, error) {
+	rsp, err := c.CreateCustomScopeWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseCreateOIDCClaimMappingPolicyResponse(rsp)
+	return ParseCreateCustomScopeResponse(rsp)
 }
 
-// CreateOIDCClaimMappingPolicyWithResponse Create OIDC claim mapping policy
+// CreateCustomScopeWithResponse Create a custom scope
 //
-// Create a new OIDC claim mapping policy.
+// Create a custom scope, which claim mappings can then be released with.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies (the `CreateOIDCClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) CreateOIDCClaimMappingPolicyWithResponse(ctx context.Context, body CreateOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOIDCClaimMappingPolicyResponse, error) {
-	rsp, err := c.CreateOIDCClaimMappingPolicy(ctx, body, reqEditors...)
+// Corresponds with POST /api/admin/custom-scopes (the `CreateCustomScope` operationId).
+func (c *ClientWithResponses) CreateCustomScopeWithResponse(ctx context.Context, body CreateCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomScopeResponse, error) {
+	rsp, err := c.CreateCustomScope(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseCreateOIDCClaimMappingPolicyResponse(rsp)
+	return ParseCreateCustomScopeResponse(rsp)
 }
 
-// PreviewClaimMappingsWithBodyWithResponse Preview claim mappings
+// ListKeysOfAllCustomScopesWithResponse List the keys of all custom scopes
 //
-// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+// Get the keys of every custom scope, sorted, for pickers that offer all of them at once.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/custom-scopes/keys (the `ListKeysOfAllCustomScopes` operationId).
+func (c *ClientWithResponses) ListKeysOfAllCustomScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListKeysOfAllCustomScopesResponse, error) {
+	rsp, err := c.ListKeysOfAllCustomScopes(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListKeysOfAllCustomScopesResponse(rsp)
+}
+
+// DeleteCustomScopeWithResponse Delete a custom scope
+//
+// Delete a custom scope that no claim mapping is released with.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/admin/custom-scopes/{id} (the `DeleteCustomScope` operationId).
+func (c *ClientWithResponses) DeleteCustomScopeWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteCustomScopeResponse, error) {
+	rsp, err := c.DeleteCustomScope(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteCustomScopeResponse(rsp)
+}
+
+// PatchCustomScopeWithBodyWithResponse Update a custom scope
+//
+// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
-func (c *ClientWithResponses) PreviewClaimMappingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewClaimMappingsResponse, error) {
-	rsp, err := c.PreviewClaimMappingsWithBody(ctx, contentType, body, reqEditors...)
+// Corresponds with PATCH /api/admin/custom-scopes/{id} (the `PatchCustomScope` operationId).
+func (c *ClientWithResponses) PatchCustomScopeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchCustomScopeResponse, error) {
+	rsp, err := c.PatchCustomScopeWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParsePreviewClaimMappingsResponse(rsp)
+	return ParsePatchCustomScopeResponse(rsp)
 }
 
-// PreviewClaimMappingsWithResponse Preview claim mappings
+// PatchCustomScopeWithResponse Update a custom scope
 //
-// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
+// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies/preview (the `PreviewClaimMappings` operationId).
-func (c *ClientWithResponses) PreviewClaimMappingsWithResponse(ctx context.Context, body PreviewClaimMappingsJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewClaimMappingsResponse, error) {
-	rsp, err := c.PreviewClaimMappings(ctx, body, reqEditors...)
+// Corresponds with PATCH /api/admin/custom-scopes/{id} (the `PatchCustomScope` operationId).
+func (c *ClientWithResponses) PatchCustomScopeWithResponse(ctx context.Context, id string, body PatchCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchCustomScopeResponse, error) {
+	rsp, err := c.PatchCustomScope(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParsePreviewClaimMappingsResponse(rsp)
+	return ParsePatchCustomScopeResponse(rsp)
 }
 
-// DeleteOIDCClaimMappingPolicyWithResponse Delete an OIDC claim mapping policy
+// UpdateCustomScopeWithBodyWithResponse Update a custom scope
 //
-// Delete an OIDC claim mapping policy by ID.
+// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/admin/oidc/claim-mapping-policies/{id} (the `DeleteOIDCClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) DeleteOIDCClaimMappingPolicyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteOIDCClaimMappingPolicyResponse, error) {
-	rsp, err := c.DeleteOIDCClaimMappingPolicy(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteOIDCClaimMappingPolicyResponse(rsp)
-}
-
-// GetOIDCClaimMappingPolicyWithResponse Get an OIDC claim mapping policy
-//
-// Retrieve an existing OIDC claim mapping policy.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id} (the `GetOIDCClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) GetOIDCClaimMappingPolicyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetOIDCClaimMappingPolicyResponse, error) {
-	rsp, err := c.GetOIDCClaimMappingPolicy(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetOIDCClaimMappingPolicyResponse(rsp)
-}
-
-// PatchOIDCClaimMappingPolicyWithBodyWithResponse Update an OIDC claim mapping policy
-//
-// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PATCH /api/admin/oidc/claim-mapping-policies/{id} (the `PatchOIDCClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) PatchOIDCClaimMappingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchOIDCClaimMappingPolicyResponse, error) {
-	rsp, err := c.PatchOIDCClaimMappingPolicyWithBody(ctx, id, contentType, body, reqEditors...)
+// Corresponds with PUT /api/admin/custom-scopes/{id} (the `UpdateCustomScope` operationId).
+func (c *ClientWithResponses) UpdateCustomScopeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomScopeResponse, error) {
+	rsp, err := c.UpdateCustomScopeWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParsePatchOIDCClaimMappingPolicyResponse(rsp)
+	return ParseUpdateCustomScopeResponse(rsp)
 }
 
-// PatchOIDCClaimMappingPolicyWithResponse Update an OIDC claim mapping policy
+// UpdateCustomScopeWithResponse Update a custom scope
 //
-// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
+// Update the name and description of a custom scope, whose key can't change, where PATCH changes only the fields in the body.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PATCH /api/admin/oidc/claim-mapping-policies/{id} (the `PatchOIDCClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) PatchOIDCClaimMappingPolicyWithResponse(ctx context.Context, id string, body PatchOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOIDCClaimMappingPolicyResponse, error) {
-	rsp, err := c.PatchOIDCClaimMappingPolicy(ctx, id, body, reqEditors...)
+// Corresponds with PUT /api/admin/custom-scopes/{id} (the `UpdateCustomScope` operationId).
+func (c *ClientWithResponses) UpdateCustomScopeWithResponse(ctx context.Context, id string, body UpdateCustomScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomScopeResponse, error) {
+	rsp, err := c.UpdateCustomScope(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParsePatchOIDCClaimMappingPolicyResponse(rsp)
-}
-
-// UpdateOIDCClaimMappingPolicyWithBodyWithResponse Update an OIDC claim mapping policy
-//
-// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/admin/oidc/claim-mapping-policies/{id} (the `UpdateOIDCClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) UpdateOIDCClaimMappingPolicyWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOIDCClaimMappingPolicyResponse, error) {
-	rsp, err := c.UpdateOIDCClaimMappingPolicyWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateOIDCClaimMappingPolicyResponse(rsp)
-}
-
-// UpdateOIDCClaimMappingPolicyWithResponse Update an OIDC claim mapping policy
-//
-// Update an existing OIDC claim mapping policy, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/admin/oidc/claim-mapping-policies/{id} (the `UpdateOIDCClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) UpdateOIDCClaimMappingPolicyWithResponse(ctx context.Context, id string, body UpdateOIDCClaimMappingPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOIDCClaimMappingPolicyResponse, error) {
-	rsp, err := c.UpdateOIDCClaimMappingPolicy(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateOIDCClaimMappingPolicyResponse(rsp)
-}
-
-// ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse List OIDC clients that can still be assigned to a claim mapping policy
-//
-// Get a paginated list of the OIDC clients that are not on this claim mapping policy yet.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id}/assignable-clients (the `ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse(ctx context.Context, id string, params *ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse, error) {
-	rsp, err := c.ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicy(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse(rsp)
-}
-
-// ListOIDCClientsUsingClaimMappingPolicyWithResponse List OIDC clients using a claim mapping policy
-//
-// Get a paginated list of the OIDC clients assigned to a claim mapping policy.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/claim-mapping-policies/{id}/clients (the `ListOIDCClientsUsingClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) ListOIDCClientsUsingClaimMappingPolicyWithResponse(ctx context.Context, id string, params *ListOIDCClientsUsingClaimMappingPolicyParams, reqEditors ...RequestEditorFn) (*ListOIDCClientsUsingClaimMappingPolicyResponse, error) {
-	rsp, err := c.ListOIDCClientsUsingClaimMappingPolicy(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListOIDCClientsUsingClaimMappingPolicyResponse(rsp)
-}
-
-// DetachOIDCClientFromClaimMappingPolicyWithResponse Detach an OIDC client from a claim mapping policy
-//
-// Remove an OIDC client from this claim mapping policy, so it falls back to the default one.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/admin/oidc/claim-mapping-policies/{id}/clients/{clientId} (the `DetachOIDCClientFromClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) DetachOIDCClientFromClaimMappingPolicyWithResponse(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*DetachOIDCClientFromClaimMappingPolicyResponse, error) {
-	rsp, err := c.DetachOIDCClientFromClaimMappingPolicy(ctx, id, clientID, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDetachOIDCClientFromClaimMappingPolicyResponse(rsp)
-}
-
-// AssignOIDCClientToClaimMappingPolicyWithResponse Assign an OIDC client to a claim mapping policy
-//
-// Point an OIDC client at this claim mapping policy, replacing the policy it was on.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/claim-mapping-policies/{id}/clients/{clientId} (the `AssignOIDCClientToClaimMappingPolicy` operationId).
-func (c *ClientWithResponses) AssignOIDCClientToClaimMappingPolicyWithResponse(ctx context.Context, id string, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*AssignOIDCClientToClaimMappingPolicyResponse, error) {
-	rsp, err := c.AssignOIDCClientToClaimMappingPolicy(ctx, id, clientID, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAssignOIDCClientToClaimMappingPolicyResponse(rsp)
-}
-
-// ListOIDCClientsWithResponse List OIDC clients
-//
-// Get a paginated list of OIDC clients with optional search and sorting.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/clients (the `ListOIDCClients` operationId).
-func (c *ClientWithResponses) ListOIDCClientsWithResponse(ctx context.Context, params *ListOIDCClientsParams, reqEditors ...RequestEditorFn) (*ListOIDCClientsResponse, error) {
-	rsp, err := c.ListOIDCClients(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListOIDCClientsResponse(rsp)
-}
-
-// CreateOIDCClientWithBodyWithResponse Create OIDC client
-//
-// Create a new OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/clients (the `CreateOIDCClient` operationId).
-func (c *ClientWithResponses) CreateOIDCClientWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOIDCClientResponse, error) {
-	rsp, err := c.CreateOIDCClientWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOIDCClientResponse(rsp)
-}
-
-// CreateOIDCClientWithResponse Create OIDC client
-//
-// Create a new OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/clients (the `CreateOIDCClient` operationId).
-func (c *ClientWithResponses) CreateOIDCClientWithResponse(ctx context.Context, body CreateOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOIDCClientResponse, error) {
-	rsp, err := c.CreateOIDCClient(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOIDCClientResponse(rsp)
-}
-
-// DeleteOIDCClientWithResponse Delete OIDC client
-//
-// Delete an OIDC client by ID.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/admin/oidc/clients/{id} (the `DeleteOIDCClient` operationId).
-func (c *ClientWithResponses) DeleteOIDCClientWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*DeleteOIDCClientResponse, error) {
-	rsp, err := c.DeleteOIDCClient(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteOIDCClientResponse(rsp)
-}
-
-// GetOIDCClientWithResponse Get OIDC client
-//
-// Get detailed information about an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/clients/{id} (the `GetOIDCClient` operationId).
-func (c *ClientWithResponses) GetOIDCClientWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*GetOIDCClientResponse, error) {
-	rsp, err := c.GetOIDCClient(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetOIDCClientResponse(rsp)
-}
-
-// PatchOIDCClientWithBodyWithResponse Update OIDC client
-//
-// Update an existing OIDC client, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/admin/oidc/clients/{id} (the `PatchOIDCClient` operationId).
-func (c *ClientWithResponses) PatchOIDCClientWithBodyWithResponse(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchOIDCClientResponse, error) {
-	rsp, err := c.PatchOIDCClientWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchOIDCClientResponse(rsp)
-}
-
-// PatchOIDCClientWithResponse Update OIDC client
-//
-// Update an existing OIDC client, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/admin/oidc/clients/{id} (the `PatchOIDCClient` operationId).
-func (c *ClientWithResponses) PatchOIDCClientWithResponse(ctx context.Context, id OIDCClientID, body PatchOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchOIDCClientResponse, error) {
-	rsp, err := c.PatchOIDCClient(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchOIDCClientResponse(rsp)
-}
-
-// UpdateOIDCClientWithBodyWithResponse Update OIDC client
-//
-// Update an existing OIDC client, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/admin/oidc/clients/{id} (the `UpdateOIDCClient` operationId).
-func (c *ClientWithResponses) UpdateOIDCClientWithBodyWithResponse(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOIDCClientResponse, error) {
-	rsp, err := c.UpdateOIDCClientWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateOIDCClientResponse(rsp)
-}
-
-// UpdateOIDCClientWithResponse Update OIDC client
-//
-// Update an existing OIDC client, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/admin/oidc/clients/{id} (the `UpdateOIDCClient` operationId).
-func (c *ClientWithResponses) UpdateOIDCClientWithResponse(ctx context.Context, id OIDCClientID, body UpdateOIDCClientJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOIDCClientResponse, error) {
-	rsp, err := c.UpdateOIDCClient(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateOIDCClientResponse(rsp)
-}
-
-// UpdateAllowedUserGroupsWithBodyWithResponse Update allowed user groups
-//
-// Update the user groups allowed to access an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/admin/oidc/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
-func (c *ClientWithResponses) UpdateAllowedUserGroupsWithBodyWithResponse(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedUserGroupsResponse, error) {
-	rsp, err := c.UpdateAllowedUserGroupsWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAllowedUserGroupsResponse(rsp)
-}
-
-// UpdateAllowedUserGroupsWithResponse Update allowed user groups
-//
-// Update the user groups allowed to access an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/admin/oidc/clients/{id}/allowed-user-groups (the `UpdateAllowedUserGroups` operationId).
-func (c *ClientWithResponses) UpdateAllowedUserGroupsWithResponse(ctx context.Context, id OIDCClientID, body UpdateAllowedUserGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedUserGroupsResponse, error) {
-	rsp, err := c.UpdateAllowedUserGroups(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAllowedUserGroupsResponse(rsp)
-}
-
-// DeleteClientLogoWithResponse Delete client logo
-//
-// Delete the logo for an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/admin/oidc/clients/{id}/logo (the `DeleteClientLogo` operationId).
-func (c *ClientWithResponses) DeleteClientLogoWithResponse(ctx context.Context, id OIDCClientID, params *DeleteClientLogoParams, reqEditors ...RequestEditorFn) (*DeleteClientLogoResponse, error) {
-	rsp, err := c.DeleteClientLogo(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteClientLogoResponse(rsp)
-}
-
-// UpdateClientLogoWithBodyWithResponse Update client logo
-//
-// Upload or update the logo for an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/clients/{id}/logo (the `UpdateClientLogo` operationId).
-func (c *ClientWithResponses) UpdateClientLogoWithBodyWithResponse(ctx context.Context, id OIDCClientID, params *UpdateClientLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientLogoResponse, error) {
-	rsp, err := c.UpdateClientLogoWithBody(ctx, id, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateClientLogoResponse(rsp)
-}
-
-// PreviewOIDCClientDataForUserWithResponse Preview OIDC client data for user
-//
-// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/clients/{id}/preview/{userId} (the `PreviewOIDCClientDataForUser` operationId).
-func (c *ClientWithResponses) PreviewOIDCClientDataForUserWithResponse(ctx context.Context, id OIDCClientID, userID string, params *PreviewOIDCClientDataForUserParams, reqEditors ...RequestEditorFn) (*PreviewOIDCClientDataForUserResponse, error) {
-	rsp, err := c.PreviewOIDCClientDataForUser(ctx, id, userID, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePreviewOIDCClientDataForUserResponse(rsp)
-}
-
-// RefreshClientMetadataDocumentWithResponse Refresh client metadata document
-//
-// Force a re-fetch of the OAuth Client ID Metadata Document for a CIMD client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/clients/{id}/refresh (the `RefreshClientMetadataDocument` operationId).
-func (c *ClientWithResponses) RefreshClientMetadataDocumentWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*RefreshClientMetadataDocumentResponse, error) {
-	rsp, err := c.RefreshClientMetadataDocument(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRefreshClientMetadataDocumentResponse(rsp)
-}
-
-// GetSCIMServiceProviderWithResponse Get SCIM service provider
-//
-// Get the SCIM service provider configuration for an OIDC client.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/clients/{id}/scim-service-provider (the `GetSCIMServiceProvider` operationId).
-func (c *ClientWithResponses) GetSCIMServiceProviderWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*GetSCIMServiceProviderResponse, error) {
-	rsp, err := c.GetSCIMServiceProvider(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetSCIMServiceProviderResponse(rsp)
-}
-
-// ListClientSecretsWithResponse List client secrets
-//
-// List the secrets of an OIDC client, without disclosing their values.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/clients/{id}/secrets (the `ListClientSecrets` operationId).
-func (c *ClientWithResponses) ListClientSecretsWithResponse(ctx context.Context, id OIDCClientID, reqEditors ...RequestEditorFn) (*ListClientSecretsResponse, error) {
-	rsp, err := c.ListClientSecrets(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListClientSecretsResponse(rsp)
-}
-
-// CreateClientSecretWithBodyWithResponse Create client secret
-//
-// Add a new secret to an OIDC client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/clients/{id}/secrets (the `CreateClientSecret` operationId).
-func (c *ClientWithResponses) CreateClientSecretWithBodyWithResponse(ctx context.Context, id OIDCClientID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateClientSecretResponse, error) {
-	rsp, err := c.CreateClientSecretWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateClientSecretResponse(rsp)
-}
-
-// CreateClientSecretWithResponse Create client secret
-//
-// Add a new secret to an OIDC client, leaving the existing ones usable. The value is only returned by this endpoint and cannot be retrieved later.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/clients/{id}/secrets (the `CreateClientSecret` operationId).
-func (c *ClientWithResponses) CreateClientSecretWithResponse(ctx context.Context, id OIDCClientID, body CreateClientSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateClientSecretResponse, error) {
-	rsp, err := c.CreateClientSecret(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateClientSecretResponse(rsp)
-}
-
-// DeleteClientSecretWithResponse Delete client secret
-//
-// Delete a single secret of an OIDC client, making it immediately unusable.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/admin/oidc/clients/{id}/secrets/{secretId} (the `DeleteClientSecret` operationId).
-func (c *ClientWithResponses) DeleteClientSecretWithResponse(ctx context.Context, id OIDCClientID, secretID string, reqEditors ...RequestEditorFn) (*DeleteClientSecretResponse, error) {
-	rsp, err := c.DeleteClientSecret(ctx, id, secretID, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteClientSecretResponse(rsp)
-}
-
-// ListCustomOIDCScopesWithResponse List custom OIDC scopes
-//
-// Get a paginated list of the custom OIDC scopes with optional search and sorting.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/custom-scopes (the `ListCustomOIDCScopes` operationId).
-func (c *ClientWithResponses) ListCustomOIDCScopesWithResponse(ctx context.Context, params *ListCustomOIDCScopesParams, reqEditors ...RequestEditorFn) (*ListCustomOIDCScopesResponse, error) {
-	rsp, err := c.ListCustomOIDCScopes(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListCustomOIDCScopesResponse(rsp)
-}
-
-// CreateCustomOIDCScopeWithBodyWithResponse Create a custom OIDC scope
-//
-// Create a custom OIDC scope, which claim mappings can then be released with.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/custom-scopes (the `CreateCustomOIDCScope` operationId).
-func (c *ClientWithResponses) CreateCustomOIDCScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomOIDCScopeResponse, error) {
-	rsp, err := c.CreateCustomOIDCScopeWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateCustomOIDCScopeResponse(rsp)
-}
-
-// CreateCustomOIDCScopeWithResponse Create a custom OIDC scope
-//
-// Create a custom OIDC scope, which claim mappings can then be released with.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/admin/oidc/custom-scopes (the `CreateCustomOIDCScope` operationId).
-func (c *ClientWithResponses) CreateCustomOIDCScopeWithResponse(ctx context.Context, body CreateCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomOIDCScopeResponse, error) {
-	rsp, err := c.CreateCustomOIDCScope(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateCustomOIDCScopeResponse(rsp)
-}
-
-// ListKeysOfAllCustomOIDCScopesWithResponse List the keys of all custom OIDC scopes
-//
-// Get the keys of every custom OIDC scope, sorted, for pickers that offer all of them at once.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/custom-scopes/keys (the `ListKeysOfAllCustomOIDCScopes` operationId).
-func (c *ClientWithResponses) ListKeysOfAllCustomOIDCScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListKeysOfAllCustomOIDCScopesResponse, error) {
-	rsp, err := c.ListKeysOfAllCustomOIDCScopes(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListKeysOfAllCustomOIDCScopesResponse(rsp)
-}
-
-// DeleteCustomOIDCScopeWithResponse Delete a custom OIDC scope
-//
-// Delete a custom OIDC scope that no claim mapping is released with.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/admin/oidc/custom-scopes/{id} (the `DeleteCustomOIDCScope` operationId).
-func (c *ClientWithResponses) DeleteCustomOIDCScopeWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteCustomOIDCScopeResponse, error) {
-	rsp, err := c.DeleteCustomOIDCScope(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteCustomOIDCScopeResponse(rsp)
-}
-
-// PatchCustomOIDCScopeWithBodyWithResponse Update a custom OIDC scope
-//
-// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/admin/oidc/custom-scopes/{id} (the `PatchCustomOIDCScope` operationId).
-func (c *ClientWithResponses) PatchCustomOIDCScopeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchCustomOIDCScopeResponse, error) {
-	rsp, err := c.PatchCustomOIDCScopeWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchCustomOIDCScopeResponse(rsp)
-}
-
-// PatchCustomOIDCScopeWithResponse Update a custom OIDC scope
-//
-// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/admin/oidc/custom-scopes/{id} (the `PatchCustomOIDCScope` operationId).
-func (c *ClientWithResponses) PatchCustomOIDCScopeWithResponse(ctx context.Context, id string, body PatchCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchCustomOIDCScopeResponse, error) {
-	rsp, err := c.PatchCustomOIDCScope(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchCustomOIDCScopeResponse(rsp)
-}
-
-// UpdateCustomOIDCScopeWithBodyWithResponse Update a custom OIDC scope
-//
-// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/admin/oidc/custom-scopes/{id} (the `UpdateCustomOIDCScope` operationId).
-func (c *ClientWithResponses) UpdateCustomOIDCScopeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomOIDCScopeResponse, error) {
-	rsp, err := c.UpdateCustomOIDCScopeWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateCustomOIDCScopeResponse(rsp)
-}
-
-// UpdateCustomOIDCScopeWithResponse Update a custom OIDC scope
-//
-// Update the name and description of a custom OIDC scope, whose key can't change, where PATCH changes only the fields in the body.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-claim-mapping-policies:write`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/admin/oidc/custom-scopes/{id} (the `UpdateCustomOIDCScope` operationId).
-func (c *ClientWithResponses) UpdateCustomOIDCScopeWithResponse(ctx context.Context, id string, body UpdateCustomOIDCScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomOIDCScopeResponse, error) {
-	rsp, err := c.UpdateCustomOIDCScope(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateCustomOIDCScopeResponse(rsp)
+	return ParseUpdateCustomScopeResponse(rsp)
 }
 
 // SearchLogoPresetsWithResponse Search logo presets
 //
-// Search the icon library for logos that can be used for OIDC clients.
+// Search the icon library for logos that can be used for clients.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/admin/oidc/logo-presets (the `SearchLogoPresets` operationId).
+// Corresponds with GET /api/admin/logo-presets (the `SearchLogoPresets` operationId).
 func (c *ClientWithResponses) SearchLogoPresetsWithResponse(ctx context.Context, params *SearchLogoPresetsParams, reqEditors ...RequestEditorFn) (*SearchLogoPresetsResponse, error) {
 	rsp, err := c.SearchLogoPresets(ctx, params, reqEditors...)
 	if err != nil {
@@ -28998,28 +29195,11 @@ func (c *ClientWithResponses) SearchLogoPresetsWithResponse(ctx context.Context,
 	return ParseSearchLogoPresetsResponse(rsp)
 }
 
-// ListAuthorizedClientsForUserWithResponse List authorized clients for a user
-//
-// Get a paginated list of OIDC clients that a specific user has authorized.
-//
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/admin/oidc/users/{id}/authorized-clients (the `ListAuthorizedClientsForUser` operationId).
-func (c *ClientWithResponses) ListAuthorizedClientsForUserWithResponse(ctx context.Context, id string, params *ListAuthorizedClientsForUserParams, reqEditors ...RequestEditorFn) (*ListAuthorizedClientsForUserResponse, error) {
-	rsp, err := c.ListAuthorizedClientsForUser(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListAuthorizedClientsForUserResponse(rsp)
-}
-
 // CreateSCIMServiceProviderWithBodyWithResponse Create SCIM service provider
 //
 // Create a new SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29036,7 +29216,7 @@ func (c *ClientWithResponses) CreateSCIMServiceProviderWithBodyWithResponse(ctx 
 //
 // Create a new SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29053,7 +29233,7 @@ func (c *ClientWithResponses) CreateSCIMServiceProviderWithResponse(ctx context.
 //
 // Delete a SCIM service provider by ID.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29070,7 +29250,7 @@ func (c *ClientWithResponses) DeleteSCIMServiceProviderWithResponse(ctx context.
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29087,7 +29267,7 @@ func (c *ClientWithResponses) PatchSCIMServiceProviderWithBodyWithResponse(ctx c
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29104,7 +29284,7 @@ func (c *ClientWithResponses) PatchSCIMServiceProviderWithResponse(ctx context.C
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29121,7 +29301,7 @@ func (c *ClientWithResponses) UpdateSCIMServiceProviderWithBodyWithResponse(ctx 
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29138,7 +29318,7 @@ func (c *ClientWithResponses) UpdateSCIMServiceProviderWithResponse(ctx context.
 //
 // Trigger synchronization for a SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `oidc-clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29372,38 +29552,38 @@ func (c *ClientWithResponses) UpdateUserGroupWithResponse(ctx context.Context, i
 	return ParseUpdateUserGroupResponse(rsp)
 }
 
-// UpdateAllowedOIDCClientsWithBodyWithResponse Update allowed OIDC clients
+// UpdateAllowedClientsWithBodyWithResponse Update allowed clients
 //
-// Update the OIDC clients allowed for a specific user group.
+// Update the clients allowed for a specific user group.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /api/admin/user-groups/{id}/allowed-oidc-clients (the `UpdateAllowedOIDCClients` operationId).
-func (c *ClientWithResponses) UpdateAllowedOIDCClientsWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedOIDCClientsResponse, error) {
-	rsp, err := c.UpdateAllowedOIDCClientsWithBody(ctx, id, contentType, body, reqEditors...)
+// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
+func (c *ClientWithResponses) UpdateAllowedClientsWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error) {
+	rsp, err := c.UpdateAllowedClientsWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUpdateAllowedOIDCClientsResponse(rsp)
+	return ParseUpdateAllowedClientsResponse(rsp)
 }
 
-// UpdateAllowedOIDCClientsWithResponse Update allowed OIDC clients
+// UpdateAllowedClientsWithResponse Update allowed clients
 //
-// Update the OIDC clients allowed for a specific user group.
+// Update the clients allowed for a specific user group.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /api/admin/user-groups/{id}/allowed-oidc-clients (the `UpdateAllowedOIDCClients` operationId).
-func (c *ClientWithResponses) UpdateAllowedOIDCClientsWithResponse(ctx context.Context, id string, body UpdateAllowedOIDCClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedOIDCClientsResponse, error) {
-	rsp, err := c.UpdateAllowedOIDCClients(ctx, id, body, reqEditors...)
+// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
+func (c *ClientWithResponses) UpdateAllowedClientsWithResponse(ctx context.Context, id string, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error) {
+	rsp, err := c.UpdateAllowedClients(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUpdateAllowedOIDCClientsResponse(rsp)
+	return ParseUpdateAllowedClientsResponse(rsp)
 }
 
 // UpdateUsersInGroupWithBodyWithResponse Update users in a group
@@ -29591,6 +29771,23 @@ func (c *ClientWithResponses) UpdateUserWithResponse(ctx context.Context, id str
 		return nil, err
 	}
 	return ParseUpdateUserResponse(rsp)
+}
+
+// ListAuthorizedClientsForUserWithResponse List authorized clients for a user
+//
+// Get a paginated list of clients that a specific user has authorized.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/users/{id}/authorized-clients (the `ListAuthorizedClientsForUser` operationId).
+func (c *ClientWithResponses) ListAuthorizedClientsForUserWithResponse(ctx context.Context, id string, params *ListAuthorizedClientsForUserParams, reqEditors ...RequestEditorFn) (*ListAuthorizedClientsForUserResponse, error) {
+	rsp, err := c.ListAuthorizedClientsForUser(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAuthorizedClientsForUserResponse(rsp)
 }
 
 // GetUserGroupsWithResponse Get user groups
@@ -30125,6 +30322,21 @@ func (c *ClientWithResponses) ListAuditLogsWithResponse(ctx context.Context, par
 	return ParseListAuditLogsResponse(rsp)
 }
 
+// GetClientLogoWithResponse Get client logo
+//
+// Get the logo image for a client.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/clients/{id}/logo (the `GetClientLogo` operationId).
+func (c *ClientWithResponses) GetClientLogoWithResponse(ctx context.Context, id ClientID, params *GetClientLogoParams, reqEditors ...RequestEditorFn) (*GetClientLogoResponse, error) {
+	rsp, err := c.GetClientLogo(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetClientLogoResponse(rsp)
+}
+
 // CreateDeviceLoginRequestWithResponse Create device login request
 //
 // Create a short-lived request that can be approved from another authenticated device.
@@ -30240,21 +30452,6 @@ func (c *ClientWithResponses) ListOptionalFeaturesWithResponse(ctx context.Conte
 	return ParseListOptionalFeaturesResponse(rsp)
 }
 
-// GetClientLogoWithResponse Get client logo
-//
-// Get the logo image for an OIDC client.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/oidc/clients/{id}/logo (the `GetClientLogo` operationId).
-func (c *ClientWithResponses) GetClientLogoWithResponse(ctx context.Context, id string, params *GetClientLogoParams, reqEditors ...RequestEditorFn) (*GetClientLogoResponse, error) {
-	rsp, err := c.GetClientLogo(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetClientLogoResponse(rsp)
-}
-
 // IntrospectOIDCTokensWithBodyWithResponse Introspect OIDC tokens
 //
 // Pass a token to verify if it is considered valid.
@@ -30298,57 +30495,6 @@ func (c *ClientWithResponses) GetUserInformationWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseGetUserInformationResponse(rsp)
-}
-
-// ListAuthorizedClientsForCurrentUserWithResponse List authorized clients for current user
-//
-// Get a paginated list of OIDC clients that the current user has authorized.
-//
-// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/oidc/users/me/authorized-clients (the `ListAuthorizedClientsForCurrentUser` operationId).
-func (c *ClientWithResponses) ListAuthorizedClientsForCurrentUserWithResponse(ctx context.Context, params *ListAuthorizedClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*ListAuthorizedClientsForCurrentUserResponse, error) {
-	rsp, err := c.ListAuthorizedClientsForCurrentUser(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListAuthorizedClientsForCurrentUserResponse(rsp)
-}
-
-// RevokeAuthorizationForOIDCClientWithResponse Revoke authorization for an OIDC client
-//
-// Revoke the authorization for a specific OIDC client for the current user.
-//
-// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/oidc/users/me/authorized-clients/{clientId} (the `RevokeAuthorizationForOIDCClient` operationId).
-func (c *ClientWithResponses) RevokeAuthorizationForOIDCClientWithResponse(ctx context.Context, clientID OIDCClientID, reqEditors ...RequestEditorFn) (*RevokeAuthorizationForOIDCClientResponse, error) {
-	rsp, err := c.RevokeAuthorizationForOIDCClient(ctx, clientID, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRevokeAuthorizationForOIDCClientResponse(rsp)
-}
-
-// ListAccessibleOIDCClientsForCurrentUserWithResponse List accessible OIDC clients for current user
-//
-// Get a list of OIDC clients that the current user can access.
-//
-// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/oidc/users/me/clients (the `ListAccessibleOIDCClientsForCurrentUser` operationId).
-func (c *ClientWithResponses) ListAccessibleOIDCClientsForCurrentUserWithResponse(ctx context.Context, params *ListAccessibleOIDCClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*ListAccessibleOIDCClientsForCurrentUserResponse, error) {
-	rsp, err := c.ListAccessibleOIDCClientsForCurrentUser(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListAccessibleOIDCClientsForCurrentUserResponse(rsp)
 }
 
 // RequestOneTimeAccessEmailWithBodyWithResponse Request one-time access email
@@ -30637,6 +30783,57 @@ func (c *ClientWithResponses) UpdateCurrentUserWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseUpdateCurrentUserResponse(rsp)
+}
+
+// ListAuthorizedClientsForCurrentUserWithResponse List authorized clients for current user
+//
+// Get a paginated list of clients that the current user has authorized.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/users/me/authorized-clients (the `ListAuthorizedClientsForCurrentUser` operationId).
+func (c *ClientWithResponses) ListAuthorizedClientsForCurrentUserWithResponse(ctx context.Context, params *ListAuthorizedClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*ListAuthorizedClientsForCurrentUserResponse, error) {
+	rsp, err := c.ListAuthorizedClientsForCurrentUser(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAuthorizedClientsForCurrentUserResponse(rsp)
+}
+
+// RevokeAuthorizationForClientWithResponse Revoke authorization for a client
+//
+// Revoke the authorization for a specific client for the current user.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/users/me/authorized-clients/{clientId} (the `RevokeAuthorizationForClient` operationId).
+func (c *ClientWithResponses) RevokeAuthorizationForClientWithResponse(ctx context.Context, clientID ClientID, reqEditors ...RequestEditorFn) (*RevokeAuthorizationForClientResponse, error) {
+	rsp, err := c.RevokeAuthorizationForClient(ctx, clientID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeAuthorizationForClientResponse(rsp)
+}
+
+// ListAccessibleClientsForCurrentUserWithResponse List accessible clients for current user
+//
+// Get a list of clients that the current user can access.
+//
+// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:apps`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/users/me/clients (the `ListAccessibleClientsForCurrentUser` operationId).
+func (c *ClientWithResponses) ListAccessibleClientsForCurrentUserWithResponse(ctx context.Context, params *ListAccessibleClientsForCurrentUserParams, reqEditors ...RequestEditorFn) (*ListAccessibleClientsForCurrentUserResponse, error) {
+	rsp, err := c.ListAccessibleClientsForCurrentUser(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAccessibleClientsForCurrentUserResponse(rsp)
 }
 
 // CancelPendingEmailChangeWithResponse Cancel pending email change
@@ -32089,6 +32286,836 @@ func ParseListUsersWithIDsResponse(rsp *http.Response) (*ListUsersWithIDsRespons
 	return response, nil
 }
 
+// ParseListClaimMappingPoliciesResponse parses an HTTP response from a ListClaimMappingPoliciesWithResponse call
+func ParseListClaimMappingPoliciesResponse(rsp *http.Response) (*ListClaimMappingPoliciesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListClaimMappingPoliciesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedClaimmappingpolicyClaimMappingPolicyMetadataDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateClaimMappingPolicyResponse parses an HTTP response from a CreateClaimMappingPolicyWithResponse call
+func ParseCreateClaimMappingPolicyResponse(rsp *http.Response) (*CreateClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ClaimMappingPolicyDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewClaimMappingsResponse parses an HTTP response from a PreviewClaimMappingsWithResponse call
+func ParsePreviewClaimMappingsResponse(rsp *http.Response) (*PreviewClaimMappingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewClaimMappingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClaimMappingsPreview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteClaimMappingPolicyResponse parses an HTTP response from a DeleteClaimMappingPolicyWithResponse call
+func ParseDeleteClaimMappingPolicyResponse(rsp *http.Response) (*DeleteClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetClaimMappingPolicyResponse parses an HTTP response from a GetClaimMappingPolicyWithResponse call
+func ParseGetClaimMappingPolicyResponse(rsp *http.Response) (*GetClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClaimMappingPolicyDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchClaimMappingPolicyResponse parses an HTTP response from a PatchClaimMappingPolicyWithResponse call
+func ParsePatchClaimMappingPolicyResponse(rsp *http.Response) (*PatchClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClaimMappingPolicyDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateClaimMappingPolicyResponse parses an HTTP response from a UpdateClaimMappingPolicyWithResponse call
+func ParseUpdateClaimMappingPolicyResponse(rsp *http.Response) (*UpdateClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClaimMappingPolicyDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse parses an HTTP response from a ListClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse call
+func ParseListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse(rsp *http.Response) (*ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListClientsThatCanStillBeAssignedToClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedDtoClientMetaDataDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListClientsUsingClaimMappingPolicyResponse parses an HTTP response from a ListClientsUsingClaimMappingPolicyWithResponse call
+func ParseListClientsUsingClaimMappingPolicyResponse(rsp *http.Response) (*ListClientsUsingClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListClientsUsingClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedDtoClientMetaDataDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDetachClientFromClaimMappingPolicyResponse parses an HTTP response from a DetachClientFromClaimMappingPolicyWithResponse call
+func ParseDetachClientFromClaimMappingPolicyResponse(rsp *http.Response) (*DetachClientFromClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DetachClientFromClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAssignClientToClaimMappingPolicyResponse parses an HTTP response from a AssignClientToClaimMappingPolicyWithResponse call
+func ParseAssignClientToClaimMappingPolicyResponse(rsp *http.Response) (*AssignClientToClaimMappingPolicyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AssignClientToClaimMappingPolicyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListClientsResponse parses an HTTP response from a ListClientsWithResponse call
+func ParseListClientsResponse(rsp *http.Response) (*ListClientsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListClientsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedDtoClientWithAllowedGroupsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateClientResponse parses an HTTP response from a CreateClientWithResponse call
+func ParseCreateClientResponse(rsp *http.Response) (*CreateClientResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateClientResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ClientCreatedDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteClientResponse parses an HTTP response from a DeleteClientWithResponse call
+func ParseDeleteClientResponse(rsp *http.Response) (*DeleteClientResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteClientResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetClientResponse parses an HTTP response from a GetClientWithResponse call
+func ParseGetClientResponse(rsp *http.Response) (*GetClientResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetClientResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientWithAllowedUserGroupsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchClientResponse parses an HTTP response from a PatchClientWithResponse call
+func ParsePatchClientResponse(rsp *http.Response) (*PatchClientResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchClientResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientWithAllowedUserGroupsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateClientResponse parses an HTTP response from a UpdateClientWithResponse call
+func ParseUpdateClientResponse(rsp *http.Response) (*UpdateClientResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateClientResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientWithAllowedUserGroupsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAllowedUserGroupsResponse parses an HTTP response from a UpdateAllowedUserGroupsWithResponse call
+func ParseUpdateAllowedUserGroupsResponse(rsp *http.Response) (*UpdateAllowedUserGroupsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAllowedUserGroupsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientWithAllowedUserGroupsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteClientLogoResponse parses an HTTP response from a DeleteClientLogoWithResponse call
+func ParseDeleteClientLogoResponse(rsp *http.Response) (*DeleteClientLogoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteClientLogoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateClientLogoResponse parses an HTTP response from a UpdateClientLogoWithResponse call
+func ParseUpdateClientLogoResponse(rsp *http.Response) (*UpdateClientLogoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateClientLogoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewClientDataForUserResponse parses an HTTP response from a PreviewClientDataForUserWithResponse call
+func ParsePreviewClientDataForUserResponse(rsp *http.Response) (*PreviewClientDataForUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewClientDataForUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientPreviewDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRefreshClientMetadataDocumentResponse parses an HTTP response from a RefreshClientMetadataDocumentWithResponse call
+func ParseRefreshClientMetadataDocumentResponse(rsp *http.Response) (*RefreshClientMetadataDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RefreshClientMetadataDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientWithAllowedUserGroupsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSCIMServiceProviderResponse parses an HTTP response from a GetSCIMServiceProviderWithResponse call
+func ParseGetSCIMServiceProviderResponse(rsp *http.Response) (*GetSCIMServiceProviderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSCIMServiceProviderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SCIMServiceProviderDTO
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListClientSecretsResponse parses an HTTP response from a ListClientSecretsWithResponse call
+func ParseListClientSecretsResponse(rsp *http.Response) (*ListClientSecretsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListClientSecretsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ClientSecretDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateClientSecretResponse parses an HTTP response from a CreateClientSecretWithResponse call
+func ParseCreateClientSecretResponse(rsp *http.Response) (*CreateClientSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateClientSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ClientSecretCreatedDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteClientSecretResponse parses an HTTP response from a DeleteClientSecretWithResponse call
+func ParseDeleteClientSecretResponse(rsp *http.Response) (*DeleteClientSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteClientSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetCustomClaimSuggestionsResponse parses an HTTP response from a GetCustomClaimSuggestionsWithResponse call
 func ParseGetCustomClaimSuggestionsResponse(rsp *http.Response) (*GetCustomClaimSuggestionsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -32188,845 +33215,15 @@ func ParseUpdateCustomClaimsForUserResponse(rsp *http.Response) (*UpdateCustomCl
 	return response, nil
 }
 
-// ParseListOIDCClaimMappingPoliciesResponse parses an HTTP response from a ListOIDCClaimMappingPoliciesWithResponse call
-func ParseListOIDCClaimMappingPoliciesResponse(rsp *http.Response) (*ListOIDCClaimMappingPoliciesResponse, error) {
+// ParseListCustomScopesResponse parses an HTTP response from a ListCustomScopesWithResponse call
+func ParseListCustomScopesResponse(rsp *http.Response) (*ListCustomScopesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ListOIDCClaimMappingPoliciesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PaginatedClaimmappingpolicyOIDCClaimMappingPolicyMetadataDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateOIDCClaimMappingPolicyResponse parses an HTTP response from a CreateOIDCClaimMappingPolicyWithResponse call
-func ParseCreateOIDCClaimMappingPolicyResponse(rsp *http.Response) (*CreateOIDCClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateOIDCClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest OIDCClaimMappingPolicyDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePreviewClaimMappingsResponse parses an HTTP response from a PreviewClaimMappingsWithResponse call
-func ParsePreviewClaimMappingsResponse(rsp *http.Response) (*PreviewClaimMappingsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PreviewClaimMappingsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ClaimMappingsPreview
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteOIDCClaimMappingPolicyResponse parses an HTTP response from a DeleteOIDCClaimMappingPolicyWithResponse call
-func ParseDeleteOIDCClaimMappingPolicyResponse(rsp *http.Response) (*DeleteOIDCClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteOIDCClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetOIDCClaimMappingPolicyResponse parses an HTTP response from a GetOIDCClaimMappingPolicyWithResponse call
-func ParseGetOIDCClaimMappingPolicyResponse(rsp *http.Response) (*GetOIDCClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetOIDCClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClaimMappingPolicyDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePatchOIDCClaimMappingPolicyResponse parses an HTTP response from a PatchOIDCClaimMappingPolicyWithResponse call
-func ParsePatchOIDCClaimMappingPolicyResponse(rsp *http.Response) (*PatchOIDCClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PatchOIDCClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClaimMappingPolicyDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateOIDCClaimMappingPolicyResponse parses an HTTP response from a UpdateOIDCClaimMappingPolicyWithResponse call
-func ParseUpdateOIDCClaimMappingPolicyResponse(rsp *http.Response) (*UpdateOIDCClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateOIDCClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClaimMappingPolicyDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse parses an HTTP response from a ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyWithResponse call
-func ParseListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse(rsp *http.Response) (*ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListOIDCClientsThatCanStillBeAssignedToClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PaginatedDtoOIDCClientMetaDataDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListOIDCClientsUsingClaimMappingPolicyResponse parses an HTTP response from a ListOIDCClientsUsingClaimMappingPolicyWithResponse call
-func ParseListOIDCClientsUsingClaimMappingPolicyResponse(rsp *http.Response) (*ListOIDCClientsUsingClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListOIDCClientsUsingClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PaginatedDtoOIDCClientMetaDataDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDetachOIDCClientFromClaimMappingPolicyResponse parses an HTTP response from a DetachOIDCClientFromClaimMappingPolicyWithResponse call
-func ParseDetachOIDCClientFromClaimMappingPolicyResponse(rsp *http.Response) (*DetachOIDCClientFromClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DetachOIDCClientFromClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseAssignOIDCClientToClaimMappingPolicyResponse parses an HTTP response from a AssignOIDCClientToClaimMappingPolicyWithResponse call
-func ParseAssignOIDCClientToClaimMappingPolicyResponse(rsp *http.Response) (*AssignOIDCClientToClaimMappingPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AssignOIDCClientToClaimMappingPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListOIDCClientsResponse parses an HTTP response from a ListOIDCClientsWithResponse call
-func ParseListOIDCClientsResponse(rsp *http.Response) (*ListOIDCClientsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListOIDCClientsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PaginatedDtoOIDCClientWithAllowedGroupsDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateOIDCClientResponse parses an HTTP response from a CreateOIDCClientWithResponse call
-func ParseCreateOIDCClientResponse(rsp *http.Response) (*CreateOIDCClientResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateOIDCClientResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest OIDCClientCreatedDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteOIDCClientResponse parses an HTTP response from a DeleteOIDCClientWithResponse call
-func ParseDeleteOIDCClientResponse(rsp *http.Response) (*DeleteOIDCClientResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteOIDCClientResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetOIDCClientResponse parses an HTTP response from a GetOIDCClientWithResponse call
-func ParseGetOIDCClientResponse(rsp *http.Response) (*GetOIDCClientResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetOIDCClientResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClientWithAllowedUserGroupsDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePatchOIDCClientResponse parses an HTTP response from a PatchOIDCClientWithResponse call
-func ParsePatchOIDCClientResponse(rsp *http.Response) (*PatchOIDCClientResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PatchOIDCClientResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClientWithAllowedUserGroupsDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateOIDCClientResponse parses an HTTP response from a UpdateOIDCClientWithResponse call
-func ParseUpdateOIDCClientResponse(rsp *http.Response) (*UpdateOIDCClientResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateOIDCClientResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClientWithAllowedUserGroupsDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateAllowedUserGroupsResponse parses an HTTP response from a UpdateAllowedUserGroupsWithResponse call
-func ParseUpdateAllowedUserGroupsResponse(rsp *http.Response) (*UpdateAllowedUserGroupsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateAllowedUserGroupsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClientDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteClientLogoResponse parses an HTTP response from a DeleteClientLogoWithResponse call
-func ParseDeleteClientLogoResponse(rsp *http.Response) (*DeleteClientLogoResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteClientLogoResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateClientLogoResponse parses an HTTP response from a UpdateClientLogoWithResponse call
-func ParseUpdateClientLogoResponse(rsp *http.Response) (*UpdateClientLogoResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateClientLogoResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePreviewOIDCClientDataForUserResponse parses an HTTP response from a PreviewOIDCClientDataForUserWithResponse call
-func ParsePreviewOIDCClientDataForUserResponse(rsp *http.Response) (*PreviewOIDCClientDataForUserResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PreviewOIDCClientDataForUserResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClientPreviewDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRefreshClientMetadataDocumentResponse parses an HTTP response from a RefreshClientMetadataDocumentWithResponse call
-func ParseRefreshClientMetadataDocumentResponse(rsp *http.Response) (*RefreshClientMetadataDocumentResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RefreshClientMetadataDocumentResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest OIDCClientWithAllowedUserGroupsDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetSCIMServiceProviderResponse parses an HTTP response from a GetSCIMServiceProviderWithResponse call
-func ParseGetSCIMServiceProviderResponse(rsp *http.Response) (*GetSCIMServiceProviderResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetSCIMServiceProviderResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest SCIMServiceProviderDTO
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListClientSecretsResponse parses an HTTP response from a ListClientSecretsWithResponse call
-func ParseListClientSecretsResponse(rsp *http.Response) (*ListClientSecretsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListClientSecretsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []OIDCClientSecretDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateClientSecretResponse parses an HTTP response from a CreateClientSecretWithResponse call
-func ParseCreateClientSecretResponse(rsp *http.Response) (*CreateClientSecretResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateClientSecretResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest OIDCClientSecretCreatedDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteClientSecretResponse parses an HTTP response from a DeleteClientSecretWithResponse call
-func ParseDeleteClientSecretResponse(rsp *http.Response) (*DeleteClientSecretResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteClientSecretResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListCustomOIDCScopesResponse parses an HTTP response from a ListCustomOIDCScopesWithResponse call
-func ParseListCustomOIDCScopesResponse(rsp *http.Response) (*ListCustomOIDCScopesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListCustomOIDCScopesResponse{
+	response := &ListCustomScopesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33051,15 +33248,15 @@ func ParseListCustomOIDCScopesResponse(rsp *http.Response) (*ListCustomOIDCScope
 	return response, nil
 }
 
-// ParseCreateCustomOIDCScopeResponse parses an HTTP response from a CreateCustomOIDCScopeWithResponse call
-func ParseCreateCustomOIDCScopeResponse(rsp *http.Response) (*CreateCustomOIDCScopeResponse, error) {
+// ParseCreateCustomScopeResponse parses an HTTP response from a CreateCustomScopeWithResponse call
+func ParseCreateCustomScopeResponse(rsp *http.Response) (*CreateCustomScopeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &CreateCustomOIDCScopeResponse{
+	response := &CreateCustomScopeResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33084,15 +33281,15 @@ func ParseCreateCustomOIDCScopeResponse(rsp *http.Response) (*CreateCustomOIDCSc
 	return response, nil
 }
 
-// ParseListKeysOfAllCustomOIDCScopesResponse parses an HTTP response from a ListKeysOfAllCustomOIDCScopesWithResponse call
-func ParseListKeysOfAllCustomOIDCScopesResponse(rsp *http.Response) (*ListKeysOfAllCustomOIDCScopesResponse, error) {
+// ParseListKeysOfAllCustomScopesResponse parses an HTTP response from a ListKeysOfAllCustomScopesWithResponse call
+func ParseListKeysOfAllCustomScopesResponse(rsp *http.Response) (*ListKeysOfAllCustomScopesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ListKeysOfAllCustomOIDCScopesResponse{
+	response := &ListKeysOfAllCustomScopesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33117,15 +33314,15 @@ func ParseListKeysOfAllCustomOIDCScopesResponse(rsp *http.Response) (*ListKeysOf
 	return response, nil
 }
 
-// ParseDeleteCustomOIDCScopeResponse parses an HTTP response from a DeleteCustomOIDCScopeWithResponse call
-func ParseDeleteCustomOIDCScopeResponse(rsp *http.Response) (*DeleteCustomOIDCScopeResponse, error) {
+// ParseDeleteCustomScopeResponse parses an HTTP response from a DeleteCustomScopeWithResponse call
+func ParseDeleteCustomScopeResponse(rsp *http.Response) (*DeleteCustomScopeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DeleteCustomOIDCScopeResponse{
+	response := &DeleteCustomScopeResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33146,15 +33343,15 @@ func ParseDeleteCustomOIDCScopeResponse(rsp *http.Response) (*DeleteCustomOIDCSc
 	return response, nil
 }
 
-// ParsePatchCustomOIDCScopeResponse parses an HTTP response from a PatchCustomOIDCScopeWithResponse call
-func ParsePatchCustomOIDCScopeResponse(rsp *http.Response) (*PatchCustomOIDCScopeResponse, error) {
+// ParsePatchCustomScopeResponse parses an HTTP response from a PatchCustomScopeWithResponse call
+func ParsePatchCustomScopeResponse(rsp *http.Response) (*PatchCustomScopeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &PatchCustomOIDCScopeResponse{
+	response := &PatchCustomScopeResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33179,15 +33376,15 @@ func ParsePatchCustomOIDCScopeResponse(rsp *http.Response) (*PatchCustomOIDCScop
 	return response, nil
 }
 
-// ParseUpdateCustomOIDCScopeResponse parses an HTTP response from a UpdateCustomOIDCScopeWithResponse call
-func ParseUpdateCustomOIDCScopeResponse(rsp *http.Response) (*UpdateCustomOIDCScopeResponse, error) {
+// ParseUpdateCustomScopeResponse parses an HTTP response from a UpdateCustomScopeWithResponse call
+func ParseUpdateCustomScopeResponse(rsp *http.Response) (*UpdateCustomScopeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &UpdateCustomOIDCScopeResponse{
+	response := &UpdateCustomScopeResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33228,39 +33425,6 @@ func ParseSearchLogoPresetsResponse(rsp *http.Response) (*SearchLogoPresetsRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []LogoPresetDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListAuthorizedClientsForUserResponse parses an HTTP response from a ListAuthorizedClientsForUserWithResponse call
-func ParseListAuthorizedClientsForUserResponse(rsp *http.Response) (*ListAuthorizedClientsForUserResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListAuthorizedClientsForUserResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PaginatedDtoAuthorizedOIDCClientDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -33724,15 +33888,15 @@ func ParseUpdateUserGroupResponse(rsp *http.Response) (*UpdateUserGroupResponse,
 	return response, nil
 }
 
-// ParseUpdateAllowedOIDCClientsResponse parses an HTTP response from a UpdateAllowedOIDCClientsWithResponse call
-func ParseUpdateAllowedOIDCClientsResponse(rsp *http.Response) (*UpdateAllowedOIDCClientsResponse, error) {
+// ParseUpdateAllowedClientsResponse parses an HTTP response from a UpdateAllowedClientsWithResponse call
+func ParseUpdateAllowedClientsResponse(rsp *http.Response) (*UpdateAllowedClientsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &UpdateAllowedOIDCClientsResponse{
+	response := &UpdateAllowedClientsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -33967,6 +34131,39 @@ func ParseUpdateUserResponse(rsp *http.Response) (*UpdateUserResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest UserDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAuthorizedClientsForUserResponse parses an HTTP response from a ListAuthorizedClientsForUserWithResponse call
+func ParseListAuthorizedClientsForUserResponse(rsp *http.Response) (*ListAuthorizedClientsForUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAuthorizedClientsForUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedDtoAuthorizedClientDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -34746,6 +34943,32 @@ func ParseListAuditLogsResponse(rsp *http.Response) (*ListAuditLogsResponse, err
 	return response, nil
 }
 
+// ParseGetClientLogoResponse parses an HTTP response from a GetClientLogoWithResponse call
+func ParseGetClientLogoResponse(rsp *http.Response) (*GetClientLogoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetClientLogoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateDeviceLoginRequestResponse parses an HTTP response from a CreateDeviceLoginRequestWithResponse call
 func ParseCreateDeviceLoginRequestResponse(rsp *http.Response) (*CreateDeviceLoginRequestResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -34910,32 +35133,6 @@ func ParseListOptionalFeaturesResponse(rsp *http.Response) (*ListOptionalFeature
 	return response, nil
 }
 
-// ParseGetClientLogoResponse parses an HTTP response from a GetClientLogoWithResponse call
-func ParseGetClientLogoResponse(rsp *http.Response) (*GetClientLogoResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetClientLogoResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseIntrospectOIDCTokensResponse parses an HTTP response from a IntrospectOIDCTokensWithResponse call
 func ParseIntrospectOIDCTokensResponse(rsp *http.Response) (*IntrospectOIDCTokensResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -34985,101 +35182,6 @@ func ParseGetUserInformationResponse(rsp *http.Response) (*GetUserInformationRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest map[string]any
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListAuthorizedClientsForCurrentUserResponse parses an HTTP response from a ListAuthorizedClientsForCurrentUserWithResponse call
-func ParseListAuthorizedClientsForCurrentUserResponse(rsp *http.Response) (*ListAuthorizedClientsForCurrentUserResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListAuthorizedClientsForCurrentUserResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PaginatedDtoAuthorizedOIDCClientDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRevokeAuthorizationForOIDCClientResponse parses an HTTP response from a RevokeAuthorizationForOIDCClientWithResponse call
-func ParseRevokeAuthorizationForOIDCClientResponse(rsp *http.Response) (*RevokeAuthorizationForOIDCClientResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RevokeAuthorizationForOIDCClientResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest ProblemDto
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListAccessibleOIDCClientsForCurrentUserResponse parses an HTTP response from a ListAccessibleOIDCClientsForCurrentUserWithResponse call
-func ParseListAccessibleOIDCClientsForCurrentUserResponse(rsp *http.Response) (*ListAccessibleOIDCClientsForCurrentUserResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListAccessibleOIDCClientsForCurrentUserResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PaginatedDtoAccessibleOIDCClientDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -35456,6 +35558,101 @@ func ParseUpdateCurrentUserResponse(rsp *http.Response) (*UpdateCurrentUserRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest UserDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAuthorizedClientsForCurrentUserResponse parses an HTTP response from a ListAuthorizedClientsForCurrentUserWithResponse call
+func ParseListAuthorizedClientsForCurrentUserResponse(rsp *http.Response) (*ListAuthorizedClientsForCurrentUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAuthorizedClientsForCurrentUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedDtoAuthorizedClientDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeAuthorizationForClientResponse parses an HTTP response from a RevokeAuthorizationForClientWithResponse call
+func ParseRevokeAuthorizationForClientResponse(rsp *http.Response) (*RevokeAuthorizationForClientResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeAuthorizationForClientResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAccessibleClientsForCurrentUserResponse parses an HTTP response from a ListAccessibleClientsForCurrentUserWithResponse call
+func ParseListAccessibleClientsForCurrentUserResponse(rsp *http.Response) (*ListAccessibleClientsForCurrentUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAccessibleClientsForCurrentUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedDtoAccessibleClientDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

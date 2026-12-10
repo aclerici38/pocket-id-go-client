@@ -13,7 +13,7 @@ func TestOperationName(t *testing.T) {
 		{"GET", "/api/admin/users/u1", "GetUserByID", "/api/admin/users/{id}"},
 		// A literal route wins over a wildcard one.
 		{"GET", "/api/users/me", "GetCurrentUser", "/api/users/me"},
-		{"GET", "/api/admin/oidc/clients/~YWJj/secrets", "ListClientSecrets", "/api/admin/oidc/clients/{id}/secrets"},
+		{"GET", "/api/admin/clients/~YWJj/secrets", "ListClientSecrets", "/api/admin/clients/{id}/secrets"},
 		{"POST", "/api/webauthn/logout", "Logout", "/api/webauthn/logout"},
 		{"GET", "/prefix/api/admin/users/u1", "", ""},
 		{"PURGE", "/api/admin/users/u1", "", ""},
