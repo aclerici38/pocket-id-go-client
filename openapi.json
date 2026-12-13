@@ -3052,6 +3052,17 @@
         ],
         "type": "object"
       },
+      "passkeyEndpointsDto": {
+        "properties": {
+          "enroll": {
+            "type": "string"
+          },
+          "manage": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "requestCreateDto": {
         "properties": {
           "expiresAt": {
@@ -3562,6 +3573,38 @@
           }
         },
         "summary": "Get OpenID Connect discovery configuration",
+        "tags": [
+          "Well Known"
+        ]
+      }
+    },
+    "/.well-known/passkey-endpoints": {
+      "get": {
+        "description": "Returns the W3C passkey endpoints document, which tells credential managers where a user adds and manages passkeys",
+        "operationId": "GET_/.well-known/passkey-endpoints",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/passkeyEndpointsDto"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get passkey endpoints",
         "tags": [
           "Well Known"
         ]
