@@ -2136,10 +2136,11 @@ type UserGroupUpdateUsersDto struct {
 
 // UserPreferencesDto defines model for UserPreferencesDto.
 type UserPreferencesDto struct {
-	APIKeyExpiryEmails  bool                                  `json:"apiKeyExpiryEmails"`
-	EmailLoginCodes     bool                                  `json:"emailLoginCodes"`
-	PinnedApps          []string                              `json:"pinnedApps"`
-	SignInNotifications UserPreferencesDtoSignInNotifications `json:"signInNotifications"`
+	APIKeyExpiryEmails               bool                                  `json:"apiKeyExpiryEmails"`
+	BackupPasskeyReminderDismissedAt *time.Time                            `json:"backupPasskeyReminderDismissedAt,omitempty"`
+	EmailLoginCodes                  bool                                  `json:"emailLoginCodes"`
+	PinnedApps                       []string                              `json:"pinnedApps"`
+	SignInNotifications              UserPreferencesDtoSignInNotifications `json:"signInNotifications"`
 }
 
 // UserPreferencesDtoSignInNotifications defines model for UserPreferencesDto.SignInNotifications.
@@ -2147,10 +2148,11 @@ type UserPreferencesDtoSignInNotifications string
 
 // UserPreferencesInputDto defines model for UserPreferencesInputDto.
 type UserPreferencesInputDto struct {
-	APIKeyExpiryEmails  *bool                                      `json:"apiKeyExpiryEmails,omitempty"`
-	EmailLoginCodes     nullable.Nullable[bool]                    `json:"emailLoginCodes,omitempty"`
-	PinnedApps          []string                                   `json:"pinnedApps"`
-	SignInNotifications UserPreferencesInputDtoSignInNotifications `json:"signInNotifications"`
+	APIKeyExpiryEmails               *bool                                      `json:"apiKeyExpiryEmails,omitempty"`
+	BackupPasskeyReminderDismissedAt nullable.Nullable[time.Time]               `json:"backupPasskeyReminderDismissedAt,omitempty"`
+	EmailLoginCodes                  nullable.Nullable[bool]                    `json:"emailLoginCodes,omitempty"`
+	PinnedApps                       []string                                   `json:"pinnedApps"`
+	SignInNotifications              UserPreferencesInputDtoSignInNotifications `json:"signInNotifications"`
 }
 
 // UserPreferencesInputDtoSignInNotifications defines model for UserPreferencesInputDto.SignInNotifications.
@@ -3449,10 +3451,11 @@ type ListAccessibleClientsForCurrentUserParamsSortDirection string
 
 // PatchCurrentUserPreferencesJSONBody defines body for PatchCurrentUserPreferences for application/json ContentType.
 type PatchCurrentUserPreferencesJSONBody struct {
-	APIKeyExpiryEmails  *bool                                                   `json:"apiKeyExpiryEmails,omitempty"`
-	EmailLoginCodes     nullable.Nullable[bool]                                 `json:"emailLoginCodes,omitempty"`
-	PinnedApps          *[]string                                               `json:"pinnedApps,omitempty"`
-	SignInNotifications *PatchCurrentUserPreferencesJSONBodySignInNotifications `json:"signInNotifications,omitempty"`
+	APIKeyExpiryEmails               *bool                                                   `json:"apiKeyExpiryEmails,omitempty"`
+	BackupPasskeyReminderDismissedAt nullable.Nullable[time.Time]                            `json:"backupPasskeyReminderDismissedAt,omitempty"`
+	EmailLoginCodes                  nullable.Nullable[bool]                                 `json:"emailLoginCodes,omitempty"`
+	PinnedApps                       *[]string                                               `json:"pinnedApps,omitempty"`
+	SignInNotifications              *PatchCurrentUserPreferencesJSONBodySignInNotifications `json:"signInNotifications,omitempty"`
 }
 
 // PatchCurrentUserPreferencesJSONBodySignInNotifications defines model for PatchCurrentUserPreferencesJSONBody.SignInNotifications.

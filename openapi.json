@@ -2174,6 +2174,13 @@
           "apiKeyExpiryEmails": {
             "type": "boolean"
           },
+          "backupPasskeyReminderDismissedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "emailLoginCodes": {
             "type": [
               "boolean",
@@ -15074,6 +15081,13 @@
                   "apiKeyExpiryEmails": {
                     "type": "boolean"
                   },
+                  "backupPasskeyReminderDismissedAt": {
+                    "format": "date-time",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "emailLoginCodes": {
                     "type": [
                       "boolean",
@@ -15105,6 +15119,13 @@
                 "properties": {
                   "apiKeyExpiryEmails": {
                     "type": "boolean"
+                  },
+                  "backupPasskeyReminderDismissedAt": {
+                    "format": "date-time",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "emailLoginCodes": {
                     "type": [
