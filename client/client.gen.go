@@ -2659,7 +2659,10 @@ type ListClientsWithAccessToAPIParamsSortDirection string
 // UpdateBackgroundImageMultipartBody defines body for UpdateBackgroundImage for multipart/form-data ContentType.
 type UpdateBackgroundImageMultipartBody struct {
 	// File Background image file
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // GetDefaultProfilePictureImageParams defines parameters for GetDefaultProfilePictureImage.
@@ -2671,19 +2674,28 @@ type GetDefaultProfilePictureImageParams struct {
 // UpdateDefaultProfilePictureImageMultipartBody defines body for UpdateDefaultProfilePictureImage for multipart/form-data ContentType.
 type UpdateDefaultProfilePictureImageMultipartBody struct {
 	// File Profile picture image file
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // UpdateEmailLogoMultipartBody defines body for UpdateEmailLogo for multipart/form-data ContentType.
 type UpdateEmailLogoMultipartBody struct {
 	// File Email logo image file
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // UpdateFaviconMultipartBody defines body for UpdateFavicon for multipart/form-data ContentType.
 type UpdateFaviconMultipartBody struct {
 	// File Favicon file (.svg/.png/.ico)
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // UpdateTitleFontMultipartBody defines body for UpdateTitleFont for multipart/form-data ContentType.
@@ -2701,7 +2713,10 @@ type DeleteLogoImageParams struct {
 // UpdateLogoMultipartBody defines body for UpdateLogo for multipart/form-data ContentType.
 type UpdateLogoMultipartBody struct {
 	// File Logo image file
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // UpdateLogoParams defines parameters for UpdateLogo.
