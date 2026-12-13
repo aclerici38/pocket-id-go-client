@@ -2136,10 +2136,11 @@ type UserGroupUpdateUsersDto struct {
 
 // UserPreferencesDto defines model for UserPreferencesDto.
 type UserPreferencesDto struct {
-	APIKeyExpiryEmails  bool                                  `json:"apiKeyExpiryEmails"`
-	EmailLoginCodes     bool                                  `json:"emailLoginCodes"`
-	PinnedApps          []string                              `json:"pinnedApps"`
-	SignInNotifications UserPreferencesDtoSignInNotifications `json:"signInNotifications"`
+	APIKeyExpiryEmails               bool                                  `json:"apiKeyExpiryEmails"`
+	BackupPasskeyReminderDismissedAt *time.Time                            `json:"backupPasskeyReminderDismissedAt,omitempty"`
+	EmailLoginCodes                  bool                                  `json:"emailLoginCodes"`
+	PinnedApps                       []string                              `json:"pinnedApps"`
+	SignInNotifications              UserPreferencesDtoSignInNotifications `json:"signInNotifications"`
 }
 
 // UserPreferencesDtoSignInNotifications defines model for UserPreferencesDto.SignInNotifications.
@@ -2147,10 +2148,11 @@ type UserPreferencesDtoSignInNotifications string
 
 // UserPreferencesInputDto defines model for UserPreferencesInputDto.
 type UserPreferencesInputDto struct {
-	APIKeyExpiryEmails  *bool                                      `json:"apiKeyExpiryEmails,omitempty"`
-	EmailLoginCodes     nullable.Nullable[bool]                    `json:"emailLoginCodes,omitempty"`
-	PinnedApps          []string                                   `json:"pinnedApps"`
-	SignInNotifications UserPreferencesInputDtoSignInNotifications `json:"signInNotifications"`
+	APIKeyExpiryEmails               *bool                                      `json:"apiKeyExpiryEmails,omitempty"`
+	BackupPasskeyReminderDismissedAt nullable.Nullable[time.Time]               `json:"backupPasskeyReminderDismissedAt,omitempty"`
+	EmailLoginCodes                  nullable.Nullable[bool]                    `json:"emailLoginCodes,omitempty"`
+	PinnedApps                       []string                                   `json:"pinnedApps"`
+	SignInNotifications              UserPreferencesInputDtoSignInNotifications `json:"signInNotifications"`
 }
 
 // UserPreferencesInputDtoSignInNotifications defines model for UserPreferencesInputDto.SignInNotifications.
@@ -2409,6 +2411,12 @@ type LogoPresetDto struct {
 	Reference   string `json:"reference"`
 }
 
+// PasskeyEndpointsDto defines model for passkeyEndpointsDto.
+type PasskeyEndpointsDto struct {
+	Enroll string `json:"enroll"`
+	Manage string `json:"manage"`
+}
+
 // RequestCreateDto defines model for requestCreateDto.
 type RequestCreateDto struct {
 	ExpiresAt               time.Time `json:"expiresAt"`
@@ -2657,7 +2665,10 @@ type ListClientsWithAccessToAPIParamsSortDirection string
 // UpdateBackgroundImageMultipartBody defines body for UpdateBackgroundImage for multipart/form-data ContentType.
 type UpdateBackgroundImageMultipartBody struct {
 	// File Background image file
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // GetDefaultProfilePictureImageParams defines parameters for GetDefaultProfilePictureImage.
@@ -2669,19 +2680,28 @@ type GetDefaultProfilePictureImageParams struct {
 // UpdateDefaultProfilePictureImageMultipartBody defines body for UpdateDefaultProfilePictureImage for multipart/form-data ContentType.
 type UpdateDefaultProfilePictureImageMultipartBody struct {
 	// File Profile picture image file
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // UpdateEmailLogoMultipartBody defines body for UpdateEmailLogo for multipart/form-data ContentType.
 type UpdateEmailLogoMultipartBody struct {
 	// File Email logo image file
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // UpdateFaviconMultipartBody defines body for UpdateFavicon for multipart/form-data ContentType.
 type UpdateFaviconMultipartBody struct {
 	// File Favicon file (.svg/.png/.ico)
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // UpdateTitleFontMultipartBody defines body for UpdateTitleFont for multipart/form-data ContentType.
@@ -2699,7 +2719,10 @@ type DeleteLogoImageParams struct {
 // UpdateLogoMultipartBody defines body for UpdateLogo for multipart/form-data ContentType.
 type UpdateLogoMultipartBody struct {
 	// File Logo image file
-	File openapi_types.File `json:"file"`
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // UpdateLogoParams defines parameters for UpdateLogo.
@@ -3449,10 +3472,11 @@ type ListAccessibleClientsForCurrentUserParamsSortDirection string
 
 // PatchCurrentUserPreferencesJSONBody defines body for PatchCurrentUserPreferences for application/json ContentType.
 type PatchCurrentUserPreferencesJSONBody struct {
-	APIKeyExpiryEmails  *bool                                                   `json:"apiKeyExpiryEmails,omitempty"`
-	EmailLoginCodes     nullable.Nullable[bool]                                 `json:"emailLoginCodes,omitempty"`
-	PinnedApps          *[]string                                               `json:"pinnedApps,omitempty"`
-	SignInNotifications *PatchCurrentUserPreferencesJSONBodySignInNotifications `json:"signInNotifications,omitempty"`
+	APIKeyExpiryEmails               *bool                                                   `json:"apiKeyExpiryEmails,omitempty"`
+	BackupPasskeyReminderDismissedAt nullable.Nullable[time.Time]                            `json:"backupPasskeyReminderDismissedAt,omitempty"`
+	EmailLoginCodes                  nullable.Nullable[bool]                                 `json:"emailLoginCodes,omitempty"`
+	PinnedApps                       *[]string                                               `json:"pinnedApps,omitempty"`
+	SignInNotifications              *PatchCurrentUserPreferencesJSONBodySignInNotifications `json:"signInNotifications,omitempty"`
 }
 
 // PatchCurrentUserPreferencesJSONBodySignInNotifications defines model for PatchCurrentUserPreferencesJSONBody.SignInNotifications.
@@ -3751,6 +3775,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /.well-known/openid-configuration (the `GetOpenIDConnectDiscoveryConfiguration` operationId).
 	GetOpenIDConnectDiscoveryConfiguration(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPasskeyEndpoints Get passkey endpoints
+	//
+	// Returns the W3C passkey endpoints document, which tells credential managers where a user adds and manages passkeys
+	//
+	// Corresponds with GET /.well-known/passkey-endpoints (the `GetPasskeyEndpoints` operationId).
+	GetPasskeyEndpoints(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAPIsClientMayAccess List APIs a client may access
 	//
@@ -5857,6 +5888,23 @@ func (c *Client) GetOAuth2ProtectedResourceMetadataOfMCPEndpoint(ctx context.Con
 // Corresponds with GET /.well-known/openid-configuration (the `GetOpenIDConnectDiscoveryConfiguration` operationId).
 func (c *Client) GetOpenIDConnectDiscoveryConfiguration(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOpenIDConnectDiscoveryConfigurationRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPasskeyEndpoints Get passkey endpoints
+//
+// # Returns the W3C passkey endpoints document, which tells credential managers where a user adds and manages passkeys
+//
+// Corresponds with GET /.well-known/passkey-endpoints (the `GetPasskeyEndpoints` operationId).
+func (c *Client) GetPasskeyEndpoints(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPasskeyEndpointsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -10084,6 +10132,33 @@ func NewGetOpenIDConnectDiscoveryConfigurationRequest(server string) (*http.Requ
 	}
 
 	operationPath := "/.well-known/openid-configuration"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPasskeyEndpointsRequest constructs an http.Request for the GetPasskeyEndpoints method
+func NewGetPasskeyEndpointsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/.well-known/passkey-endpoints"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -18122,6 +18197,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /.well-known/openid-configuration (the `GetOpenIDConnectDiscoveryConfiguration` operationId).
 	GetOpenIDConnectDiscoveryConfigurationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOpenIDConnectDiscoveryConfigurationResponse, error)
 
+	// GetPasskeyEndpointsWithResponse Get passkey endpoints
+	//
+	// Returns the W3C passkey endpoints document, which tells credential managers where a user adds and manages passkeys
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/passkey-endpoints (the `GetPasskeyEndpoints` operationId).
+	GetPasskeyEndpointsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeyEndpointsResponse, error)
+
 	// ListAPIsClientMayAccessWithResponse List APIs a client may access
 	//
 	// Get every API the client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
@@ -20541,6 +20625,54 @@ func (r GetOpenIDConnectDiscoveryConfigurationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetOpenIDConnectDiscoveryConfigurationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPasskeyEndpointsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PasskeyEndpointsDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPasskeyEndpointsResponse) GetJSON200() *PasskeyEndpointsDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetPasskeyEndpointsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPasskeyEndpointsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPasskeyEndpointsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPasskeyEndpointsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPasskeyEndpointsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -27648,6 +27780,21 @@ func (c *ClientWithResponses) GetOpenIDConnectDiscoveryConfigurationWithResponse
 	return ParseGetOpenIDConnectDiscoveryConfigurationResponse(rsp)
 }
 
+// GetPasskeyEndpointsWithResponse Get passkey endpoints
+//
+// # Returns the W3C passkey endpoints document, which tells credential managers where a user adds and manages passkeys
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/passkey-endpoints (the `GetPasskeyEndpoints` operationId).
+func (c *ClientWithResponses) GetPasskeyEndpointsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeyEndpointsResponse, error) {
+	rsp, err := c.GetPasskeyEndpoints(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPasskeyEndpointsResponse(rsp)
+}
+
 // ListAPIsClientMayAccessWithResponse List APIs a client may access
 //
 // Get every API the client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
@@ -31243,6 +31390,39 @@ func ParseGetOpenIDConnectDiscoveryConfigurationResponse(rsp *http.Response) (*G
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPasskeyEndpointsResponse parses an HTTP response from a GetPasskeyEndpointsWithResponse call
+func ParseGetPasskeyEndpointsResponse(rsp *http.Response) (*GetPasskeyEndpointsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPasskeyEndpointsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PasskeyEndpointsDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
