@@ -3,27 +3,27 @@
 lockfile_version = 5
 
 [[tools."github:oasdiff/oasdiff"]]
-version = "1.43.0"
+version = "1.44.0"
 backend = "github:oasdiff/oasdiff"
-specifiers = ["v1.43.0"]
+specifiers = ["v1.44.0"]
 
 [tools."github:oasdiff/oasdiff"."platforms.linux-arm64"]
-checksum = "sha256:486ec62e9bbd2c8e4f4223c873f5bac8348440bfb25e8c0b3cb8046e25745817"
+checksum = "sha256:8d22c30f1ada854e6b42b6be493384f478def211819298a9d8961c6929194c12"
 checksum_source = "mise-versions"
-url = "https://github.com/oasdiff/oasdiff/releases/download/v1.43.0/oasdiff_1.43.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/oasdiff/oasdiff/releases/assets/862170499"
+url = "https://github.com/oasdiff/oasdiff/releases/download/v1.44.0/oasdiff_1.44.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/oasdiff/oasdiff/releases/assets/876352550"
 
 [tools."github:oasdiff/oasdiff"."platforms.linux-x64"]
-checksum = "sha256:bbea2c3c731e5f68fca65d459a239cc8cd55b2e9a0b67322c001c0c2d1ffb4c5"
+checksum = "sha256:d718efa02a133d67b3615a877f606be45ca413707ddc7bd86ea886c32700f680"
 checksum_source = "mise-versions"
-url = "https://github.com/oasdiff/oasdiff/releases/download/v1.43.0/oasdiff_1.43.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/oasdiff/oasdiff/releases/assets/862170500"
+url = "https://github.com/oasdiff/oasdiff/releases/download/v1.44.0/oasdiff_1.44.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/oasdiff/oasdiff/releases/assets/876352560"
 
 [tools."github:oasdiff/oasdiff"."platforms.macos-arm64"]
-checksum = "sha256:fa712c8034ed9acef1c38c14210369e1e5713ba7d9baadc2a94bf95a99973455"
+checksum = "sha256:a98592e26f15d3d260089d650b49174154ed74e45d193c60d649c0e2ea499826"
 checksum_source = "mise-versions"
-url = "https://github.com/oasdiff/oasdiff/releases/download/v1.43.0/oasdiff_1.43.0_darwin_all.tar.gz"
-url_api = "https://api.github.com/repos/oasdiff/oasdiff/releases/assets/862170561"
+url = "https://github.com/oasdiff/oasdiff/releases/download/v1.44.0/oasdiff_1.44.0_darwin_all.tar.gz"
+url_api = "https://api.github.com/repos/oasdiff/oasdiff/releases/assets/876352597"
 
 [[tools.go]]
 version = "1.27.5"
