@@ -3948,7 +3948,7 @@ type ClientInterface interface {
 
 	// UpdateClientAccessToAPIWithBody Update a client's access to an API
 	//
-	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
+	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
@@ -3959,7 +3959,7 @@ type ClientInterface interface {
 
 	// UpdateClientAccessToAPI Update a client's access to an API
 	//
-	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
+	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
@@ -6240,7 +6240,7 @@ func (c *Client) RevokeClientAccessToAPI(ctx context.Context, id string, clientI
 
 // UpdateClientAccessToAPIWithBody Update a client's access to an API
 //
-// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
+// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
@@ -6261,7 +6261,7 @@ func (c *Client) UpdateClientAccessToAPIWithBody(ctx context.Context, id string,
 
 // UpdateClientAccessToAPI Update a client's access to an API
 //
-// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
+// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
@@ -18387,7 +18387,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateClientAccessToAPIWithBodyWithResponse Update a client's access to an API
 	//
-	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
+	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
@@ -18398,7 +18398,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateClientAccessToAPIWithResponse Update a client's access to an API
 	//
-	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
+	// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself.
 	//
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 	//
@@ -28072,7 +28072,7 @@ func (c *ClientWithResponses) RevokeClientAccessToAPIWithResponse(ctx context.Co
 
 // UpdateClientAccessToAPIWithBodyWithResponse Update a client's access to an API
 //
-// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
+// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //
@@ -28089,7 +28089,7 @@ func (c *ClientWithResponses) UpdateClientAccessToAPIWithBodyWithResponse(ctx co
 
 // UpdateClientAccessToAPIWithResponse Update a client's access to an API
 //
-// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched.
+// Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself.
 //
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `apis:write`.
 //

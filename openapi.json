@@ -4848,7 +4848,7 @@
         ]
       },
       "put": {
-        "description": "Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched",
+        "description": "Replace the permissions of this API a single client may request, leaving its grants on other APIs untouched. A grant the client can't hold is rejected as a whole: a permission of another API, access for itself for a public client, or on Pocket ID's own API a scope a client can't hold as itself",
         "operationId": "PUT_/api/admin/apis/:id/clients/:clientId",
         "parameters": [
           {
