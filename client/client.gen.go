@@ -2040,6 +2040,7 @@ type SCIMServiceProviderCreateDTO struct {
 	Disabled       *bool                     `json:"disabled,omitempty"`
 	Endpoint       string                    `json:"endpoint"`
 	SkipCertVerify *bool                     `json:"skipCertVerify,omitempty"`
+	SkipGroups     *bool                     `json:"skipGroups,omitempty"`
 	Token          nullable.Nullable[string] `json:"token,omitempty"`
 }
 
@@ -2052,6 +2053,7 @@ type SCIMServiceProviderDTO struct {
 	ID             string     `json:"id"`
 	LastSyncedAt   *time.Time `json:"lastSyncedAt,omitempty"`
 	SkipCertVerify bool       `json:"skipCertVerify"`
+	SkipGroups     bool       `json:"skipGroups"`
 }
 
 // Status defines model for Status.
@@ -3132,6 +3134,7 @@ type PatchSCIMServiceProviderJSONBody struct {
 	Disabled       *bool                     `json:"disabled,omitempty"`
 	Endpoint       *string                   `json:"endpoint,omitempty"`
 	SkipCertVerify *bool                     `json:"skipCertVerify,omitempty"`
+	SkipGroups     *bool                     `json:"skipGroups,omitempty"`
 	Token          nullable.Nullable[string] `json:"token,omitempty"`
 }
 

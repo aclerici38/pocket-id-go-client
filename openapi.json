@@ -1791,6 +1791,9 @@
           "skipCertVerify": {
             "type": "boolean"
           },
+          "skipGroups": {
+            "type": "boolean"
+          },
           "token": {
             "type": [
               "string",
@@ -1831,6 +1834,9 @@
           },
           "skipCertVerify": {
             "type": "boolean"
+          },
+          "skipGroups": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -1840,7 +1846,8 @@
           "hasToken",
           "id",
           "lastSyncedAt",
-          "skipCertVerify"
+          "skipCertVerify",
+          "skipGroups"
         ],
         "type": "object"
       },
@@ -10130,6 +10137,9 @@
                   "skipCertVerify": {
                     "type": "boolean"
                   },
+                  "skipGroups": {
+                    "type": "boolean"
+                  },
                   "token": {
                     "type": [
                       "string",
@@ -10153,6 +10163,9 @@
                     "type": "string"
                   },
                   "skipCertVerify": {
+                    "type": "boolean"
+                  },
+                  "skipGroups": {
                     "type": "boolean"
                   },
                   "token": {
