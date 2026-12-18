@@ -4711,7 +4711,7 @@ type ClientInterface interface {
 	//
 	// Create a new SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4722,7 +4722,7 @@ type ClientInterface interface {
 	//
 	// Create a new SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4742,7 +4742,7 @@ type ClientInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4753,7 +4753,7 @@ type ClientInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4764,7 +4764,7 @@ type ClientInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4775,7 +4775,7 @@ type ClientInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4786,7 +4786,7 @@ type ClientInterface interface {
 	//
 	// Trigger synchronization for a SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Corresponds with POST /api/admin/scim/service-provider/{id}/sync (the `SyncSCIMServiceProvider` operationId).
 	SyncSCIMServiceProvider(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7753,7 +7753,7 @@ func (c *Client) SearchLogoPresets(ctx context.Context, params *SearchLogoPreset
 //
 // Create a new SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7774,7 +7774,7 @@ func (c *Client) CreateSCIMServiceProviderWithBody(ctx context.Context, contentT
 //
 // Create a new SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7814,7 +7814,7 @@ func (c *Client) DeleteSCIMServiceProvider(ctx context.Context, id string, reqEd
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7835,7 +7835,7 @@ func (c *Client) PatchSCIMServiceProviderWithBody(ctx context.Context, id string
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7856,7 +7856,7 @@ func (c *Client) PatchSCIMServiceProvider(ctx context.Context, id string, body P
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7877,7 +7877,7 @@ func (c *Client) UpdateSCIMServiceProviderWithBody(ctx context.Context, id strin
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7898,7 +7898,7 @@ func (c *Client) UpdateSCIMServiceProvider(ctx context.Context, id string, body 
 //
 // Trigger synchronization for a SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Corresponds with POST /api/admin/scim/service-provider/{id}/sync (the `SyncSCIMServiceProvider` operationId).
 func (c *Client) SyncSCIMServiceProvider(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19214,7 +19214,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a new SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19225,7 +19225,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a new SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19247,7 +19247,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19258,7 +19258,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19269,7 +19269,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19280,7 +19280,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19291,7 +19291,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Trigger synchronization for a SCIM service provider.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29349,7 +29349,7 @@ func (c *ClientWithResponses) SearchLogoPresetsWithResponse(ctx context.Context,
 //
 // Create a new SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29366,7 +29366,7 @@ func (c *ClientWithResponses) CreateSCIMServiceProviderWithBodyWithResponse(ctx 
 //
 // Create a new SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29400,7 +29400,7 @@ func (c *ClientWithResponses) DeleteSCIMServiceProviderWithResponse(ctx context.
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29417,7 +29417,7 @@ func (c *ClientWithResponses) PatchSCIMServiceProviderWithBodyWithResponse(ctx c
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29434,7 +29434,7 @@ func (c *ClientWithResponses) PatchSCIMServiceProviderWithResponse(ctx context.C
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29451,7 +29451,7 @@ func (c *ClientWithResponses) UpdateSCIMServiceProviderWithBodyWithResponse(ctx 
 //
 // Update an existing SCIM service provider, where PATCH changes only the fields in the body, an omitted token keeps the stored one, an empty token removes it and a changed endpoint requires the token.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29468,7 +29468,7 @@ func (c *ClientWithResponses) UpdateSCIMServiceProviderWithResponse(ctx context.
 //
 // Trigger synchronization for a SCIM service provider.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:read`. Scope: `users:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
