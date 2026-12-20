@@ -2308,6 +2308,7 @@ type APIResponseDto struct {
 type APIUpdateDto struct {
 	AccessTokenSigningAlg *APIUpdateDtoAccessTokenSigningAlg `json:"accessTokenSigningAlg,omitempty"`
 	Name                  string                             `json:"name"`
+	Resource              string                             `json:"resource"`
 }
 
 // APIUpdateDtoAccessTokenSigningAlg defines model for APIUpdateDto.AccessTokenSigningAlg.
@@ -2563,6 +2564,7 @@ type ListAPIsParamsSortDirection string
 type PatchAPIJSONBody struct {
 	AccessTokenSigningAlg *PatchAPIJSONBodyAccessTokenSigningAlg `json:"accessTokenSigningAlg,omitempty"`
 	Name                  *string                                `json:"name,omitempty"`
+	Resource              *string                                `json:"resource,omitempty"`
 }
 
 // PatchAPIJSONBodyAccessTokenSigningAlg defines model for PatchAPIJSONBody.AccessTokenSigningAlg.

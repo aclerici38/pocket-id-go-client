@@ -2763,10 +2763,15 @@
             "maxLength": 50,
             "minLength": 1,
             "type": "string"
+          },
+          "resource": {
+            "maxLength": 350,
+            "type": "string"
           }
         },
         "required": [
-          "name"
+          "name",
+          "resource"
         ],
         "type": "object"
       },
@@ -4129,6 +4134,10 @@
                     "maxLength": 50,
                     "minLength": 1,
                     "type": "string"
+                  },
+                  "resource": {
+                    "maxLength": 350,
+                    "type": "string"
                   }
                 },
                 "type": "object"
@@ -4151,6 +4160,10 @@
                   "name": {
                     "maxLength": 50,
                     "minLength": 1,
+                    "type": "string"
+                  },
+                  "resource": {
+                    "maxLength": 350,
                     "type": "string"
                   }
                 },
