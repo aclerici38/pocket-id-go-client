@@ -332,6 +332,7 @@
               "maxLength": 128,
               "type": "string"
             },
+            "maxItems": 100,
             "minItems": 1,
             "type": "array"
           },
@@ -367,6 +368,7 @@
             "items": {
               "$ref": "#/components/schemas/ClaimMappingDto"
             },
+            "maxItems": 200,
             "type": [
               "array",
               "null"
@@ -474,6 +476,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -533,6 +536,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -934,6 +938,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -988,6 +993,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -2301,6 +2307,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -2437,6 +2444,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -2449,6 +2457,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -2478,6 +2487,7 @@
       "apiKeyCreateDto": {
         "properties": {
           "description": {
+            "maxLength": 1000,
             "type": [
               "string",
               "null"
@@ -2603,6 +2613,7 @@
       "apiKeyUpdateDto": {
         "properties": {
           "description": {
+            "maxLength": 1000,
             "type": [
               "string",
               "null"
@@ -2696,6 +2707,7 @@
             "items": {
               "$ref": "#/components/schemas/apiPermissionInputDto"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -2847,6 +2859,7 @@
             "items": {
               "$ref": "#/components/schemas/ClaimMappingDto"
             },
+            "maxItems": 200,
             "type": [
               "array",
               "null"
@@ -7065,6 +7078,7 @@
                     "items": {
                       "$ref": "#/components/schemas/ClaimMappingDto"
                     },
+                    "maxItems": 200,
                     "type": [
                       "array",
                       "null"
@@ -7102,6 +7116,7 @@
                     "items": {
                       "$ref": "#/components/schemas/ClaimMappingDto"
                     },
+                    "maxItems": 200,
                     "type": [
                       "array",
                       "null"
@@ -8227,6 +8242,7 @@
                     "items": {
                       "type": "string"
                     },
+                    "maxItems": 1000,
                     "type": [
                       "array",
                       "null"
@@ -8281,6 +8297,7 @@
                     "items": {
                       "type": "string"
                     },
+                    "maxItems": 1000,
                     "type": [
                       "array",
                       "null"
@@ -8339,6 +8356,7 @@
                     "items": {
                       "type": "string"
                     },
+                    "maxItems": 1000,
                     "type": [
                       "array",
                       "null"
@@ -8393,6 +8411,7 @@
                     "items": {
                       "type": "string"
                     },
+                    "maxItems": 1000,
                     "type": [
                       "array",
                       "null"
@@ -12979,6 +12998,7 @@
               "schema": {
                 "properties": {
                   "description": {
+                    "maxLength": 1000,
                     "type": [
                       "string",
                       "null"
@@ -13004,6 +13024,7 @@
               "schema": {
                 "properties": {
                   "description": {
+                    "maxLength": 1000,
                     "type": [
                       "string",
                       "null"
