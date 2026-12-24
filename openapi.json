@@ -1882,6 +1882,7 @@
             "type": "string"
           },
           "email": {
+            "maxLength": 254,
             "type": [
               "string",
               "null"
@@ -11633,6 +11634,7 @@
                     "type": "string"
                   },
                   "email": {
+                    "maxLength": 254,
                     "type": [
                       "string",
                       "null"
@@ -11690,6 +11692,7 @@
                     "type": "string"
                   },
                   "email": {
+                    "maxLength": 254,
                     "type": [
                       "string",
                       "null"
@@ -14524,6 +14527,7 @@
                     "type": "string"
                   },
                   "email": {
+                    "maxLength": 254,
                     "type": [
                       "string",
                       "null"
@@ -14581,6 +14585,7 @@
                     "type": "string"
                   },
                   "email": {
+                    "maxLength": 254,
                     "type": [
                       "string",
                       "null"
