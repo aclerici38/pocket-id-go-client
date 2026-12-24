@@ -2083,6 +2083,7 @@ type UserDto struct {
 	Disabled                  bool                  `json:"disabled"`
 	DisplayName               string                `json:"displayName"`
 	Email                     string                `json:"email"`
+	EmailUnconfirmed          bool                  `json:"emailUnconfirmed"`
 	EmailVerificationDeadline *time.Time            `json:"emailVerificationDeadline,omitempty"`
 	EmailVerified             bool                  `json:"emailVerified"`
 	FirstName                 string                `json:"firstName"`
@@ -3654,6 +3655,9 @@ type RequestOneTimeAccessEmailJSONRequestBody = EmailAsUnauthenticatedUserDto
 
 // ExchangeOneTimeAccessTokenJSONRequestBody defines body for ExchangeOneTimeAccessToken for application/json ContentType.
 type ExchangeOneTimeAccessTokenJSONRequestBody = ExchangeTokenDto
+
+// ReleaseEmailJSONRequestBody defines body for ReleaseEmail for application/json ContentType.
+type ReleaseEmailJSONRequestBody = EmailVerificationDto
 
 // SignUpJSONRequestBody defines body for SignUp for application/json ContentType.
 type SignUpJSONRequestBody = SignUpDto
@@ -5512,6 +5516,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/one-time-access-token (the `ExchangeOneTimeAccessToken` operationId).
 	ExchangeOneTimeAccessToken(ctx context.Context, params *ExchangeOneTimeAccessTokenParams, body ExchangeOneTimeAccessTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReleaseEmailWithBody Release email
+	//
+	// Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/release-email (the `ReleaseEmail` operationId).
+	ReleaseEmailWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReleaseEmail Release email
+	//
+	// Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/release-email (the `ReleaseEmail` operationId).
+	ReleaseEmail(ctx context.Context, body ReleaseEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RevokeOtherOwnSessions Revoke other own sessions
 	//
@@ -9365,6 +9387,44 @@ func (c *Client) ExchangeOneTimeAccessTokenWithBody(ctx context.Context, params 
 // Corresponds with POST /api/one-time-access-token (the `ExchangeOneTimeAccessToken` operationId).
 func (c *Client) ExchangeOneTimeAccessToken(ctx context.Context, params *ExchangeOneTimeAccessTokenParams, body ExchangeOneTimeAccessTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExchangeOneTimeAccessTokenRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReleaseEmailWithBody Release email
+//
+// # Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/release-email (the `ReleaseEmail` operationId).
+func (c *Client) ReleaseEmailWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReleaseEmailRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReleaseEmail Release email
+//
+// # Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/release-email (the `ReleaseEmail` operationId).
+func (c *Client) ReleaseEmail(ctx context.Context, body ReleaseEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReleaseEmailRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -16982,6 +17042,46 @@ func NewExchangeOneTimeAccessTokenRequestWithBody(server string, params *Exchang
 	return req, nil
 }
 
+// NewReleaseEmailRequest calls the generic ReleaseEmail builder with application/json body
+func NewReleaseEmailRequest(server string, body ReleaseEmailJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReleaseEmailRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewReleaseEmailRequestWithBody constructs an http.Request for the ReleaseEmail method, with any body, and a specified content type
+func NewReleaseEmailRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/release-email"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewRevokeOtherOwnSessionsRequest constructs an http.Request for the RevokeOtherOwnSessions method
 func NewRevokeOtherOwnSessionsRequest(server string) (*http.Request, error) {
 	var err error
@@ -20081,6 +20181,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/one-time-access-token (the `ExchangeOneTimeAccessToken` operationId).
 	ExchangeOneTimeAccessTokenWithResponse(ctx context.Context, params *ExchangeOneTimeAccessTokenParams, body ExchangeOneTimeAccessTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*ExchangeOneTimeAccessTokenResponse, error)
+
+	// ReleaseEmailWithBodyWithResponse Release email
+	//
+	// Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/release-email (the `ReleaseEmail` operationId).
+	ReleaseEmailWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReleaseEmailResponse, error)
+
+	// ReleaseEmailWithResponse Release email
+	//
+	// Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/release-email (the `ReleaseEmail` operationId).
+	ReleaseEmailWithResponse(ctx context.Context, body ReleaseEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*ReleaseEmailResponse, error)
 
 	// RevokeOtherOwnSessionsWithResponse Revoke other own sessions
 	//
@@ -26479,6 +26597,47 @@ func (r ExchangeOneTimeAccessTokenResponse) ContentType() string {
 	return ""
 }
 
+type ReleaseEmailResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ReleaseEmailResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ReleaseEmailResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReleaseEmailResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReleaseEmailResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReleaseEmailResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RevokeOtherOwnSessionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30707,6 +30866,36 @@ func (c *ClientWithResponses) ExchangeOneTimeAccessTokenWithResponse(ctx context
 		return nil, err
 	}
 	return ParseExchangeOneTimeAccessTokenResponse(rsp)
+}
+
+// ReleaseEmailWithBodyWithResponse Release email
+//
+// # Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/release-email (the `ReleaseEmail` operationId).
+func (c *ClientWithResponses) ReleaseEmailWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReleaseEmailResponse, error) {
+	rsp, err := c.ReleaseEmailWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReleaseEmailResponse(rsp)
+}
+
+// ReleaseEmailWithResponse Release email
+//
+// # Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/release-email (the `ReleaseEmail` operationId).
+func (c *ClientWithResponses) ReleaseEmailWithResponse(ctx context.Context, body ReleaseEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*ReleaseEmailResponse, error) {
+	rsp, err := c.ReleaseEmail(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReleaseEmailResponse(rsp)
 }
 
 // RevokeOtherOwnSessionsWithResponse Revoke other own sessions
@@ -35433,6 +35622,35 @@ func ParseExchangeOneTimeAccessTokenResponse(rsp *http.Response) (*ExchangeOneTi
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReleaseEmailResponse parses an HTTP response from a ReleaseEmailWithResponse call
+func ParseReleaseEmailResponse(rsp *http.Response) (*ReleaseEmailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReleaseEmailResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ProblemDto

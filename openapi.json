@@ -1953,6 +1953,9 @@
               "null"
             ]
           },
+          "emailUnconfirmed": {
+            "type": "boolean"
+          },
           "emailVerificationDeadline": {
             "format": "date-time",
             "type": [
@@ -2008,6 +2011,7 @@
           "disabled",
           "displayName",
           "email",
+          "emailUnconfirmed",
           "emailVerified",
           "firstName",
           "id",
@@ -14162,6 +14166,41 @@
           }
         },
         "summary": "Exchange one-time access token",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/release-email": {
+      "post": {
+        "description": "Remove an unconfirmed email from the account it was entered for, using the token of the link that was sent to that email",
+        "operationId": "POST_/api/release-email",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailVerificationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Release email",
         "tags": [
           "Users"
         ]
