@@ -2127,6 +2127,13 @@ type UserGroupMinimalDto struct {
 	UserCount    int64            `json:"userCount"`
 }
 
+// UserGroupRefDto defines model for UserGroupRefDto.
+type UserGroupRefDto struct {
+	FriendlyName string `json:"friendlyName"`
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+}
+
 // UserGroupUpdateAllowedClientsDto defines model for UserGroupUpdateAllowedClientsDto.
 type UserGroupUpdateAllowedClientsDto struct {
 	ClientIDs []string `json:"clientIds"`
@@ -25026,13 +25033,13 @@ type GetUserGroupsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]UserGroupDto
+	JSON200 *[]UserGroupRefDto
 	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
 	ApplicationProblemJSONDefault *ProblemDto
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetUserGroupsResponse) GetJSON200() *[]UserGroupDto {
+func (r GetUserGroupsResponse) GetJSON200() *[]UserGroupRefDto {
 	return r.JSON200
 }
 
@@ -34570,7 +34577,7 @@ func ParseGetUserGroupsResponse(rsp *http.Response) (*GetUserGroupsResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []UserGroupDto
+		var dest []UserGroupRefDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

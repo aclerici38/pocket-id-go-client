@@ -2159,6 +2159,25 @@
         ],
         "type": "object"
       },
+      "UserGroupRefDto": {
+        "properties": {
+          "friendlyName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "friendlyName",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
       "UserGroupUpdateAllowedClientsDto": {
         "properties": {
           "clientIds": {
@@ -12010,7 +12029,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/UserGroupDto"
+                    "$ref": "#/components/schemas/UserGroupRefDto"
                   },
                   "type": "array"
                 }
