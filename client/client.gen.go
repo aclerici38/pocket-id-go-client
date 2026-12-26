@@ -4247,7 +4247,7 @@ type ClientInterface interface {
 	//
 	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`. Scope: `users:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4258,7 +4258,7 @@ type ClientInterface interface {
 	//
 	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`. Scope: `users:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4502,7 +4502,7 @@ type ClientInterface interface {
 	//
 	// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`. Scope: `users:read`.
 	//
 	// Corresponds with GET /api/admin/clients/{id}/preview/{userId} (the `PreviewClientDataForUser` operationId).
 	PreviewClientDataForUser(ctx context.Context, id ClientID, userID string, params *PreviewClientDataForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5382,7 +5382,7 @@ type ClientInterface interface {
 
 	// ListAuditLogs List audit logs
 	//
-	// Get a paginated list of the audit logs about the current user.
+	// Get a paginated list of the audit logs about the current user, which can only be sorted by createdAt and event.
 	//
 	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:audit-logs`.
 	//
@@ -6837,7 +6837,7 @@ func (c *Client) CreateClaimMappingPolicy(ctx context.Context, body CreateClaimM
 //
 // Get the claims that claim mappings, saved or not, release for a user and set of scopes.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`. Scope: `users:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -6858,7 +6858,7 @@ func (c *Client) PreviewClaimMappingsWithBody(ctx context.Context, contentType s
 //
 // Get the claims that claim mappings, saved or not, release for a user and set of scopes.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`. Scope: `users:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7342,7 +7342,7 @@ func (c *Client) UpdateClientLogoWithBody(ctx context.Context, id ClientID, para
 //
 // Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`. Scope: `users:read`.
 //
 // Corresponds with GET /api/admin/clients/{id}/preview/{userId} (the `PreviewClientDataForUser` operationId).
 func (c *Client) PreviewClientDataForUser(ctx context.Context, id ClientID, userID string, params *PreviewClientDataForUserParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9102,7 +9102,7 @@ func (c *Client) ListPublicApplicationConfigurations(ctx context.Context, reqEdi
 
 // ListAuditLogs List audit logs
 //
-// Get a paginated list of the audit logs about the current user.
+// Get a paginated list of the audit logs about the current user, which can only be sorted by createdAt and event.
 //
 // Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:audit-logs`.
 //
@@ -18806,7 +18806,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`. Scope: `users:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18817,7 +18817,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Get the claims that claim mappings, saved or not, release for a user and set of scopes.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`. Scope: `users:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19081,7 +19081,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`. Scope: `users:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -20035,7 +20035,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListAuditLogsWithResponse List audit logs
 	//
-	// Get a paginated list of the audit logs about the current user.
+	// Get a paginated list of the audit logs about the current user, which can only be sorted by createdAt and event.
 	//
 	// Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:audit-logs`.
 	//
@@ -28718,7 +28718,7 @@ func (c *ClientWithResponses) CreateClaimMappingPolicyWithResponse(ctx context.C
 //
 // Get the claims that claim mappings, saved or not, release for a user and set of scopes.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`. Scope: `users:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28735,7 +28735,7 @@ func (c *ClientWithResponses) PreviewClaimMappingsWithBodyWithResponse(ctx conte
 //
 // Get the claims that claim mappings, saved or not, release for a user and set of scopes.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `claim-mapping-policies:read`. Scope: `users:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29143,7 +29143,7 @@ func (c *ClientWithResponses) UpdateClientLogoWithBodyWithResponse(ctx context.C
 //
 // Get a preview of the OIDC data (ID token, access token, userinfo) that would be sent to the client for a specific user.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:read`. Scope: `users:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30625,7 +30625,7 @@ func (c *ClientWithResponses) ListPublicApplicationConfigurationsWithResponse(ct
 
 // ListAuditLogsWithResponse List audit logs
 //
-// Get a paginated list of the audit logs about the current user.
+// Get a paginated list of the audit logs about the current user, which can only be sorted by createdAt and event.
 //
 // Credentials: `apiKey`, `oauth2`, `session`. Scope: `account:audit-logs`.
 //

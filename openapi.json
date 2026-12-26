@@ -2893,6 +2893,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "type": [
               "array",
               "null"
@@ -3214,6 +3215,7 @@
       "signUpDto": {
         "properties": {
           "email": {
+            "maxLength": 254,
             "type": [
               "string",
               "null"
@@ -3250,6 +3252,7 @@
       "signupTokenCreateDto": {
         "properties": {
           "email": {
+            "maxLength": 254,
             "type": "string"
           },
           "ttl": {
@@ -6931,21 +6934,25 @@
         "security": [
           {
             "apiKey": [
+              "claim-mapping-policies:read",
               "users:read"
             ]
           },
           {
             "oauth2": [
+              "claim-mapping-policies:read",
               "users:read"
             ]
           },
           {
             "oauth2ClientCredentials": [
+              "claim-mapping-policies:read",
               "users:read"
             ]
           },
           {
             "session": [
+              "claim-mapping-policies:read",
               "users:read"
             ]
           }
@@ -8890,21 +8897,25 @@
         "security": [
           {
             "apiKey": [
+              "clients:read",
               "users:read"
             ]
           },
           {
             "oauth2": [
+              "clients:read",
               "users:read"
             ]
           },
           {
             "oauth2ClientCredentials": [
+              "clients:read",
               "users:read"
             ]
           },
           {
             "session": [
+              "clients:read",
               "users:read"
             ]
           }
@@ -13618,7 +13629,7 @@
     },
     "/api/audit-logs": {
       "get": {
-        "description": "Get a paginated list of the audit logs about the current user",
+        "description": "Get a paginated list of the audit logs about the current user, which can only be sorted by createdAt and event",
         "operationId": "GET_/api/audit-logs",
         "parameters": [
           {
