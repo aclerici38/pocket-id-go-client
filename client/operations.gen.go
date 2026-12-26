@@ -254,7 +254,7 @@ var security = map[string]map[string][]string{
 	"GET /api/admin/user-groups/{id}":                                  {"apiKey": {"groups:read"}, "oauth2": {"groups:read"}, "oauth2ClientCredentials": {"groups:read"}, "session": {"groups:read"}},
 	"PATCH /api/admin/user-groups/{id}":                                {"apiKey": {"groups:write"}, "oauth2": {"groups:write"}, "oauth2ClientCredentials": {"groups:write"}, "session": {"groups:write"}},
 	"PUT /api/admin/user-groups/{id}":                                  {"apiKey": {"groups:write"}, "oauth2": {"groups:write"}, "oauth2ClientCredentials": {"groups:write"}, "session": {"groups:write"}},
-	"PUT /api/admin/user-groups/{id}/allowed-clients":                  {"apiKey": {"groups:write"}, "oauth2": {"groups:write"}, "oauth2ClientCredentials": {"groups:write"}, "session": {"groups:write"}},
+	"PUT /api/admin/user-groups/{id}/allowed-clients":                  {"apiKey": {"groups:write", "clients:write"}, "oauth2": {"groups:write", "clients:write"}, "oauth2ClientCredentials": {"groups:write", "clients:write"}, "session": {"groups:write", "clients:write"}},
 	"PUT /api/admin/user-groups/{id}/users":                            {"apiKey": {"groups:write"}, "oauth2": {"groups:write"}, "oauth2ClientCredentials": {"groups:write"}, "session": {"groups:write"}},
 	"GET /api/admin/users":                                             {"apiKey": {"users:read"}, "oauth2": {"users:read"}, "oauth2ClientCredentials": {"users:read"}, "session": {"users:read"}},
 	"POST /api/admin/users":                                            {"apiKey": {"users:write"}, "oauth2": {"users:write"}, "oauth2ClientCredentials": {"users:write"}, "session": {"users:write"}},

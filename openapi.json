@@ -11197,22 +11197,26 @@
         "security": [
           {
             "apiKey": [
-              "groups:write"
+              "groups:write",
+              "clients:write"
             ]
           },
           {
             "oauth2": [
-              "groups:write"
+              "groups:write",
+              "clients:write"
             ]
           },
           {
             "oauth2ClientCredentials": [
-              "groups:write"
+              "groups:write",
+              "clients:write"
             ]
           },
           {
             "session": [
-              "groups:write"
+              "groups:write",
+              "clients:write"
             ]
           }
         ],

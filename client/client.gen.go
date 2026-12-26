@@ -4941,7 +4941,7 @@ type ClientInterface interface {
 	//
 	// Update the clients allowed for a specific user group.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4952,7 +4952,7 @@ type ClientInterface interface {
 	//
 	// Update the clients allowed for a specific user group.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8211,7 +8211,7 @@ func (c *Client) UpdateUserGroup(ctx context.Context, id string, body UpdateUser
 //
 // Update the clients allowed for a specific user group.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:write`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8232,7 +8232,7 @@ func (c *Client) UpdateAllowedClientsWithBody(ctx context.Context, id string, co
 //
 // Update the clients allowed for a specific user group.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:write`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19554,7 +19554,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update the clients allowed for a specific user group.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19565,7 +19565,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update the clients allowed for a specific user group.
 	//
-	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29874,7 +29874,7 @@ func (c *ClientWithResponses) UpdateUserGroupWithResponse(ctx context.Context, i
 //
 // Update the clients allowed for a specific user group.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29891,7 +29891,7 @@ func (c *ClientWithResponses) UpdateAllowedClientsWithBodyWithResponse(ctx conte
 //
 // Update the clients allowed for a specific user group.
 //
-// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `clients:write`. Scope: `groups:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
