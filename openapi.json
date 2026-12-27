@@ -3146,6 +3146,30 @@
         ],
         "type": "object"
       },
+      "revocationForm": {
+        "properties": {
+          "client_id": {
+            "description": "The client the token was issued to, unless it authenticates with the Authorization header",
+            "type": "string"
+          },
+          "client_secret": {
+            "description": "The secret of a confidential client, unless it authenticates with the Authorization header",
+            "type": "string"
+          },
+          "token": {
+            "description": "The access or refresh token to revoke",
+            "type": "string"
+          },
+          "token_type_hint": {
+            "description": "The type of the token, access_token or refresh_token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "type": "object"
+      },
       "sessionDto": {
         "properties": {
           "authenticationMethod": {
@@ -10923,6 +10947,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Set to false to leave out the users of the group, which makes the response much smaller for a large group",
+            "in": "query",
+            "name": "includeUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -10985,6 +11018,15 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Set to false to leave out the users of the group, which makes the response much smaller for a large group",
+            "in": "query",
+            "name": "includeUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -11096,6 +11138,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Set to false to leave out the users of the group, which makes the response much smaller for a large group",
+            "in": "query",
+            "name": "includeUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "requestBody": {
@@ -11171,6 +11222,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Set to false to leave out the users of the group, which makes the response much smaller for a large group",
+            "in": "query",
+            "name": "includeUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "requestBody": {
@@ -11238,6 +11298,72 @@
       }
     },
     "/api/admin/user-groups/{id}/users": {
+      "post": {
+        "description": "Add users to a specific user group and keep its other users",
+        "operationId": "POST_/api/admin/user-groups/:id/users",
+        "parameters": [
+          {
+            "description": "User Group ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserGroupUpdateUsersDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "groups:write"
+            ]
+          },
+          {
+            "oauth2": [
+              "groups:write"
+            ]
+          },
+          {
+            "oauth2ClientCredentials": [
+              "groups:write"
+            ]
+          },
+          {
+            "session": [
+              "groups:write"
+            ]
+          }
+        ],
+        "summary": "Add users to a group",
+        "tags": [
+          "User Groups"
+        ]
+      },
       "put": {
         "description": "Update the list of users belonging to a specific user group",
         "operationId": "PUT_/api/admin/user-groups/:id/users",
@@ -11249,6 +11375,15 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Set to false to leave out the users of the group, which makes the response much smaller for a large group",
+            "in": "query",
+            "name": "includeUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -11312,6 +11447,73 @@
         ]
       }
     },
+    "/api/admin/user-groups/{id}/users/{userId}": {
+      "delete": {
+        "description": "Remove a user from a specific user group and keep its other users",
+        "operationId": "DELETE_/api/admin/user-groups/:id/users/:userId",
+        "parameters": [
+          {
+            "description": "User Group ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "User ID",
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "groups:write"
+            ]
+          },
+          {
+            "oauth2": [
+              "groups:write"
+            ]
+          },
+          {
+            "oauth2ClientCredentials": [
+              "groups:write"
+            ]
+          },
+          {
+            "session": [
+              "groups:write"
+            ]
+          }
+        ],
+        "summary": "Remove a user from a group",
+        "tags": [
+          "User Groups"
+        ]
+      }
+    },
     "/api/admin/users": {
       "get": {
         "description": "Get a paginated list of users with optional search and sorting",
@@ -11321,6 +11523,22 @@
             "description": "Search term to filter users",
             "in": "query",
             "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a user group to list only its members",
+            "in": "query",
+            "name": "inGroup",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a user group to list only users who aren't members",
+            "in": "query",
+            "name": "notInGroup",
             "schema": {
               "type": "string"
             }
@@ -14087,6 +14305,41 @@
         ]
       }
     },
+    "/api/oidc/revoke": {
+      "post": {
+        "description": "End the grant that an access or refresh token of the client belongs to, together with all its other tokens.",
+        "operationId": "POST_/api/oidc/revoke",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/revocationForm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The token is revoked, or was already invalid"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Revoke OIDC tokens",
+        "tags": [
+          "OIDC"
+        ]
+      }
+    },
     "/api/oidc/userinfo": {
       "get": {
         "description": "Get user information based on the access token",
@@ -15898,7 +16151,7 @@
       "name": "Device Login"
     },
     {
-      "description": "The userinfo and token introspection endpoints, which clients call with their tokens.",
+      "description": "The userinfo, token introspection and token revocation endpoints, which clients call with their tokens.",
       "name": "OIDC"
     },
     {

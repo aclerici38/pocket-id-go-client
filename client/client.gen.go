@@ -2438,6 +2438,21 @@ type RequestCreateDto struct {
 	VerificationURIComplete string    `json:"verificationUriComplete"`
 }
 
+// RevocationForm defines model for revocationForm.
+type RevocationForm struct {
+	// ClientID The client the token was issued to, unless it authenticates with the Authorization header
+	ClientID *string `json:"client_id,omitempty"`
+
+	// ClientSecret The secret of a confidential client, unless it authenticates with the Authorization header
+	ClientSecret *string `json:"client_secret,omitempty"`
+
+	// Token The access or refresh token to revoke
+	Token string `json:"token"`
+
+	// TokenTypeHint The type of the token, access_token or refresh_token
+	TokenTypeHint *string `json:"token_type_hint,omitempty"`
+}
+
 // SessionDto defines model for sessionDto.
 type SessionDto struct {
 	AuthenticationMethod string    `json:"authenticationMethod"`
@@ -3193,6 +3208,12 @@ type ListUserGroupsParamsSortColumn string
 // ListUserGroupsParamsSortDirection defines parameters for ListUserGroups.
 type ListUserGroupsParamsSortDirection string
 
+// GetUserGroupByIDParams defines parameters for GetUserGroupByID.
+type GetUserGroupByIDParams struct {
+	// IncludeUsers Set to false to leave out the users of the group, which makes the response much smaller for a large group
+	IncludeUsers *bool `form:"includeUsers,omitempty" json:"includeUsers,omitempty"`
+}
+
 // PatchUserGroupJSONBody defines body for PatchUserGroup for application/json ContentType.
 type PatchUserGroupJSONBody struct {
 	FriendlyName *string `json:"friendlyName,omitempty"`
@@ -3200,10 +3221,40 @@ type PatchUserGroupJSONBody struct {
 	Notes        *string `json:"notes,omitempty"`
 }
 
+// PatchUserGroupParams defines parameters for PatchUserGroup.
+type PatchUserGroupParams struct {
+	// IncludeUsers Set to false to leave out the users of the group, which makes the response much smaller for a large group
+	IncludeUsers *bool `form:"includeUsers,omitempty" json:"includeUsers,omitempty"`
+}
+
+// UpdateUserGroupParams defines parameters for UpdateUserGroup.
+type UpdateUserGroupParams struct {
+	// IncludeUsers Set to false to leave out the users of the group, which makes the response much smaller for a large group
+	IncludeUsers *bool `form:"includeUsers,omitempty" json:"includeUsers,omitempty"`
+}
+
+// UpdateAllowedClientsParams defines parameters for UpdateAllowedClients.
+type UpdateAllowedClientsParams struct {
+	// IncludeUsers Set to false to leave out the users of the group, which makes the response much smaller for a large group
+	IncludeUsers *bool `form:"includeUsers,omitempty" json:"includeUsers,omitempty"`
+}
+
+// UpdateUsersInGroupParams defines parameters for UpdateUsersInGroup.
+type UpdateUsersInGroupParams struct {
+	// IncludeUsers Set to false to leave out the users of the group, which makes the response much smaller for a large group
+	IncludeUsers *bool `form:"includeUsers,omitempty" json:"includeUsers,omitempty"`
+}
+
 // ListUsersParams defines parameters for ListUsers.
 type ListUsersParams struct {
 	// Search Search term to filter users
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// InGroup ID of a user group to list only its members
+	InGroup *string `form:"inGroup,omitempty" json:"inGroup,omitempty"`
+
+	// NotInGroup ID of a user group to list only users who aren't members
+	NotInGroup *string `form:"notInGroup,omitempty" json:"notInGroup,omitempty"`
 
 	// PaginationPage Page number for pagination
 	PaginationPage *int `form:"pagination[page],omitempty" json:"pagination[page],omitempty"`
@@ -3612,6 +3663,9 @@ type UpdateUserGroupJSONRequestBody = UserGroupCreateDto
 // UpdateAllowedClientsJSONRequestBody defines body for UpdateAllowedClients for application/json ContentType.
 type UpdateAllowedClientsJSONRequestBody = UserGroupUpdateAllowedClientsDto
 
+// AddUsersToGroupJSONRequestBody defines body for AddUsersToGroup for application/json ContentType.
+type AddUsersToGroupJSONRequestBody = UserGroupUpdateUsersDto
+
 // UpdateUsersInGroupJSONRequestBody defines body for UpdateUsersInGroup for application/json ContentType.
 type UpdateUsersInGroupJSONRequestBody = UserGroupUpdateUsersDto
 
@@ -3656,6 +3710,9 @@ type DecideDeviceLoginRequestJSONRequestBody = DecisionDto
 
 // IntrospectOIDCTokensFormdataRequestBody defines body for IntrospectOIDCTokens for application/x-www-form-urlencoded ContentType.
 type IntrospectOIDCTokensFormdataRequestBody = IntrospectionForm
+
+// RevokeOIDCTokensFormdataRequestBody defines body for RevokeOIDCTokens for application/x-www-form-urlencoded ContentType.
+type RevokeOIDCTokensFormdataRequestBody = RevocationForm
 
 // RequestOneTimeAccessEmailJSONRequestBody defines body for RequestOneTimeAccessEmail for application/json ContentType.
 type RequestOneTimeAccessEmailJSONRequestBody = EmailAsUnauthenticatedUserDto
@@ -4891,7 +4948,7 @@ type ClientInterface interface {
 	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:read`.
 	//
 	// Corresponds with GET /api/admin/user-groups/{id} (the `GetUserGroupByID` operationId).
-	GetUserGroupByID(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetUserGroupByID(ctx context.Context, id string, params *GetUserGroupByIDParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchUserGroupWithBody Update user group
 	//
@@ -4902,7 +4959,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /api/admin/user-groups/{id} (the `PatchUserGroup` operationId).
-	PatchUserGroupWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchUserGroupWithBody(ctx context.Context, id string, params *PatchUserGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchUserGroup Update user group
 	//
@@ -4913,7 +4970,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /api/admin/user-groups/{id} (the `PatchUserGroup` operationId).
-	PatchUserGroup(ctx context.Context, id string, body PatchUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchUserGroup(ctx context.Context, id string, params *PatchUserGroupParams, body PatchUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateUserGroupWithBody Update user group
 	//
@@ -4924,7 +4981,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
-	UpdateUserGroupWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateUserGroupWithBody(ctx context.Context, id string, params *UpdateUserGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateUserGroup Update user group
 	//
@@ -4935,7 +4992,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
-	UpdateUserGroup(ctx context.Context, id string, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateUserGroup(ctx context.Context, id string, params *UpdateUserGroupParams, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateAllowedClientsWithBody Update allowed clients
 	//
@@ -4946,7 +5003,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
-	UpdateAllowedClientsWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateAllowedClientsWithBody(ctx context.Context, id string, params *UpdateAllowedClientsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateAllowedClients Update allowed clients
 	//
@@ -4957,7 +5014,29 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
-	UpdateAllowedClients(ctx context.Context, id string, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateAllowedClients(ctx context.Context, id string, params *UpdateAllowedClientsParams, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddUsersToGroupWithBody Add users to a group
+	//
+	// Add users to a specific user group and keep its other users.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/admin/user-groups/{id}/users (the `AddUsersToGroup` operationId).
+	AddUsersToGroupWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddUsersToGroup Add users to a group
+	//
+	// Add users to a specific user group and keep its other users.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/admin/user-groups/{id}/users (the `AddUsersToGroup` operationId).
+	AddUsersToGroup(ctx context.Context, id string, body AddUsersToGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateUsersInGroupWithBody Update users in a group
 	//
@@ -4968,7 +5047,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id}/users (the `UpdateUsersInGroup` operationId).
-	UpdateUsersInGroupWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateUsersInGroupWithBody(ctx context.Context, id string, params *UpdateUsersInGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateUsersInGroup Update users in a group
 	//
@@ -4979,7 +5058,16 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id}/users (the `UpdateUsersInGroup` operationId).
-	UpdateUsersInGroup(ctx context.Context, id string, body UpdateUsersInGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateUsersInGroup(ctx context.Context, id string, params *UpdateUsersInGroupParams, body UpdateUsersInGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveUserFromGroup Remove a user from a group
+	//
+	// Remove a user from a specific user group and keep its other users.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	//
+	// Corresponds with DELETE /api/admin/user-groups/{id}/users/{userId} (the `RemoveUserFromGroup` operationId).
+	RemoveUserFromGroup(ctx context.Context, id string, userID string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListUsers List users
 	//
@@ -5480,6 +5568,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/oidc/introspect (the `IntrospectOIDCTokens` operationId).
 	IntrospectOIDCTokensWithFormdataBody(ctx context.Context, body IntrospectOIDCTokensFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeOIDCTokensWithBody Revoke OIDC tokens
+	//
+	// End the grant that an access or refresh token of the client belongs to, together with all its other tokens.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/oidc/revoke (the `RevokeOIDCTokens` operationId).
+	RevokeOIDCTokensWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeOIDCTokensWithFormdataBody Revoke OIDC tokens
+	//
+	// End the grant that an access or refresh token of the client belongs to, together with all its other tokens.
+	//
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// Corresponds with POST /api/oidc/revoke (the `RevokeOIDCTokens` operationId).
+	RevokeOIDCTokensWithFormdataBody(ctx context.Context, body RevokeOIDCTokensFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUserInformation Get user information
 	//
@@ -8111,8 +8217,8 @@ func (c *Client) DeleteUserGroup(ctx context.Context, id string, reqEditors ...R
 // Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:read`.
 //
 // Corresponds with GET /api/admin/user-groups/{id} (the `GetUserGroupByID` operationId).
-func (c *Client) GetUserGroupByID(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetUserGroupByIDRequest(c.Server, id)
+func (c *Client) GetUserGroupByID(ctx context.Context, id string, params *GetUserGroupByIDParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetUserGroupByIDRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8132,8 +8238,8 @@ func (c *Client) GetUserGroupByID(ctx context.Context, id string, reqEditors ...
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /api/admin/user-groups/{id} (the `PatchUserGroup` operationId).
-func (c *Client) PatchUserGroupWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchUserGroupRequestWithBody(c.Server, id, contentType, body)
+func (c *Client) PatchUserGroupWithBody(ctx context.Context, id string, params *PatchUserGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchUserGroupRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8153,8 +8259,8 @@ func (c *Client) PatchUserGroupWithBody(ctx context.Context, id string, contentT
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /api/admin/user-groups/{id} (the `PatchUserGroup` operationId).
-func (c *Client) PatchUserGroup(ctx context.Context, id string, body PatchUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchUserGroupRequest(c.Server, id, body)
+func (c *Client) PatchUserGroup(ctx context.Context, id string, params *PatchUserGroupParams, body PatchUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchUserGroupRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8174,8 +8280,8 @@ func (c *Client) PatchUserGroup(ctx context.Context, id string, body PatchUserGr
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
-func (c *Client) UpdateUserGroupWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateUserGroupRequestWithBody(c.Server, id, contentType, body)
+func (c *Client) UpdateUserGroupWithBody(ctx context.Context, id string, params *UpdateUserGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateUserGroupRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8195,8 +8301,8 @@ func (c *Client) UpdateUserGroupWithBody(ctx context.Context, id string, content
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
-func (c *Client) UpdateUserGroup(ctx context.Context, id string, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateUserGroupRequest(c.Server, id, body)
+func (c *Client) UpdateUserGroup(ctx context.Context, id string, params *UpdateUserGroupParams, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateUserGroupRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8216,8 +8322,8 @@ func (c *Client) UpdateUserGroup(ctx context.Context, id string, body UpdateUser
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
-func (c *Client) UpdateAllowedClientsWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAllowedClientsRequestWithBody(c.Server, id, contentType, body)
+func (c *Client) UpdateAllowedClientsWithBody(ctx context.Context, id string, params *UpdateAllowedClientsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAllowedClientsRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8237,8 +8343,50 @@ func (c *Client) UpdateAllowedClientsWithBody(ctx context.Context, id string, co
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
-func (c *Client) UpdateAllowedClients(ctx context.Context, id string, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAllowedClientsRequest(c.Server, id, body)
+func (c *Client) UpdateAllowedClients(ctx context.Context, id string, params *UpdateAllowedClientsParams, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAllowedClientsRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddUsersToGroupWithBody Add users to a group
+//
+// Add users to a specific user group and keep its other users.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/admin/user-groups/{id}/users (the `AddUsersToGroup` operationId).
+func (c *Client) AddUsersToGroupWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddUsersToGroupRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddUsersToGroup Add users to a group
+//
+// Add users to a specific user group and keep its other users.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/admin/user-groups/{id}/users (the `AddUsersToGroup` operationId).
+func (c *Client) AddUsersToGroup(ctx context.Context, id string, body AddUsersToGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddUsersToGroupRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8258,8 +8406,8 @@ func (c *Client) UpdateAllowedClients(ctx context.Context, id string, body Updat
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/admin/user-groups/{id}/users (the `UpdateUsersInGroup` operationId).
-func (c *Client) UpdateUsersInGroupWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateUsersInGroupRequestWithBody(c.Server, id, contentType, body)
+func (c *Client) UpdateUsersInGroupWithBody(ctx context.Context, id string, params *UpdateUsersInGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateUsersInGroupRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8279,8 +8427,27 @@ func (c *Client) UpdateUsersInGroupWithBody(ctx context.Context, id string, cont
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/admin/user-groups/{id}/users (the `UpdateUsersInGroup` operationId).
-func (c *Client) UpdateUsersInGroup(ctx context.Context, id string, body UpdateUsersInGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateUsersInGroupRequest(c.Server, id, body)
+func (c *Client) UpdateUsersInGroup(ctx context.Context, id string, params *UpdateUsersInGroupParams, body UpdateUsersInGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateUsersInGroupRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveUserFromGroup Remove a user from a group
+//
+// Remove a user from a specific user group and keep its other users.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+//
+// Corresponds with DELETE /api/admin/user-groups/{id}/users/{userId} (the `RemoveUserFromGroup` operationId).
+func (c *Client) RemoveUserFromGroup(ctx context.Context, id string, userID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveUserFromGroupRequest(c.Server, id, userID)
 	if err != nil {
 		return nil, err
 	}
@@ -9301,6 +9468,44 @@ func (c *Client) IntrospectOIDCTokensWithBody(ctx context.Context, contentType s
 // Corresponds with POST /api/oidc/introspect (the `IntrospectOIDCTokens` operationId).
 func (c *Client) IntrospectOIDCTokensWithFormdataBody(ctx context.Context, body IntrospectOIDCTokensFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewIntrospectOIDCTokensRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeOIDCTokensWithBody Revoke OIDC tokens
+//
+// End the grant that an access or refresh token of the client belongs to, together with all its other tokens.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/oidc/revoke (the `RevokeOIDCTokens` operationId).
+func (c *Client) RevokeOIDCTokensWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeOIDCTokensRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeOIDCTokensWithFormdataBody Revoke OIDC tokens
+//
+// End the grant that an access or refresh token of the client belongs to, together with all its other tokens.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Corresponds with POST /api/oidc/revoke (the `RevokeOIDCTokens` operationId).
+func (c *Client) RevokeOIDCTokensWithFormdataBody(ctx context.Context, body RevokeOIDCTokensFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeOIDCTokensRequestWithFormdataBody(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -14741,7 +14946,7 @@ func NewDeleteUserGroupRequest(server string, id string) (*http.Request, error) 
 }
 
 // NewGetUserGroupByIDRequest constructs an http.Request for the GetUserGroupByID method
-func NewGetUserGroupByIDRequest(server string, id string) (*http.Request, error) {
+func NewGetUserGroupByIDRequest(server string, id string, params *GetUserGroupByIDParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -14764,6 +14969,33 @@ func NewGetUserGroupByIDRequest(server string, id string) (*http.Request, error)
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeUsers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeUsers", *params.IncludeUsers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -14775,18 +15007,18 @@ func NewGetUserGroupByIDRequest(server string, id string) (*http.Request, error)
 }
 
 // NewPatchUserGroupRequest calls the generic PatchUserGroup builder with application/json body
-func NewPatchUserGroupRequest(server string, id string, body PatchUserGroupJSONRequestBody) (*http.Request, error) {
+func NewPatchUserGroupRequest(server string, id string, params *PatchUserGroupParams, body PatchUserGroupJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchUserGroupRequestWithBody(server, id, "application/json", bodyReader)
+	return NewPatchUserGroupRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewPatchUserGroupRequestWithBody constructs an http.Request for the PatchUserGroup method, with any body, and a specified content type
-func NewPatchUserGroupRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchUserGroupRequestWithBody(server string, id string, params *PatchUserGroupParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -14809,6 +15041,33 @@ func NewPatchUserGroupRequestWithBody(server string, id string, contentType stri
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeUsers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeUsers", *params.IncludeUsers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
@@ -14822,18 +15081,18 @@ func NewPatchUserGroupRequestWithBody(server string, id string, contentType stri
 }
 
 // NewUpdateUserGroupRequest calls the generic UpdateUserGroup builder with application/json body
-func NewUpdateUserGroupRequest(server string, id string, body UpdateUserGroupJSONRequestBody) (*http.Request, error) {
+func NewUpdateUserGroupRequest(server string, id string, params *UpdateUserGroupParams, body UpdateUserGroupJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateUserGroupRequestWithBody(server, id, "application/json", bodyReader)
+	return NewUpdateUserGroupRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewUpdateUserGroupRequestWithBody constructs an http.Request for the UpdateUserGroup method, with any body, and a specified content type
-func NewUpdateUserGroupRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateUserGroupRequestWithBody(server string, id string, params *UpdateUserGroupParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -14858,6 +15117,33 @@ func NewUpdateUserGroupRequestWithBody(server string, id string, contentType str
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeUsers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeUsers", *params.IncludeUsers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
@@ -14869,18 +15155,18 @@ func NewUpdateUserGroupRequestWithBody(server string, id string, contentType str
 }
 
 // NewUpdateAllowedClientsRequest calls the generic UpdateAllowedClients builder with application/json body
-func NewUpdateAllowedClientsRequest(server string, id string, body UpdateAllowedClientsJSONRequestBody) (*http.Request, error) {
+func NewUpdateAllowedClientsRequest(server string, id string, params *UpdateAllowedClientsParams, body UpdateAllowedClientsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAllowedClientsRequestWithBody(server, id, "application/json", bodyReader)
+	return NewUpdateAllowedClientsRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewUpdateAllowedClientsRequestWithBody constructs an http.Request for the UpdateAllowedClients method, with any body, and a specified content type
-func NewUpdateAllowedClientsRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateAllowedClientsRequestWithBody(server string, id string, params *UpdateAllowedClientsParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -14905,6 +15191,33 @@ func NewUpdateAllowedClientsRequestWithBody(server string, id string, contentTyp
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeUsers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeUsers", *params.IncludeUsers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
@@ -14915,19 +15228,19 @@ func NewUpdateAllowedClientsRequestWithBody(server string, id string, contentTyp
 	return req, nil
 }
 
-// NewUpdateUsersInGroupRequest calls the generic UpdateUsersInGroup builder with application/json body
-func NewUpdateUsersInGroupRequest(server string, id string, body UpdateUsersInGroupJSONRequestBody) (*http.Request, error) {
+// NewAddUsersToGroupRequest calls the generic AddUsersToGroup builder with application/json body
+func NewAddUsersToGroupRequest(server string, id string, body AddUsersToGroupJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateUsersInGroupRequestWithBody(server, id, "application/json", bodyReader)
+	return NewAddUsersToGroupRequestWithBody(server, id, "application/json", bodyReader)
 }
 
-// NewUpdateUsersInGroupRequestWithBody constructs an http.Request for the UpdateUsersInGroup method, with any body, and a specified content type
-func NewUpdateUsersInGroupRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+// NewAddUsersToGroupRequestWithBody constructs an http.Request for the AddUsersToGroup method, with any body, and a specified content type
+func NewAddUsersToGroupRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -14952,12 +15265,127 @@ func NewUpdateUsersInGroupRequestWithBody(server string, id string, contentType 
 		return nil, err
 	}
 
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateUsersInGroupRequest calls the generic UpdateUsersInGroup builder with application/json body
+func NewUpdateUsersInGroupRequest(server string, id string, params *UpdateUsersInGroupParams, body UpdateUsersInGroupJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateUsersInGroupRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewUpdateUsersInGroupRequestWithBody constructs an http.Request for the UpdateUsersInGroup method, with any body, and a specified content type
+func NewUpdateUsersInGroupRequestWithBody(server string, id string, params *UpdateUsersInGroupParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/user-groups/" + pathParam0 + "/users"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeUsers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeUsers", *params.IncludeUsers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRemoveUserFromGroupRequest constructs an http.Request for the RemoveUserFromGroup method
+func NewRemoveUserFromGroupRequest(server string, id string, userID string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "userId", userID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/user-groups/" + pathParam0 + "/users/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -14993,6 +15421,30 @@ func NewListUsersRequest(server string, params *ListUsersParams) (*http.Request,
 		if params.Search != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InGroup != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inGroup", *params.InGroup, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NotInGroup != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "notInGroup", *params.NotInGroup, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -16896,6 +17348,46 @@ func NewIntrospectOIDCTokensRequestWithBody(server string, contentType string, b
 	}
 
 	operationPath := "/api/oidc/introspect"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeOIDCTokensRequestWithFormdataBody calls the generic RevokeOIDCTokens builder with application/x-www-form-urlencoded body
+func NewRevokeOIDCTokensRequestWithFormdataBody(server string, body RevokeOIDCTokensFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewRevokeOIDCTokensRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewRevokeOIDCTokensRequestWithBody constructs an http.Request for the RevokeOIDCTokens method, with any body, and a specified content type
+func NewRevokeOIDCTokensRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/oidc/revoke"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -19504,7 +19996,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/admin/user-groups/{id} (the `GetUserGroupByID` operationId).
-	GetUserGroupByIDWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetUserGroupByIDResponse, error)
+	GetUserGroupByIDWithResponse(ctx context.Context, id string, params *GetUserGroupByIDParams, reqEditors ...RequestEditorFn) (*GetUserGroupByIDResponse, error)
 
 	// PatchUserGroupWithBodyWithResponse Update user group
 	//
@@ -19515,7 +20007,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/admin/user-groups/{id} (the `PatchUserGroup` operationId).
-	PatchUserGroupWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchUserGroupResponse, error)
+	PatchUserGroupWithBodyWithResponse(ctx context.Context, id string, params *PatchUserGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchUserGroupResponse, error)
 
 	// PatchUserGroupWithResponse Update user group
 	//
@@ -19526,7 +20018,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/admin/user-groups/{id} (the `PatchUserGroup` operationId).
-	PatchUserGroupWithResponse(ctx context.Context, id string, body PatchUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchUserGroupResponse, error)
+	PatchUserGroupWithResponse(ctx context.Context, id string, params *PatchUserGroupParams, body PatchUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchUserGroupResponse, error)
 
 	// UpdateUserGroupWithBodyWithResponse Update user group
 	//
@@ -19537,7 +20029,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
-	UpdateUserGroupWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error)
+	UpdateUserGroupWithBodyWithResponse(ctx context.Context, id string, params *UpdateUserGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error)
 
 	// UpdateUserGroupWithResponse Update user group
 	//
@@ -19548,7 +20040,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
-	UpdateUserGroupWithResponse(ctx context.Context, id string, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error)
+	UpdateUserGroupWithResponse(ctx context.Context, id string, params *UpdateUserGroupParams, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error)
 
 	// UpdateAllowedClientsWithBodyWithResponse Update allowed clients
 	//
@@ -19559,7 +20051,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
-	UpdateAllowedClientsWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error)
+	UpdateAllowedClientsWithBodyWithResponse(ctx context.Context, id string, params *UpdateAllowedClientsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error)
 
 	// UpdateAllowedClientsWithResponse Update allowed clients
 	//
@@ -19570,7 +20062,29 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
-	UpdateAllowedClientsWithResponse(ctx context.Context, id string, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error)
+	UpdateAllowedClientsWithResponse(ctx context.Context, id string, params *UpdateAllowedClientsParams, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error)
+
+	// AddUsersToGroupWithBodyWithResponse Add users to a group
+	//
+	// Add users to a specific user group and keep its other users.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/user-groups/{id}/users (the `AddUsersToGroup` operationId).
+	AddUsersToGroupWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddUsersToGroupResponse, error)
+
+	// AddUsersToGroupWithResponse Add users to a group
+	//
+	// Add users to a specific user group and keep its other users.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/user-groups/{id}/users (the `AddUsersToGroup` operationId).
+	AddUsersToGroupWithResponse(ctx context.Context, id string, body AddUsersToGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*AddUsersToGroupResponse, error)
 
 	// UpdateUsersInGroupWithBodyWithResponse Update users in a group
 	//
@@ -19581,7 +20095,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id}/users (the `UpdateUsersInGroup` operationId).
-	UpdateUsersInGroupWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUsersInGroupResponse, error)
+	UpdateUsersInGroupWithBodyWithResponse(ctx context.Context, id string, params *UpdateUsersInGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUsersInGroupResponse, error)
 
 	// UpdateUsersInGroupWithResponse Update users in a group
 	//
@@ -19592,7 +20106,18 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/admin/user-groups/{id}/users (the `UpdateUsersInGroup` operationId).
-	UpdateUsersInGroupWithResponse(ctx context.Context, id string, body UpdateUsersInGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUsersInGroupResponse, error)
+	UpdateUsersInGroupWithResponse(ctx context.Context, id string, params *UpdateUsersInGroupParams, body UpdateUsersInGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUsersInGroupResponse, error)
+
+	// RemoveUserFromGroupWithResponse Remove a user from a group
+	//
+	// Remove a user from a specific user group and keep its other users.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/admin/user-groups/{id}/users/{userId} (the `RemoveUserFromGroup` operationId).
+	RemoveUserFromGroupWithResponse(ctx context.Context, id string, userID string, reqEditors ...RequestEditorFn) (*RemoveUserFromGroupResponse, error)
 
 	// ListUsersWithResponse List users
 	//
@@ -20143,6 +20668,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/oidc/introspect (the `IntrospectOIDCTokens` operationId).
 	IntrospectOIDCTokensWithFormdataBodyWithResponse(ctx context.Context, body IntrospectOIDCTokensFormdataRequestBody, reqEditors ...RequestEditorFn) (*IntrospectOIDCTokensResponse, error)
+
+	// RevokeOIDCTokensWithBodyWithResponse Revoke OIDC tokens
+	//
+	// End the grant that an access or refresh token of the client belongs to, together with all its other tokens.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/oidc/revoke (the `RevokeOIDCTokens` operationId).
+	RevokeOIDCTokensWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeOIDCTokensResponse, error)
+
+	// RevokeOIDCTokensWithFormdataBodyWithResponse Revoke OIDC tokens
+	//
+	// End the grant that an access or refresh token of the client belongs to, together with all its other tokens.
+	//
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/oidc/revoke (the `RevokeOIDCTokens` operationId).
+	RevokeOIDCTokensWithFormdataBodyWithResponse(ctx context.Context, body RevokeOIDCTokensFormdataRequestBody, reqEditors ...RequestEditorFn) (*RevokeOIDCTokensResponse, error)
 
 	// GetUserInformationWithResponse Get user information
 	//
@@ -24652,6 +25195,47 @@ func (r UpdateAllowedClientsResponse) ContentType() string {
 	return ""
 }
 
+type AddUsersToGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r AddUsersToGroupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r AddUsersToGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddUsersToGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddUsersToGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddUsersToGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UpdateUsersInGroupResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -24694,6 +25278,47 @@ func (r UpdateUsersInGroupResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateUsersInGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveUserFromGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RemoveUserFromGroupResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveUserFromGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveUserFromGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveUserFromGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveUserFromGroupResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -26461,6 +27086,47 @@ func (r IntrospectOIDCTokensResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r IntrospectOIDCTokensResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeOIDCTokensResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RevokeOIDCTokensResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeOIDCTokensResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeOIDCTokensResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeOIDCTokensResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeOIDCTokensResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29794,8 +30460,8 @@ func (c *ClientWithResponses) DeleteUserGroupWithResponse(ctx context.Context, i
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/admin/user-groups/{id} (the `GetUserGroupByID` operationId).
-func (c *ClientWithResponses) GetUserGroupByIDWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetUserGroupByIDResponse, error) {
-	rsp, err := c.GetUserGroupByID(ctx, id, reqEditors...)
+func (c *ClientWithResponses) GetUserGroupByIDWithResponse(ctx context.Context, id string, params *GetUserGroupByIDParams, reqEditors ...RequestEditorFn) (*GetUserGroupByIDResponse, error) {
+	rsp, err := c.GetUserGroupByID(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -29811,8 +30477,8 @@ func (c *ClientWithResponses) GetUserGroupByIDWithResponse(ctx context.Context, 
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /api/admin/user-groups/{id} (the `PatchUserGroup` operationId).
-func (c *ClientWithResponses) PatchUserGroupWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchUserGroupResponse, error) {
-	rsp, err := c.PatchUserGroupWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchUserGroupWithBodyWithResponse(ctx context.Context, id string, params *PatchUserGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchUserGroupResponse, error) {
+	rsp, err := c.PatchUserGroupWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -29828,8 +30494,8 @@ func (c *ClientWithResponses) PatchUserGroupWithBodyWithResponse(ctx context.Con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /api/admin/user-groups/{id} (the `PatchUserGroup` operationId).
-func (c *ClientWithResponses) PatchUserGroupWithResponse(ctx context.Context, id string, body PatchUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchUserGroupResponse, error) {
-	rsp, err := c.PatchUserGroup(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) PatchUserGroupWithResponse(ctx context.Context, id string, params *PatchUserGroupParams, body PatchUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchUserGroupResponse, error) {
+	rsp, err := c.PatchUserGroup(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -29845,8 +30511,8 @@ func (c *ClientWithResponses) PatchUserGroupWithResponse(ctx context.Context, id
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
-func (c *ClientWithResponses) UpdateUserGroupWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error) {
-	rsp, err := c.UpdateUserGroupWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateUserGroupWithBodyWithResponse(ctx context.Context, id string, params *UpdateUserGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error) {
+	rsp, err := c.UpdateUserGroupWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -29862,8 +30528,8 @@ func (c *ClientWithResponses) UpdateUserGroupWithBodyWithResponse(ctx context.Co
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/admin/user-groups/{id} (the `UpdateUserGroup` operationId).
-func (c *ClientWithResponses) UpdateUserGroupWithResponse(ctx context.Context, id string, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error) {
-	rsp, err := c.UpdateUserGroup(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) UpdateUserGroupWithResponse(ctx context.Context, id string, params *UpdateUserGroupParams, body UpdateUserGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserGroupResponse, error) {
+	rsp, err := c.UpdateUserGroup(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -29879,8 +30545,8 @@ func (c *ClientWithResponses) UpdateUserGroupWithResponse(ctx context.Context, i
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
-func (c *ClientWithResponses) UpdateAllowedClientsWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error) {
-	rsp, err := c.UpdateAllowedClientsWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateAllowedClientsWithBodyWithResponse(ctx context.Context, id string, params *UpdateAllowedClientsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error) {
+	rsp, err := c.UpdateAllowedClientsWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -29896,12 +30562,46 @@ func (c *ClientWithResponses) UpdateAllowedClientsWithBodyWithResponse(ctx conte
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/admin/user-groups/{id}/allowed-clients (the `UpdateAllowedClients` operationId).
-func (c *ClientWithResponses) UpdateAllowedClientsWithResponse(ctx context.Context, id string, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error) {
-	rsp, err := c.UpdateAllowedClients(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) UpdateAllowedClientsWithResponse(ctx context.Context, id string, params *UpdateAllowedClientsParams, body UpdateAllowedClientsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAllowedClientsResponse, error) {
+	rsp, err := c.UpdateAllowedClients(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseUpdateAllowedClientsResponse(rsp)
+}
+
+// AddUsersToGroupWithBodyWithResponse Add users to a group
+//
+// Add users to a specific user group and keep its other users.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/user-groups/{id}/users (the `AddUsersToGroup` operationId).
+func (c *ClientWithResponses) AddUsersToGroupWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddUsersToGroupResponse, error) {
+	rsp, err := c.AddUsersToGroupWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddUsersToGroupResponse(rsp)
+}
+
+// AddUsersToGroupWithResponse Add users to a group
+//
+// Add users to a specific user group and keep its other users.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/user-groups/{id}/users (the `AddUsersToGroup` operationId).
+func (c *ClientWithResponses) AddUsersToGroupWithResponse(ctx context.Context, id string, body AddUsersToGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*AddUsersToGroupResponse, error) {
+	rsp, err := c.AddUsersToGroup(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddUsersToGroupResponse(rsp)
 }
 
 // UpdateUsersInGroupWithBodyWithResponse Update users in a group
@@ -29913,8 +30613,8 @@ func (c *ClientWithResponses) UpdateAllowedClientsWithResponse(ctx context.Conte
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/admin/user-groups/{id}/users (the `UpdateUsersInGroup` operationId).
-func (c *ClientWithResponses) UpdateUsersInGroupWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUsersInGroupResponse, error) {
-	rsp, err := c.UpdateUsersInGroupWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateUsersInGroupWithBodyWithResponse(ctx context.Context, id string, params *UpdateUsersInGroupParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUsersInGroupResponse, error) {
+	rsp, err := c.UpdateUsersInGroupWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -29930,12 +30630,29 @@ func (c *ClientWithResponses) UpdateUsersInGroupWithBodyWithResponse(ctx context
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/admin/user-groups/{id}/users (the `UpdateUsersInGroup` operationId).
-func (c *ClientWithResponses) UpdateUsersInGroupWithResponse(ctx context.Context, id string, body UpdateUsersInGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUsersInGroupResponse, error) {
-	rsp, err := c.UpdateUsersInGroup(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) UpdateUsersInGroupWithResponse(ctx context.Context, id string, params *UpdateUsersInGroupParams, body UpdateUsersInGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUsersInGroupResponse, error) {
+	rsp, err := c.UpdateUsersInGroup(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseUpdateUsersInGroupResponse(rsp)
+}
+
+// RemoveUserFromGroupWithResponse Remove a user from a group
+//
+// Remove a user from a specific user group and keep its other users.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `groups:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/admin/user-groups/{id}/users/{userId} (the `RemoveUserFromGroup` operationId).
+func (c *ClientWithResponses) RemoveUserFromGroupWithResponse(ctx context.Context, id string, userID string, reqEditors ...RequestEditorFn) (*RemoveUserFromGroupResponse, error) {
+	rsp, err := c.RemoveUserFromGroup(ctx, id, userID, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveUserFromGroupResponse(rsp)
 }
 
 // ListUsersWithResponse List users
@@ -30798,6 +31515,36 @@ func (c *ClientWithResponses) IntrospectOIDCTokensWithFormdataBodyWithResponse(c
 		return nil, err
 	}
 	return ParseIntrospectOIDCTokensResponse(rsp)
+}
+
+// RevokeOIDCTokensWithBodyWithResponse Revoke OIDC tokens
+//
+// End the grant that an access or refresh token of the client belongs to, together with all its other tokens.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/oidc/revoke (the `RevokeOIDCTokens` operationId).
+func (c *ClientWithResponses) RevokeOIDCTokensWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeOIDCTokensResponse, error) {
+	rsp, err := c.RevokeOIDCTokensWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeOIDCTokensResponse(rsp)
+}
+
+// RevokeOIDCTokensWithFormdataBodyWithResponse Revoke OIDC tokens
+//
+// End the grant that an access or refresh token of the client belongs to, together with all its other tokens.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/oidc/revoke (the `RevokeOIDCTokens` operationId).
+func (c *ClientWithResponses) RevokeOIDCTokensWithFormdataBodyWithResponse(ctx context.Context, body RevokeOIDCTokensFormdataRequestBody, reqEditors ...RequestEditorFn) (*RevokeOIDCTokensResponse, error) {
+	rsp, err := c.RevokeOIDCTokensWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeOIDCTokensResponse(rsp)
 }
 
 // GetUserInformationWithResponse Get user information
@@ -34302,6 +35049,35 @@ func ParseUpdateAllowedClientsResponse(rsp *http.Response) (*UpdateAllowedClient
 	return response, nil
 }
 
+// ParseAddUsersToGroupResponse parses an HTTP response from a AddUsersToGroupWithResponse call
+func ParseAddUsersToGroupResponse(rsp *http.Response) (*AddUsersToGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddUsersToGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseUpdateUsersInGroupResponse parses an HTTP response from a UpdateUsersInGroupWithResponse call
 func ParseUpdateUsersInGroupResponse(rsp *http.Response) (*UpdateUsersInGroupResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -34322,6 +35098,35 @@ func ParseUpdateUsersInGroupResponse(rsp *http.Response) (*UpdateUsersInGroupRes
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveUserFromGroupResponse parses an HTTP response from a RemoveUserFromGroupWithResponse call
+func ParseRemoveUserFromGroupResponse(rsp *http.Response) (*RemoveUserFromGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveUserFromGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ProblemDto
@@ -35534,6 +36339,35 @@ func ParseIntrospectOIDCTokensResponse(rsp *http.Response) (*IntrospectOIDCToken
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeOIDCTokensResponse parses an HTTP response from a RevokeOIDCTokensWithResponse call
+func ParseRevokeOIDCTokensResponse(rsp *http.Response) (*RevokeOIDCTokensResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeOIDCTokensResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ProblemDto
