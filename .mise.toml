@@ -16,7 +16,7 @@ oapi-codegen = "v2.9.0"
 "github:oasdiff/oasdiff" = "v1.46.0"
 
 # Workflow linting
-zizmor = "1.33.1"
+zizmor = "1.34.0"
 
 [env]
 UPSTREAM_REPO = "https://github.com/pocket-id/pocket-id.git"
