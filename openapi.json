@@ -1694,6 +1694,27 @@
         ],
         "type": "object"
       },
+      "Paginated_webauthn.remainingUserDto": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/remainingUserDto"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationResponse"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "type": "object"
+      },
       "PaginationResponse": {
         "properties": {
           "currentPage": {
@@ -2294,6 +2315,12 @@
           "name": {
             "type": "string"
           },
+          "outdated": {
+            "type": "boolean"
+          },
+          "replaced": {
+            "type": "boolean"
+          },
           "transport": {
             "items": {
               "type": "string"
@@ -2318,6 +2345,8 @@
           "hasIcon",
           "id",
           "name",
+          "outdated",
+          "replaced",
           "transport"
         ],
         "type": "object"
@@ -2991,6 +3020,55 @@
         ],
         "type": "object"
       },
+      "domainMoveDto": {
+        "properties": {
+          "appsUpdated": {
+            "type": "boolean"
+          },
+          "outdatedPasskeys": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "previousDomain": {
+            "type": "string"
+          },
+          "remindedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usersAffected": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "usersRemaining": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "usersRemindable": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "appsUpdated",
+          "outdatedPasskeys",
+          "usersAffected",
+          "usersRemaining",
+          "usersRemindable"
+        ],
+        "type": "object"
+      },
+      "domainMoveUpdateDto": {
+        "properties": {
+          "appsUpdated": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "emailAsAdminDto": {
         "properties": {
           "ttl": {
@@ -3112,6 +3190,57 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "relatedOriginsDto": {
+        "properties": {
+          "origins": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "origins"
+        ],
+        "type": "object"
+      },
+      "remainingUserDto": {
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "email",
+          "firstName",
+          "id",
+          "lastName",
+          "username"
+        ],
         "type": "object"
       },
       "requestCreateDto": {
@@ -3682,6 +3811,38 @@
           }
         },
         "summary": "Get passkey endpoints",
+        "tags": [
+          "Well Known"
+        ]
+      }
+    },
+    "/.well-known/webauthn": {
+      "get": {
+        "description": "Returns the WebAuthn related origins document, which lets passkeys of the previous domain sign in at the current address and only exists while PREVIOUS_APP_URL is set",
+        "operationId": "GET_/.well-known/webauthn",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/relatedOriginsDto"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get related origins",
         "tags": [
           "Well Known"
         ]
@@ -13039,6 +13200,291 @@
         "summary": "Get the warnings for admins",
         "tags": [
           "Warnings"
+        ]
+      }
+    },
+    "/api/admin/webauthn/migration": {
+      "get": {
+        "description": "Returns how many users and passkeys are left from another domain after Pocket ID moved to a new one",
+        "operationId": "GET_/api/admin/webauthn/migration",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/domainMoveDto"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "config:read"
+            ]
+          },
+          {
+            "oauth2": [
+              "config:read"
+            ]
+          },
+          {
+            "oauth2ClientCredentials": [
+              "config:read"
+            ]
+          },
+          {
+            "session": [
+              "config:read"
+            ]
+          }
+        ],
+        "summary": "Get passkey migration progress",
+        "tags": [
+          "Application Configuration"
+        ]
+      },
+      "patch": {
+        "description": "Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set",
+        "operationId": "PATCH_/api/admin/webauthn/migration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/domainMoveUpdateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "config:write"
+            ]
+          },
+          {
+            "oauth2": [
+              "config:write"
+            ]
+          },
+          {
+            "oauth2ClientCredentials": [
+              "config:write"
+            ]
+          },
+          {
+            "session": [
+              "config:write"
+            ]
+          }
+        ],
+        "summary": "Update passkey migration",
+        "tags": [
+          "Application Configuration"
+        ]
+      }
+    },
+    "/api/admin/webauthn/migration/reminders": {
+      "post": {
+        "description": "Emails every enabled user who only has passkeys of the previous domain, which is refused unless PREVIOUS_APP_URL is set",
+        "operationId": "POST_/api/admin/webauthn/migration/reminders",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "config:write"
+            ]
+          },
+          {
+            "oauth2": [
+              "config:write"
+            ]
+          },
+          {
+            "oauth2ClientCredentials": [
+              "config:write"
+            ]
+          },
+          {
+            "session": [
+              "config:write"
+            ]
+          }
+        ],
+        "summary": "Remind users to replace their passkey",
+        "tags": [
+          "Application Configuration"
+        ]
+      }
+    },
+    "/api/admin/webauthn/migration/users": {
+      "get": {
+        "description": "Get a paginated list of the enabled users who only have passkeys of another domain, sorted by display name with those without an email address first",
+        "operationId": "GET_/api/admin/webauthn/migration/users",
+        "parameters": [
+          {
+            "description": "Search term to filter users",
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number for pagination",
+            "in": "query",
+            "name": "pagination[page]",
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items per page",
+            "in": "query",
+            "name": "pagination[limit]",
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Paginated_webauthn.remainingUserDto"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "users:read"
+            ]
+          },
+          {
+            "oauth2": [
+              "users:read"
+            ]
+          },
+          {
+            "oauth2ClientCredentials": [
+              "users:read"
+            ]
+          },
+          {
+            "session": [
+              "users:read"
+            ]
+          }
+        ],
+        "summary": "List users without a new passkey",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/admin/webauthn/outdated-passkeys": {
+      "delete": {
+        "description": "Deletes every passkey that belongs to another domain, which is refused while PREVIOUS_APP_URL is set",
+        "operationId": "DELETE_/api/admin/webauthn/outdated-passkeys",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "config:write"
+            ]
+          },
+          {
+            "oauth2": [
+              "config:write"
+            ]
+          },
+          {
+            "oauth2ClientCredentials": [
+              "config:write"
+            ]
+          },
+          {
+            "session": [
+              "config:write"
+            ]
+          }
+        ],
+        "summary": "Delete outdated passkeys",
+        "tags": [
+          "Application Configuration"
         ]
       }
     },

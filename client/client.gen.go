@@ -2008,6 +2008,12 @@ type PaginatedUsersignupSignupTokenDto struct {
 	Pagination PaginationResponse `json:"pagination"`
 }
 
+// PaginatedWebauthnRemainingUserDto defines model for Paginated_webauthn.remainingUserDto.
+type PaginatedWebauthnRemainingUserDto struct {
+	Data       []RemainingUserDto `json:"data"`
+	Pagination PaginationResponse `json:"pagination"`
+}
+
 // PaginationResponse defines model for PaginationResponse.
 type PaginationResponse struct {
 	CurrentPage  int   `json:"currentPage"`
@@ -2185,6 +2191,8 @@ type WebauthnCredentialDto struct {
 	HasIcon                   bool      `json:"hasIcon"`
 	ID                        string    `json:"id"`
 	Name                      string    `json:"name"`
+	Outdated                  bool      `json:"outdated"`
+	Replaced                  bool      `json:"replaced"`
 	Transport                 []string  `json:"transport"`
 	VerifiedAuthenticatorName string    `json:"verifiedAuthenticatorName"`
 }
@@ -2371,6 +2379,22 @@ type DecisionDto struct {
 // DecisionDtoDecision defines model for DecisionDto.Decision.
 type DecisionDtoDecision string
 
+// DomainMoveDto defines model for domainMoveDto.
+type DomainMoveDto struct {
+	AppsUpdated      bool       `json:"appsUpdated"`
+	OutdatedPasskeys int64      `json:"outdatedPasskeys"`
+	PreviousDomain   string     `json:"previousDomain"`
+	RemindedAt       *time.Time `json:"remindedAt,omitempty"`
+	UsersAffected    int64      `json:"usersAffected"`
+	UsersRemaining   int64      `json:"usersRemaining"`
+	UsersRemindable  int64      `json:"usersRemindable"`
+}
+
+// DomainMoveUpdateDto defines model for domainMoveUpdateDto.
+type DomainMoveUpdateDto struct {
+	AppsUpdated *bool `json:"appsUpdated,omitempty"`
+}
+
 // EmailAsAdminDto defines model for emailAsAdminDto.
 type EmailAsAdminDto struct {
 	// TTL A number of seconds
@@ -2426,6 +2450,21 @@ type LogoPresetDto struct {
 type PasskeyEndpointsDto struct {
 	Enroll string `json:"enroll"`
 	Manage string `json:"manage"`
+}
+
+// RelatedOriginsDto defines model for relatedOriginsDto.
+type RelatedOriginsDto struct {
+	Origins []string `json:"origins"`
+}
+
+// RemainingUserDto defines model for remainingUserDto.
+type RemainingUserDto struct {
+	DisplayName string `json:"displayName"`
+	Email       string `json:"email"`
+	FirstName   string `json:"firstName"`
+	ID          string `json:"id"`
+	LastName    string `json:"lastName"`
+	Username    string `json:"username"`
 }
 
 // RequestCreateDto defines model for requestCreateDto.
@@ -3332,6 +3371,18 @@ type UpdateUserProfilePictureMultipartBody struct {
 	File openapi_types.File `json:"file"`
 }
 
+// ListUsersWithoutNewPasskeyParams defines parameters for ListUsersWithoutNewPasskey.
+type ListUsersWithoutNewPasskeyParams struct {
+	// Search Search term to filter users
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// PaginationPage Page number for pagination
+	PaginationPage *int `form:"pagination[page],omitempty" json:"pagination[page],omitempty"`
+
+	// PaginationLimit Number of items per page
+	PaginationLimit *int `form:"pagination[limit],omitempty" json:"pagination[limit],omitempty"`
+}
+
 // ListAPIKeysParams defines parameters for ListAPIKeys.
 type ListAPIKeysParams struct {
 	// PaginationPage Page number for pagination
@@ -3690,6 +3741,9 @@ type UpdateUserProfilePictureMultipartRequestBody UpdateUserProfilePictureMultip
 // UpdateUserGroupsJSONRequestBody defines body for UpdateUserGroups for application/json ContentType.
 type UpdateUserGroupsJSONRequestBody = UserUpdateUserGroupDto
 
+// PatchPasskeyMigrationJSONRequestBody defines body for PatchPasskeyMigration for application/json ContentType.
+type PatchPasskeyMigrationJSONRequestBody = DomainMoveUpdateDto
+
 // CreateAPIKeyJSONRequestBody defines body for CreateAPIKey for application/json ContentType.
 type CreateAPIKeyJSONRequestBody = APIKeyCreateDto
 
@@ -3855,6 +3909,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /.well-known/passkey-endpoints (the `GetPasskeyEndpoints` operationId).
 	GetPasskeyEndpoints(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetRelatedOrigins Get related origins
+	//
+	// Returns the WebAuthn related origins document, which lets passkeys of the previous domain sign in at the current address and only exists while PREVIOUS_APP_URL is set
+	//
+	// Corresponds with GET /.well-known/webauthn (the `GetRelatedOrigins` operationId).
+	GetRelatedOrigins(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAPIsClientMayAccess List APIs a client may access
 	//
@@ -5320,6 +5381,64 @@ type ClientInterface interface {
 	// Corresponds with GET /api/admin/warnings (the `GetWarningsForAdmins` operationId).
 	GetWarningsForAdmins(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetPasskeyMigrationProgress Get passkey migration progress
+	//
+	// Returns how many users and passkeys are left from another domain after Pocket ID moved to a new one.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:read`.
+	//
+	// Corresponds with GET /api/admin/webauthn/migration (the `GetPasskeyMigrationProgress` operationId).
+	GetPasskeyMigrationProgress(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchPasskeyMigrationWithBody Update passkey migration
+	//
+	// Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/admin/webauthn/migration (the `PatchPasskeyMigration` operationId).
+	PatchPasskeyMigrationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchPasskeyMigration Update passkey migration
+	//
+	// Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/admin/webauthn/migration (the `PatchPasskeyMigration` operationId).
+	PatchPasskeyMigration(ctx context.Context, body PatchPasskeyMigrationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemindUsersToReplaceTheirPasskey Remind users to replace their passkey
+	//
+	// Emails every enabled user who only has passkeys of the previous domain, which is refused unless PREVIOUS_APP_URL is set.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Corresponds with POST /api/admin/webauthn/migration/reminders (the `RemindUsersToReplaceTheirPasskey` operationId).
+	RemindUsersToReplaceTheirPasskey(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListUsersWithoutNewPasskey List users without a new passkey
+	//
+	// Get a paginated list of the enabled users who only have passkeys of another domain, sorted by display name with those without an email address first.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Corresponds with GET /api/admin/webauthn/migration/users (the `ListUsersWithoutNewPasskey` operationId).
+	ListUsersWithoutNewPasskey(ctx context.Context, params *ListUsersWithoutNewPasskeyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteOutdatedPasskeys Delete outdated passkeys
+	//
+	// Deletes every passkey that belongs to another domain, which is refused while PREVIOUS_APP_URL is set.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Corresponds with DELETE /api/admin/webauthn/outdated-passkeys (the `DeleteOutdatedPasskeys` operationId).
+	DeleteOutdatedPasskeys(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListAPIKeys List API keys
 	//
 	// Get a paginated list of API keys belonging to the current user.
@@ -6045,6 +6164,23 @@ func (c *Client) GetOpenIDConnectDiscoveryConfiguration(ctx context.Context, req
 // Corresponds with GET /.well-known/passkey-endpoints (the `GetPasskeyEndpoints` operationId).
 func (c *Client) GetPasskeyEndpoints(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPasskeyEndpointsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetRelatedOrigins Get related origins
+//
+// Returns the WebAuthn related origins document, which lets passkeys of the previous domain sign in at the current address and only exists while PREVIOUS_APP_URL is set
+//
+// Corresponds with GET /.well-known/webauthn (the `GetRelatedOrigins` operationId).
+func (c *Client) GetRelatedOrigins(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRelatedOriginsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -8959,6 +9095,124 @@ func (c *Client) GetWarningsForAdmins(ctx context.Context, reqEditors ...Request
 	return c.Client.Do(req)
 }
 
+// GetPasskeyMigrationProgress Get passkey migration progress
+//
+// Returns how many users and passkeys are left from another domain after Pocket ID moved to a new one.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:read`.
+//
+// Corresponds with GET /api/admin/webauthn/migration (the `GetPasskeyMigrationProgress` operationId).
+func (c *Client) GetPasskeyMigrationProgress(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPasskeyMigrationProgressRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchPasskeyMigrationWithBody Update passkey migration
+//
+// Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/admin/webauthn/migration (the `PatchPasskeyMigration` operationId).
+func (c *Client) PatchPasskeyMigrationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchPasskeyMigrationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchPasskeyMigration Update passkey migration
+//
+// Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/admin/webauthn/migration (the `PatchPasskeyMigration` operationId).
+func (c *Client) PatchPasskeyMigration(ctx context.Context, body PatchPasskeyMigrationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchPasskeyMigrationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemindUsersToReplaceTheirPasskey Remind users to replace their passkey
+//
+// Emails every enabled user who only has passkeys of the previous domain, which is refused unless PREVIOUS_APP_URL is set.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Corresponds with POST /api/admin/webauthn/migration/reminders (the `RemindUsersToReplaceTheirPasskey` operationId).
+func (c *Client) RemindUsersToReplaceTheirPasskey(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemindUsersToReplaceTheirPasskeyRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListUsersWithoutNewPasskey List users without a new passkey
+//
+// Get a paginated list of the enabled users who only have passkeys of another domain, sorted by display name with those without an email address first.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Corresponds with GET /api/admin/webauthn/migration/users (the `ListUsersWithoutNewPasskey` operationId).
+func (c *Client) ListUsersWithoutNewPasskey(ctx context.Context, params *ListUsersWithoutNewPasskeyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListUsersWithoutNewPasskeyRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteOutdatedPasskeys Delete outdated passkeys
+//
+// Deletes every passkey that belongs to another domain, which is refused while PREVIOUS_APP_URL is set.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Corresponds with DELETE /api/admin/webauthn/outdated-passkeys (the `DeleteOutdatedPasskeys` operationId).
+func (c *Client) DeleteOutdatedPasskeys(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteOutdatedPasskeysRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListAPIKeys List API keys
 //
 // Get a paginated list of API keys belonging to the current user.
@@ -10436,6 +10690,33 @@ func NewGetPasskeyEndpointsRequest(server string) (*http.Request, error) {
 	}
 
 	operationPath := "/.well-known/passkey-endpoints"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRelatedOriginsRequest constructs an http.Request for the GetRelatedOrigins method
+func NewGetRelatedOriginsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/.well-known/webauthn"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -16331,6 +16612,205 @@ func NewGetWarningsForAdminsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetPasskeyMigrationProgressRequest constructs an http.Request for the GetPasskeyMigrationProgress method
+func NewGetPasskeyMigrationProgressRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/webauthn/migration"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchPasskeyMigrationRequest calls the generic PatchPasskeyMigration builder with application/json body
+func NewPatchPasskeyMigrationRequest(server string, body PatchPasskeyMigrationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchPasskeyMigrationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPatchPasskeyMigrationRequestWithBody constructs an http.Request for the PatchPasskeyMigration method, with any body, and a specified content type
+func NewPatchPasskeyMigrationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/webauthn/migration"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRemindUsersToReplaceTheirPasskeyRequest constructs an http.Request for the RemindUsersToReplaceTheirPasskey method
+func NewRemindUsersToReplaceTheirPasskeyRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/webauthn/migration/reminders"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListUsersWithoutNewPasskeyRequest constructs an http.Request for the ListUsersWithoutNewPasskey method
+func NewListUsersWithoutNewPasskeyRequest(server string, params *ListUsersWithoutNewPasskeyParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/webauthn/migration/users"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[page]", *params.PaginationPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PaginationLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pagination[limit]", *params.PaginationLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteOutdatedPasskeysRequest constructs an http.Request for the DeleteOutdatedPasskeys method
+func NewDeleteOutdatedPasskeysRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/webauthn/outdated-passkeys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListAPIKeysRequest constructs an http.Request for the ListAPIKeys method
 func NewListAPIKeysRequest(server string, params *ListAPIKeysParams) (*http.Request, error) {
 	var err error
@@ -18810,6 +19290,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /.well-known/passkey-endpoints (the `GetPasskeyEndpoints` operationId).
 	GetPasskeyEndpointsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeyEndpointsResponse, error)
 
+	// GetRelatedOriginsWithResponse Get related origins
+	//
+	// Returns the WebAuthn related origins document, which lets passkeys of the previous domain sign in at the current address and only exists while PREVIOUS_APP_URL is set
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/webauthn (the `GetRelatedOrigins` operationId).
+	GetRelatedOriginsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetRelatedOriginsResponse, error)
+
 	// ListAPIsClientMayAccessWithResponse List APIs a client may access
 	//
 	// Get every API the client may request tokens for, with its access and permissions split into user-delegated and client (machine-to-machine) access.
@@ -20394,6 +20883,72 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/admin/warnings (the `GetWarningsForAdmins` operationId).
 	GetWarningsForAdminsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWarningsForAdminsResponse, error)
 
+	// GetPasskeyMigrationProgressWithResponse Get passkey migration progress
+	//
+	// Returns how many users and passkeys are left from another domain after Pocket ID moved to a new one.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/webauthn/migration (the `GetPasskeyMigrationProgress` operationId).
+	GetPasskeyMigrationProgressWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeyMigrationProgressResponse, error)
+
+	// PatchPasskeyMigrationWithBodyWithResponse Update passkey migration
+	//
+	// Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/admin/webauthn/migration (the `PatchPasskeyMigration` operationId).
+	PatchPasskeyMigrationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchPasskeyMigrationResponse, error)
+
+	// PatchPasskeyMigrationWithResponse Update passkey migration
+	//
+	// Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/admin/webauthn/migration (the `PatchPasskeyMigration` operationId).
+	PatchPasskeyMigrationWithResponse(ctx context.Context, body PatchPasskeyMigrationJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchPasskeyMigrationResponse, error)
+
+	// RemindUsersToReplaceTheirPasskeyWithResponse Remind users to replace their passkey
+	//
+	// Emails every enabled user who only has passkeys of the previous domain, which is refused unless PREVIOUS_APP_URL is set.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/admin/webauthn/migration/reminders (the `RemindUsersToReplaceTheirPasskey` operationId).
+	RemindUsersToReplaceTheirPasskeyWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RemindUsersToReplaceTheirPasskeyResponse, error)
+
+	// ListUsersWithoutNewPasskeyWithResponse List users without a new passkey
+	//
+	// Get a paginated list of the enabled users who only have passkeys of another domain, sorted by display name with those without an email address first.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/admin/webauthn/migration/users (the `ListUsersWithoutNewPasskey` operationId).
+	ListUsersWithoutNewPasskeyWithResponse(ctx context.Context, params *ListUsersWithoutNewPasskeyParams, reqEditors ...RequestEditorFn) (*ListUsersWithoutNewPasskeyResponse, error)
+
+	// DeleteOutdatedPasskeysWithResponse Delete outdated passkeys
+	//
+	// Deletes every passkey that belongs to another domain, which is refused while PREVIOUS_APP_URL is set.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/admin/webauthn/outdated-passkeys (the `DeleteOutdatedPasskeys` operationId).
+	DeleteOutdatedPasskeysWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteOutdatedPasskeysResponse, error)
+
 	// ListAPIKeysWithResponse List API keys
 	//
 	// Get a paginated list of API keys belonging to the current user.
@@ -21346,6 +21901,54 @@ func (r GetPasskeyEndpointsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetPasskeyEndpointsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetRelatedOriginsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RelatedOriginsDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetRelatedOriginsResponse) GetJSON200() *RelatedOriginsDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetRelatedOriginsResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetRelatedOriginsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRelatedOriginsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRelatedOriginsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRelatedOriginsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -26188,6 +26791,225 @@ func (r GetWarningsForAdminsResponse) ContentType() string {
 	return ""
 }
 
+type GetPasskeyMigrationProgressResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainMoveDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPasskeyMigrationProgressResponse) GetJSON200() *DomainMoveDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetPasskeyMigrationProgressResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPasskeyMigrationProgressResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPasskeyMigrationProgressResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPasskeyMigrationProgressResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPasskeyMigrationProgressResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchPasskeyMigrationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r PatchPasskeyMigrationResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchPasskeyMigrationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchPasskeyMigrationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchPasskeyMigrationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchPasskeyMigrationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemindUsersToReplaceTheirPasskeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r RemindUsersToReplaceTheirPasskeyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RemindUsersToReplaceTheirPasskeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemindUsersToReplaceTheirPasskeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemindUsersToReplaceTheirPasskeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemindUsersToReplaceTheirPasskeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListUsersWithoutNewPasskeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedWebauthnRemainingUserDto
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListUsersWithoutNewPasskeyResponse) GetJSON200() *PaginatedWebauthnRemainingUserDto {
+	return r.JSON200
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r ListUsersWithoutNewPasskeyResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r ListUsersWithoutNewPasskeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListUsersWithoutNewPasskeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListUsersWithoutNewPasskeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListUsersWithoutNewPasskeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteOutdatedPasskeysResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r DeleteOutdatedPasskeysResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteOutdatedPasskeysResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteOutdatedPasskeysResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteOutdatedPasskeysResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteOutdatedPasskeysResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListAPIKeysResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -28630,6 +29452,21 @@ func (c *ClientWithResponses) GetPasskeyEndpointsWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseGetPasskeyEndpointsResponse(rsp)
+}
+
+// GetRelatedOriginsWithResponse Get related origins
+//
+// Returns the WebAuthn related origins document, which lets passkeys of the previous domain sign in at the current address and only exists while PREVIOUS_APP_URL is set
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/webauthn (the `GetRelatedOrigins` operationId).
+func (c *ClientWithResponses) GetRelatedOriginsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetRelatedOriginsResponse, error) {
+	rsp, err := c.GetRelatedOrigins(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRelatedOriginsResponse(rsp)
 }
 
 // ListAPIsClientMayAccessWithResponse List APIs a client may access
@@ -31080,6 +31917,108 @@ func (c *ClientWithResponses) GetWarningsForAdminsWithResponse(ctx context.Conte
 	return ParseGetWarningsForAdminsResponse(rsp)
 }
 
+// GetPasskeyMigrationProgressWithResponse Get passkey migration progress
+//
+// Returns how many users and passkeys are left from another domain after Pocket ID moved to a new one.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/webauthn/migration (the `GetPasskeyMigrationProgress` operationId).
+func (c *ClientWithResponses) GetPasskeyMigrationProgressWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPasskeyMigrationProgressResponse, error) {
+	rsp, err := c.GetPasskeyMigrationProgress(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPasskeyMigrationProgressResponse(rsp)
+}
+
+// PatchPasskeyMigrationWithBodyWithResponse Update passkey migration
+//
+// Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/admin/webauthn/migration (the `PatchPasskeyMigration` operationId).
+func (c *ClientWithResponses) PatchPasskeyMigrationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchPasskeyMigrationResponse, error) {
+	rsp, err := c.PatchPasskeyMigrationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchPasskeyMigrationResponse(rsp)
+}
+
+// PatchPasskeyMigrationWithResponse Update passkey migration
+//
+// Records whether every app uses the new address, which is refused unless PREVIOUS_APP_URL is set.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/admin/webauthn/migration (the `PatchPasskeyMigration` operationId).
+func (c *ClientWithResponses) PatchPasskeyMigrationWithResponse(ctx context.Context, body PatchPasskeyMigrationJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchPasskeyMigrationResponse, error) {
+	rsp, err := c.PatchPasskeyMigration(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchPasskeyMigrationResponse(rsp)
+}
+
+// RemindUsersToReplaceTheirPasskeyWithResponse Remind users to replace their passkey
+//
+// Emails every enabled user who only has passkeys of the previous domain, which is refused unless PREVIOUS_APP_URL is set.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/admin/webauthn/migration/reminders (the `RemindUsersToReplaceTheirPasskey` operationId).
+func (c *ClientWithResponses) RemindUsersToReplaceTheirPasskeyWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RemindUsersToReplaceTheirPasskeyResponse, error) {
+	rsp, err := c.RemindUsersToReplaceTheirPasskey(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemindUsersToReplaceTheirPasskeyResponse(rsp)
+}
+
+// ListUsersWithoutNewPasskeyWithResponse List users without a new passkey
+//
+// Get a paginated list of the enabled users who only have passkeys of another domain, sorted by display name with those without an email address first.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `users:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/admin/webauthn/migration/users (the `ListUsersWithoutNewPasskey` operationId).
+func (c *ClientWithResponses) ListUsersWithoutNewPasskeyWithResponse(ctx context.Context, params *ListUsersWithoutNewPasskeyParams, reqEditors ...RequestEditorFn) (*ListUsersWithoutNewPasskeyResponse, error) {
+	rsp, err := c.ListUsersWithoutNewPasskey(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListUsersWithoutNewPasskeyResponse(rsp)
+}
+
+// DeleteOutdatedPasskeysWithResponse Delete outdated passkeys
+//
+// Deletes every passkey that belongs to another domain, which is refused while PREVIOUS_APP_URL is set.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/admin/webauthn/outdated-passkeys (the `DeleteOutdatedPasskeys` operationId).
+func (c *ClientWithResponses) DeleteOutdatedPasskeysWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteOutdatedPasskeysResponse, error) {
+	rsp, err := c.DeleteOutdatedPasskeys(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteOutdatedPasskeysResponse(rsp)
+}
+
 // ListAPIKeysWithResponse List API keys
 //
 // Get a paginated list of API keys belonging to the current user.
@@ -32371,6 +33310,39 @@ func ParseGetPasskeyEndpointsResponse(rsp *http.Response) (*GetPasskeyEndpointsR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PasskeyEndpointsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRelatedOriginsResponse parses an HTTP response from a GetRelatedOriginsWithResponse call
+func ParseGetRelatedOriginsResponse(rsp *http.Response) (*GetRelatedOriginsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRelatedOriginsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RelatedOriginsDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -35726,6 +36698,159 @@ func ParseGetWarningsForAdminsResponse(rsp *http.Response) (*GetWarningsForAdmin
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPasskeyMigrationProgressResponse parses an HTTP response from a GetPasskeyMigrationProgressWithResponse call
+func ParseGetPasskeyMigrationProgressResponse(rsp *http.Response) (*GetPasskeyMigrationProgressResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPasskeyMigrationProgressResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainMoveDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchPasskeyMigrationResponse parses an HTTP response from a PatchPasskeyMigrationWithResponse call
+func ParsePatchPasskeyMigrationResponse(rsp *http.Response) (*PatchPasskeyMigrationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchPasskeyMigrationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemindUsersToReplaceTheirPasskeyResponse parses an HTTP response from a RemindUsersToReplaceTheirPasskeyWithResponse call
+func ParseRemindUsersToReplaceTheirPasskeyResponse(rsp *http.Response) (*RemindUsersToReplaceTheirPasskeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemindUsersToReplaceTheirPasskeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListUsersWithoutNewPasskeyResponse parses an HTTP response from a ListUsersWithoutNewPasskeyWithResponse call
+func ParseListUsersWithoutNewPasskeyResponse(rsp *http.Response) (*ListUsersWithoutNewPasskeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListUsersWithoutNewPasskeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedWebauthnRemainingUserDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteOutdatedPasskeysResponse parses an HTTP response from a DeleteOutdatedPasskeysWithResponse call
+func ParseDeleteOutdatedPasskeysResponse(rsp *http.Response) (*DeleteOutdatedPasskeysResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteOutdatedPasskeysResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ProblemDto
