@@ -2313,6 +2313,7 @@ type APIPermissionsUpdateDto struct {
 type APIResponseDto struct {
 	AccessTokenSigningAlg string                     `json:"accessTokenSigningAlg"`
 	AllowCIMDClients      bool                       `json:"allowCimdClients"`
+	ClientID              string                     `json:"clientId"`
 	CreatedAt             time.Time                  `json:"createdAt"`
 	ID                    string                     `json:"id"`
 	Name                  string                     `json:"name"`
@@ -2323,6 +2324,7 @@ type APIResponseDto struct {
 // APIUpdateDto defines model for apiUpdateDto.
 type APIUpdateDto struct {
 	AccessTokenSigningAlg *APIUpdateDtoAccessTokenSigningAlg `json:"accessTokenSigningAlg,omitempty"`
+	ClientID              nullable.Nullable[string]          `json:"clientId,omitempty"`
 	Name                  string                             `json:"name"`
 	Resource              string                             `json:"resource"`
 }
@@ -2625,6 +2627,7 @@ type ListAPIsParamsSortDirection string
 // PatchAPIJSONBody defines body for PatchAPI for application/json ContentType.
 type PatchAPIJSONBody struct {
 	AccessTokenSigningAlg *PatchAPIJSONBodyAccessTokenSigningAlg `json:"accessTokenSigningAlg,omitempty"`
+	ClientID              nullable.Nullable[string]              `json:"clientId,omitempty"`
 	Name                  *string                                `json:"name,omitempty"`
 	Resource              *string                                `json:"resource,omitempty"`
 }
@@ -2657,6 +2660,9 @@ type ListClientsThatCanStillBeGrantedAccessToAPIParams struct {
 
 	// FiltersIsGroupRestricted Only items whose isGroupRestricted is one of these values
 	FiltersIsGroupRestricted *[]bool `form:"filters[isGroupRestricted],omitempty" json:"filters[isGroupRestricted],omitempty"`
+
+	// FiltersIsPublic Only items whose isPublic is one of these values
+	FiltersIsPublic *[]bool `form:"filters[isPublic],omitempty" json:"filters[isPublic],omitempty"`
 
 	// FiltersPKCEEnabled Only items whose pkceEnabled is one of these values
 	FiltersPKCEEnabled *[]bool `form:"filters[pkceEnabled],omitempty" json:"filters[pkceEnabled],omitempty"`
@@ -2705,6 +2711,9 @@ type ListClientsWithAccessToAPIParams struct {
 
 	// FiltersIsGroupRestricted Only items whose isGroupRestricted is one of these values
 	FiltersIsGroupRestricted *[]bool `form:"filters[isGroupRestricted],omitempty" json:"filters[isGroupRestricted],omitempty"`
+
+	// FiltersIsPublic Only items whose isPublic is one of these values
+	FiltersIsPublic *[]bool `form:"filters[isPublic],omitempty" json:"filters[isPublic],omitempty"`
 
 	// FiltersPKCEEnabled Only items whose pkceEnabled is one of these values
 	FiltersPKCEEnabled *[]bool `form:"filters[pkceEnabled],omitempty" json:"filters[pkceEnabled],omitempty"`
@@ -2795,6 +2804,15 @@ type UpdateLogoMultipartBody struct {
 type UpdateLogoParams struct {
 	// Light Light mode logo (true) or dark mode logo (false)
 	Light *bool `form:"light,omitempty" json:"light,omitempty"`
+}
+
+// UpdateSquareLogoMultipartBody defines body for UpdateSquareLogo for multipart/form-data ContentType.
+type UpdateSquareLogoMultipartBody struct {
+	// File Square logo file (.png)
+	File *openapi_types.File `json:"file,omitempty"`
+
+	// URL HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over
+	URL *string `json:"url,omitempty"`
 }
 
 // PatchApplicationConfigurationsJSONBody defines body for PatchApplicationConfigurations for application/json ContentType.
@@ -2973,6 +2991,9 @@ type ListClientsThatCanStillBeAssignedToClaimMappingPolicyParams struct {
 	// FiltersIsGroupRestricted Only items whose isGroupRestricted is one of these values
 	FiltersIsGroupRestricted *[]bool `form:"filters[isGroupRestricted],omitempty" json:"filters[isGroupRestricted],omitempty"`
 
+	// FiltersIsPublic Only items whose isPublic is one of these values
+	FiltersIsPublic *[]bool `form:"filters[isPublic],omitempty" json:"filters[isPublic],omitempty"`
+
 	// FiltersPKCEEnabled Only items whose pkceEnabled is one of these values
 	FiltersPKCEEnabled *[]bool `form:"filters[pkceEnabled],omitempty" json:"filters[pkceEnabled],omitempty"`
 
@@ -3021,6 +3042,9 @@ type ListClientsUsingClaimMappingPolicyParams struct {
 	// FiltersIsGroupRestricted Only items whose isGroupRestricted is one of these values
 	FiltersIsGroupRestricted *[]bool `form:"filters[isGroupRestricted],omitempty" json:"filters[isGroupRestricted],omitempty"`
 
+	// FiltersIsPublic Only items whose isPublic is one of these values
+	FiltersIsPublic *[]bool `form:"filters[isPublic],omitempty" json:"filters[isPublic],omitempty"`
+
 	// FiltersPKCEEnabled Only items whose pkceEnabled is one of these values
 	FiltersPKCEEnabled *[]bool `form:"filters[pkceEnabled],omitempty" json:"filters[pkceEnabled],omitempty"`
 
@@ -3068,6 +3092,9 @@ type ListClientsParams struct {
 
 	// FiltersIsGroupRestricted Only items whose isGroupRestricted is one of these values
 	FiltersIsGroupRestricted *[]bool `form:"filters[isGroupRestricted],omitempty" json:"filters[isGroupRestricted],omitempty"`
+
+	// FiltersIsPublic Only items whose isPublic is one of these values
+	FiltersIsPublic *[]bool `form:"filters[isPublic],omitempty" json:"filters[isPublic],omitempty"`
 
 	// FiltersPKCEEnabled Only items whose pkceEnabled is one of these values
 	FiltersPKCEEnabled *[]bool `form:"filters[pkceEnabled],omitempty" json:"filters[pkceEnabled],omitempty"`
@@ -3444,6 +3471,12 @@ type GetLogoImageParams struct {
 	Default *bool `form:"default,omitempty" json:"default,omitempty"`
 }
 
+// GetSquareLogoParams defines parameters for GetSquareLogo.
+type GetSquareLogoParams struct {
+	// Default Return the bundled default if no custom one is set
+	Default *bool `form:"default,omitempty" json:"default,omitempty"`
+}
+
 // ListAuditLogsParams defines parameters for ListAuditLogs.
 type ListAuditLogsParams struct {
 	// PaginationPage Page number for pagination
@@ -3560,6 +3593,9 @@ type ListAccessibleClientsForCurrentUserParams struct {
 	// FiltersIsGroupRestricted Only items whose isGroupRestricted is one of these values
 	FiltersIsGroupRestricted *[]bool `form:"filters[isGroupRestricted],omitempty" json:"filters[isGroupRestricted],omitempty"`
 
+	// FiltersIsPublic Only items whose isPublic is one of these values
+	FiltersIsPublic *[]bool `form:"filters[isPublic],omitempty" json:"filters[isPublic],omitempty"`
+
 	// FiltersPKCEEnabled Only items whose pkceEnabled is one of these values
 	FiltersPKCEEnabled *[]bool `form:"filters[pkceEnabled],omitempty" json:"filters[pkceEnabled],omitempty"`
 
@@ -3638,6 +3674,9 @@ type UpdateTitleFontMultipartRequestBody UpdateTitleFontMultipartBody
 
 // UpdateLogoMultipartRequestBody defines body for UpdateLogo for multipart/form-data ContentType.
 type UpdateLogoMultipartRequestBody UpdateLogoMultipartBody
+
+// UpdateSquareLogoMultipartRequestBody defines body for UpdateSquareLogo for multipart/form-data ContentType.
+type UpdateSquareLogoMultipartRequestBody UpdateSquareLogoMultipartBody
 
 // PatchApplicationConfigurationsJSONRequestBody defines body for PatchApplicationConfigurations for application/json ContentType.
 type PatchApplicationConfigurationsJSONRequestBody PatchApplicationConfigurationsJSONBody
@@ -4231,6 +4270,17 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/admin/application-assets/logo (the `UpdateLogo` operationId).
 	UpdateLogoWithBody(ctx context.Context, params *UpdateLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateSquareLogoWithBody Update square logo
+	//
+	// Update the icon shown on home screens and in link previews.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/admin/application-assets/square-logo (the `UpdateSquareLogo` operationId).
+	UpdateSquareLogoWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAllApplicationConfigurations List all application configurations
 	//
@@ -5580,6 +5630,13 @@ type ClientInterface interface {
 	// Corresponds with GET /api/application-assets/logo (the `GetLogoImage` operationId).
 	GetLogoImage(ctx context.Context, params *GetLogoImageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetSquareLogo Get square logo
+	//
+	// Get the icon shown on home screens and in link previews.
+	//
+	// Corresponds with GET /api/application-assets/square-logo (the `GetSquareLogo` operationId).
+	GetSquareLogo(ctx context.Context, params *GetSquareLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListPublicApplicationConfigurations List public application configurations
 	//
 	// Get all public application configurations.
@@ -6806,6 +6863,27 @@ func (c *Client) DeleteLogoImage(ctx context.Context, params *DeleteLogoImagePar
 // Corresponds with PUT /api/admin/application-assets/logo (the `UpdateLogo` operationId).
 func (c *Client) UpdateLogoWithBody(ctx context.Context, params *UpdateLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateLogoRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateSquareLogoWithBody Update square logo
+//
+// Update the icon shown on home screens and in link previews.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/admin/application-assets/square-logo (the `UpdateSquareLogo` operationId).
+func (c *Client) UpdateSquareLogoWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateSquareLogoRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -9504,6 +9582,23 @@ func (c *Client) GetLogoImage(ctx context.Context, params *GetLogoImageParams, r
 	return c.Client.Do(req)
 }
 
+// GetSquareLogo Get square logo
+//
+// Get the icon shown on home screens and in link previews.
+//
+// Corresponds with GET /api/application-assets/square-logo (the `GetSquareLogo` operationId).
+func (c *Client) GetSquareLogo(ctx context.Context, params *GetSquareLogoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSquareLogoRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListPublicApplicationConfigurations List public application configurations
 //
 // Get all public application configurations.
@@ -11312,6 +11407,18 @@ func NewListClientsThatCanStillBeGrantedAccessToAPIRequest(server string, id str
 
 		}
 
+		if params.FiltersIsPublic != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isPublic]", *params.FiltersIsPublic, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FiltersPKCEEnabled != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -11555,6 +11662,18 @@ func NewListClientsWithAccessToAPIRequest(server string, id string, params *List
 		if params.FiltersIsGroupRestricted != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersIsPublic != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isPublic]", *params.FiltersIsPublic, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12158,6 +12277,35 @@ func NewUpdateLogoRequestWithBody(server string, params *UpdateLogoParams, conte
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateSquareLogoRequestWithBody constructs an http.Request for the UpdateSquareLogo method, with any body, and a specified content type
+func NewUpdateSquareLogoRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/admin/application-assets/square-logo"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -13022,6 +13170,18 @@ func NewListClientsThatCanStillBeAssignedToClaimMappingPolicyRequest(server stri
 
 		}
 
+		if params.FiltersIsPublic != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isPublic]", *params.FiltersIsPublic, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FiltersPKCEEnabled != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -13218,6 +13378,18 @@ func NewListClientsUsingClaimMappingPolicyRequest(server string, id string, para
 		if params.FiltersIsGroupRestricted != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersIsPublic != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isPublic]", *params.FiltersIsPublic, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -13498,6 +13670,18 @@ func NewListClientsRequest(server string, params *ListClientsParams) (*http.Requ
 		if params.FiltersIsGroupRestricted != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isGroupRestricted]", *params.FiltersIsGroupRestricted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FiltersIsPublic != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isPublic]", *params.FiltersIsPublic, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17398,6 +17582,60 @@ func NewGetLogoImageRequest(server string, params *GetLogoImageParams) (*http.Re
 	return req, nil
 }
 
+// NewGetSquareLogoRequest constructs an http.Request for the GetSquareLogo method
+func NewGetSquareLogoRequest(server string, params *GetSquareLogoParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/application-assets/square-logo"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Default != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "default", *params.Default, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListPublicApplicationConfigurationsRequest constructs an http.Request for the ListPublicApplicationConfigurations method
 func NewListPublicApplicationConfigurationsRequest(server string) (*http.Request, error) {
 	var err error
@@ -18662,6 +18900,18 @@ func NewListAccessibleClientsForCurrentUserRequest(server string, params *ListAc
 
 		}
 
+		if params.FiltersIsPublic != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[isPublic]", *params.FiltersIsPublic, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FiltersPKCEEnabled != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters[pkceEnabled]", *params.FiltersPKCEEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -19639,6 +19889,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/admin/application-assets/logo (the `UpdateLogo` operationId).
 	UpdateLogoWithBodyWithResponse(ctx context.Context, params *UpdateLogoParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateLogoResponse, error)
+
+	// UpdateSquareLogoWithBodyWithResponse Update square logo
+	//
+	// Update the icon shown on home screens and in link previews.
+	//
+	// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/admin/application-assets/square-logo (the `UpdateSquareLogo` operationId).
+	UpdateSquareLogoWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSquareLogoResponse, error)
 
 	// ListAllApplicationConfigurationsWithResponse List all application configurations
 	//
@@ -21103,6 +21364,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/application-assets/logo (the `GetLogoImage` operationId).
 	GetLogoImageWithResponse(ctx context.Context, params *GetLogoImageParams, reqEditors ...RequestEditorFn) (*GetLogoImageResponse, error)
+
+	// GetSquareLogoWithResponse Get square logo
+	//
+	// Get the icon shown on home screens and in link previews.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/application-assets/square-logo (the `GetSquareLogo` operationId).
+	GetSquareLogoWithResponse(ctx context.Context, params *GetSquareLogoParams, reqEditors ...RequestEditorFn) (*GetSquareLogoResponse, error)
 
 	// ListPublicApplicationConfigurationsWithResponse List public application configurations
 	//
@@ -23058,6 +23328,47 @@ func (r UpdateLogoResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateLogoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateSquareLogoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r UpdateSquareLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateSquareLogoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateSquareLogoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateSquareLogoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateSquareLogoResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -27496,6 +27807,47 @@ func (r GetLogoImageResponse) ContentType() string {
 	return ""
 }
 
+type GetSquareLogoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSONDefault the response for an HTTP default `application/problem+json` response
+	ApplicationProblemJSONDefault *ProblemDto
+}
+
+// GetApplicationProblemJSONDefault returns the response for an HTTP default `application/problem+json` response
+func (r GetSquareLogoResponse) GetApplicationProblemJSONDefault() *ProblemDto {
+	return r.ApplicationProblemJSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSquareLogoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSquareLogoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSquareLogoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSquareLogoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListPublicApplicationConfigurationsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -29996,6 +30348,23 @@ func (c *ClientWithResponses) UpdateLogoWithBodyWithResponse(ctx context.Context
 	return ParseUpdateLogoResponse(rsp)
 }
 
+// UpdateSquareLogoWithBodyWithResponse Update square logo
+//
+// Update the icon shown on home screens and in link previews.
+//
+// Credentials: `apiKey`, `oauth2`, `oauth2ClientCredentials`, `session`. Scope: `config:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/admin/application-assets/square-logo (the `UpdateSquareLogo` operationId).
+func (c *ClientWithResponses) UpdateSquareLogoWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSquareLogoResponse, error) {
+	rsp, err := c.UpdateSquareLogoWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSquareLogoResponse(rsp)
+}
+
 // ListAllApplicationConfigurationsWithResponse List all application configurations
 //
 // Get all application configurations including private ones.
@@ -32264,6 +32633,21 @@ func (c *ClientWithResponses) GetLogoImageWithResponse(ctx context.Context, para
 	return ParseGetLogoImageResponse(rsp)
 }
 
+// GetSquareLogoWithResponse Get square logo
+//
+// Get the icon shown on home screens and in link previews.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/application-assets/square-logo (the `GetSquareLogo` operationId).
+func (c *ClientWithResponses) GetSquareLogoWithResponse(ctx context.Context, params *GetSquareLogoParams, reqEditors ...RequestEditorFn) (*GetSquareLogoResponse, error) {
+	rsp, err := c.GetSquareLogo(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSquareLogoResponse(rsp)
+}
+
 // ListPublicApplicationConfigurationsWithResponse List public application configurations
 //
 // Get all public application configurations.
@@ -34110,6 +34494,35 @@ func ParseUpdateLogoResponse(rsp *http.Response) (*UpdateLogoResponse, error) {
 	}
 
 	response := &UpdateLogoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateSquareLogoResponse parses an HTTP response from a UpdateSquareLogoWithResponse call
+func ParseUpdateSquareLogoResponse(rsp *http.Response) (*UpdateSquareLogoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateSquareLogoResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -37171,6 +37584,32 @@ func ParseGetLogoImageResponse(rsp *http.Response) (*GetLogoImageResponse, error
 	}
 
 	response := &GetLogoImageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ProblemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSquareLogoResponse parses an HTTP response from a GetSquareLogoWithResponse call
+func ParseGetSquareLogoResponse(rsp *http.Response) (*GetSquareLogoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSquareLogoResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

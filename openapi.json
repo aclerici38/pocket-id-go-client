@@ -2777,6 +2777,12 @@
           "allowCimdClients": {
             "type": "boolean"
           },
+          "clientId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "createdAt": {
             "format": "date-time",
             "type": "string"
@@ -2803,6 +2809,7 @@
         "required": [
           "accessTokenSigningAlg",
           "allowCimdClients",
+          "clientId",
           "createdAt",
           "id",
           "name",
@@ -2823,6 +2830,12 @@
               "ML-DSA-87"
             ],
             "type": "string"
+          },
+          "clientId": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "name": {
             "maxLength": 50,
@@ -4355,6 +4368,12 @@
                     ],
                     "type": "string"
                   },
+                  "clientId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "name": {
                     "maxLength": 50,
                     "minLength": 1,
@@ -4381,6 +4400,12 @@
                       "ML-DSA-87"
                     ],
                     "type": "string"
+                  },
+                  "clientId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "name": {
                     "maxLength": 50,
@@ -4620,6 +4645,17 @@
             "description": "Only items whose isGroupRestricted is one of these values",
             "in": "query",
             "name": "filters[isGroupRestricted]",
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Only items whose isPublic is one of these values",
+            "in": "query",
+            "name": "filters[isPublic]",
             "schema": {
               "items": {
                 "type": "boolean"
@@ -4907,6 +4943,17 @@
             "description": "Only items whose isGroupRestricted is one of these values",
             "in": "query",
             "name": "filters[isGroupRestricted]",
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Only items whose isPublic is one of these values",
+            "in": "query",
+            "name": "filters[isPublic]",
             "schema": {
               "items": {
                 "type": "boolean"
@@ -5959,6 +6006,75 @@
           }
         ],
         "summary": "Update logo",
+        "tags": [
+          "Application Assets"
+        ]
+      }
+    },
+    "/api/admin/application-assets/square-logo": {
+      "put": {
+        "description": "Update the icon shown on home screens and in link previews",
+        "operationId": "PUT_/api/admin/application-assets/square-logo",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "description": "Square logo file (.png)",
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "HTTP or HTTPS URL that Pocket ID downloads the file from instead of an uploaded file, which it takes precedence over",
+                    "format": "uri",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": [
+              "config:write"
+            ]
+          },
+          {
+            "oauth2": [
+              "config:write"
+            ]
+          },
+          {
+            "oauth2ClientCredentials": [
+              "config:write"
+            ]
+          },
+          {
+            "session": [
+              "config:write"
+            ]
+          }
+        ],
+        "summary": "Update square logo",
         "tags": [
           "Application Assets"
         ]
@@ -7593,6 +7709,17 @@
             }
           },
           {
+            "description": "Only items whose isPublic is one of these values",
+            "in": "query",
+            "name": "filters[isPublic]",
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
             "description": "Only items whose pkceEnabled is one of these values",
             "in": "query",
             "name": "filters[pkceEnabled]",
@@ -7797,6 +7924,17 @@
             "description": "Only items whose isGroupRestricted is one of these values",
             "in": "query",
             "name": "filters[isGroupRestricted]",
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Only items whose isPublic is one of these values",
+            "in": "query",
+            "name": "filters[isPublic]",
             "schema": {
               "items": {
                 "type": "boolean"
@@ -8133,6 +8271,17 @@
             "description": "Only items whose isGroupRestricted is one of these values",
             "in": "query",
             "name": "filters[isGroupRestricted]",
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Only items whose isPublic is one of these values",
+            "in": "query",
+            "name": "filters[isPublic]",
             "schema": {
               "items": {
                 "type": "boolean"
@@ -14256,6 +14405,50 @@
         ]
       }
     },
+    "/api/application-assets/square-logo": {
+      "get": {
+        "description": "Get the icon shown on home screens and in link previews",
+        "operationId": "GET_/api/application-assets/square-logo",
+        "parameters": [
+          {
+            "description": "Return the bundled default if no custom one is set",
+            "in": "query",
+            "name": "default",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Square logo"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDto"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get square logo",
+        "tags": [
+          "Application Assets"
+        ]
+      }
+    },
     "/api/application-configuration": {
       "get": {
         "description": "Get all public application configurations",
@@ -15724,6 +15917,17 @@
             "description": "Only items whose isGroupRestricted is one of these values",
             "in": "query",
             "name": "filters[isGroupRestricted]",
+            "schema": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Only items whose isPublic is one of these values",
+            "in": "query",
+            "name": "filters[isPublic]",
             "schema": {
               "items": {
                 "type": "boolean"
